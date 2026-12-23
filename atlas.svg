@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>Microsoftica</title>
+  <rect x="1" y="1" width="46" height="46" rx="12" fill="#06111f" stroke="#207897" stroke-width="2"/>
+  <path d="m8 27 16 9 16-9M8 33l16 9 16-9" fill="none" stroke="#47a4ff" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M8 22V10l16 8 16-8v12l-16 9z" fill="#0a3651" stroke="#52e0f9" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M24 18v12" stroke="#52e0f9" stroke-width="3"/>
+</svg>

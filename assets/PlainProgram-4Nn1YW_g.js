@@ -1,0 +1,5 @@
+import{p as e}from"./recognizer-DIGV-g3a.js";import{i as t,t as n}from"./react-DGz_tiQZ.js";var r=e(t(),1),i=n();function a(e){let t=(0,r.useRef)(null),{jump:n}=e;return(0,r.useEffect)(()=>{let n=t.current,r=e.followLine;if(!n||!r)return;let i=parseFloat(getComputedStyle(n).lineHeight);(i*(r-1)<n.scrollTop||i*r>n.scrollTop+n.clientHeight-16)&&(n.scrollTop=Math.max(0,i*(r-2)))},[e.followLine]),(0,r.useEffect)(()=>{n&&t.current&&(t.current.focus(),t.current.setSelectionRange(n.start,n.end))},[n]),(0,i.jsx)(`textarea`,{ref:t,wrap:`off`,"aria-label":e.label,"aria-description":e.issue||e.description,"aria-invalid":!!e.issue,spellCheck:!1,autoComplete:`off`,autoCapitalize:`off`,value:e.text,onChange:t=>{let n=t.currentTarget.value.slice(0,t.currentTarget.selectionStart);e.change(t.currentTarget.value),e.locate(n.split(`
+`).length,n.length-n.lastIndexOf(`
+`))},onSelect:t=>{let n=t.currentTarget.value.slice(0,t.currentTarget.selectionStart);e.locate(n.split(`
+`).length,n.length-n.lastIndexOf(`
+`))}})}export{a as t};
