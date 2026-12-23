@@ -1,0 +1,103 @@
+.shell dialog[open]:has(> .predict){
+  width:min(1020px,calc(100% - 16px)); max-width:calc(100% - 16px);
+  overflow:clip; padding:12px 17px; max-height:calc(100dvh - 18px);
+  display:flex; flex-direction:column; overflow-wrap:anywhere;
+}
+.shell dialog:has(> .predict) > .bar { flex:none; margin-bottom:7px; }
+.inv-prompt .predict-open { color:var(--link); border-color:var(--link); }
+.predict {
+  overflow:auto; padding:6px; margin-inline:-6px; min-height:0;
+  overscroll-behavior:contain; scroll-padding-block:8px;
+  font-size:14px; color:var(--ink); scrollbar-width:thin;
+}
+.predict :where(div,section,label,code,small,b,span,p) { min-width:0; }
+.predict h3,.predict h4,.predict p { margin:0; line-height:1.42; }
+.predict h3 { font-size:20px; }
+.predict h4 { font-size:16px; }
+.predict p { font-size:14px; line-height:1.53; color:var(--ink2); }
+.predict small { font-size:13px; color:var(--ink2); }
+.predict-top { display:grid; grid-template-columns:1fr 140px minmax(150px,25%); align-items:center; gap:10px; }
+.predict-top small { color:var(--link); }
+.predict-top label { display:grid; grid-template-columns:minmax(0,1fr); font-size:13px; gap:4px; color:var(--ink2); }
+.predict-top select { display:block; width:100%; min-width:0; font-size:14px; color:var(--ink); white-space:normal; }
+.predict-progress,.predict-progress > div,.predict-progress span,.predict-code > div,.predict-code > div > span { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
+.predict-progress { justify-content:space-between; padding-block:10px; margin:8px 0 16px; border-bottom:1px solid var(--border); }
+.predict-progress b { color:var(--user); }
+.predict-progress span { gap:3px; }
+.predict-progress i { width:20px; height:6px; background:var(--border); border-radius:3px; }
+.predict-progress i[data-state=met] { background:var(--complete); }
+.predict-progress i[data-state=retry] { background:var(--warning); }
+.predict-grid { display:grid; grid-template-columns:minmax(0,1.17fr) minmax(0,1fr); gap:20px; align-items:start; }
+.predict-grid > section,.predict-grid fieldset,.predict-result { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; }
+.predict-grid { row-gap:12px; grid-template-rows:auto 1fr; }
+.predict-choices { grid-area:1 / 2 / 3 / 3; }
+.predict-sample { align-self:start; }
+.predict-diagram {
+  --signal:var(--link); --trial-speed:1; --duration:1.6s;
+  --shade:color-mix(in srgb,var(--signal) 13%,var(--code));
+  background:var(--bench); border:1px solid var(--border); border-radius:var(--md); padding:12px;
+}
+.predict-diagram h4 { color:var(--link); }
+.predict-diagram .trial-figure { min-height:0; padding:0; }
+.predict-diagram[data-motion=false] .trial-figure * { animation:none; transition:none; }
+.predict-code { overflow:hidden; border:1px solid var(--border); border-radius:var(--md); margin-bottom:7px; }
+.predict-code > div { font-size:13px; padding:10px; justify-content:space-between; background:var(--raised); }
+.predict-code > div:first-child b { color:var(--warning); font-weight:500; }
+.predict-code pre {
+  margin:0; font:14px/1.65 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere;
+  color:var(--ink); background:var(--code); padding:10px 0; max-height:none; tab-size:4;
+}
+.predict-key code,.predict-result code { font:14px/1.55 var(--mono); overflow-wrap:anywhere; }
+.predict-code mark { color:var(--link); border-bottom:1px dotted; background:transparent; }
+.predict-code mark[data-mark=input],.predict-key code { color:var(--driver); border-bottom:2px solid; }
+.predict-choices button[data-result] {
+  display:grid; grid-template-columns:24px minmax(0,1fr) auto; text-align:left;
+  gap:8px; font-size:14px; color:var(--ink); padding:11px;
+}
+.predict-choices button[data-result] > span:first-child { color:var(--ink2); text-align:center; }
+.predict-choices button[data-result] em { font-size:13px; font-weight:600; font-style:normal; }
+.predict-choices button[data-result] code { font:14px/1.45 var(--mono); white-space:normal; }
+.predict-choices button[data-result] b { display:block; margin-top:5px; font-size:13px; }
+.predict-choices button[data-result=answer] { border-color:var(--complete); color:var(--complete); }
+.predict-choices button[data-result=miss] { border-color:var(--warning); color:var(--warning); }
+.predict-choices button[data-result=other] { color:var(--ink2); }
+.predict-result { border:1px solid var(--border); border-radius:var(--md); background:var(--raised); padding:12px; }
+.predict-result h4 { color:var(--warning); }
+.predict-result[data-correct=true] h4 { color:var(--complete); }
+.predict-choices .predict-result code { font-weight:600; }
+.predict-result code + p { margin-top:5px; }
+.predict-result .actions { flex-wrap:wrap; }
+.predict-result .actions button { flex:auto; padding:7px 9px; }
+.predict-result .actions + .actions { padding-top:9px; border-top:1px solid var(--border); }
+@media(width >= 900px) and (height < 850px){
+  .shell dialog[open]:has(> .predict) { padding-block:8px; }
+  .shell dialog:has(> .predict) > .bar { margin-bottom:1px; }
+  .predict-progress { padding-block:6px; margin:0 0 9px; }
+  .predict-grid > section,.predict-grid fieldset,.predict-choices .predict-result { gap:6px; }
+  .predict-grid { row-gap:8px; }
+  .predict pre { padding-block:6px; line-height:1.55; }
+  .predict-grid p { line-height:1.4; }
+  .predict-choices button[data-result] { padding-block:7px; }
+  .predict-choices button[data-result] b { margin-top:2px; }
+  .predict-choices .predict-result { padding:9px; }
+  .predict-result .actions + .actions { padding-top:6px; }
+}
+@media(width < 780px){
+  .predict-grid { grid-template-columns:minmax(0,1fr); grid-template-rows:auto; gap:16px; }
+  .predict-choices { grid-area:auto; }
+  .predict-top { grid-template-columns:minmax(95px,40%) minmax(0,1fr); gap:8px; }
+  .predict-top > div { grid-column:1/-1; }
+}
+@media(width < 510px){
+  .shell dialog[open]:has(> .predict) { padding:8px 12px; width:calc(100% - 8px); max-width:calc(100% - 8px); }
+  .predict-code pre { font-size:13px; padding:8px 0; }
+  .predict-code pre .guide-line code { font-size:inherit; }
+  .predict-diagram { padding:8px; }
+  .predict-top select { padding-inline:6px; }
+  .predict-choices button[data-result] { padding:8px; gap:4px; }
+  .inv-prompt .actions button { flex:auto; }
+}
+@media(forced-colors:active) {
+  .predict-code mark,.predict-choices button[data-result]:disabled { color:CanvasText; }
+  .predict-choices button[data-result=answer] { border:2px solid Highlight; }
+}

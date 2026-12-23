@@ -1,0 +1,40 @@
+.dx-mips { display:flex; align-items:center; justify-content:space-evenly; gap:4px; }
+.dx-mips > div { flex:auto; max-width:120px; min-width:0; text-align:center; }
+.dx-frame,.dx-pixel,.dx-triangles polygon { stroke:var(--control); stroke-width:1.5; fill:var(--raised); }
+.dx-texel { fill:var(--muted); }
+.dx-texel[data-accent=true] { fill:var(--border); }
+.dx-mips [data-current=true] :is(.dx-frame,small) { stroke:var(--link); color:var(--link); }
+.dx-mips [data-current=true] .dx-texel { fill:var(--link); }
+.dx-mips [data-current=true] [data-accent=true] { fill:var(--selected); }
+.dx-mips [data-current=true] [data-probe=true] { fill:var(--warning); }
+.dx-qualities { display:grid; gap:5px; font:600 13px/1.4 var(--mono); }
+.dx-qualities > div { display:grid; gap:4px; grid-template-columns:repeat(5,minmax(0,1fr)); text-align:center;
+  padding:4px; border:1px solid transparent; border-radius:5px; color:var(--muted); }
+.dx-qualities [data-current=true] { color:var(--ink); border-color:var(--link); }
+.dx-qualities > div > * { background:var(--raised); border-radius:4px; padding:6px 0; }
+.dx-qualities [data-set=true] { background:var(--selected); color:var(--link); }
+.dx-qualities [data-index=true] { outline:2px solid var(--focus); outline-offset:-1px; }
+.figure-probe .dx-image { display:block; width:100%; height:auto; max-width:462px; margin-inline:auto; }
+.dx-move { touch-action:none; cursor:crosshair; }
+.dx-inset,.dx-triangles [data-inside=true] polygon { fill:var(--selected); stroke:var(--link); stroke-width:2; }
+.dx-grid { fill:none; stroke:var(--control); stroke-dasharray:3 5; }
+.dx-cross,.dx-box { fill:none; stroke:var(--link); stroke-width:1.5; }
+.dx-box { stroke-width:2.5; }
+.dx-point { stroke:var(--bench); fill:var(--warning); stroke-width:3; }
+.dx-pixel[data-passes=true] { fill:var(--signal); stroke:var(--signal); }
+.dx-axes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr)); gap:4px 12px; }
+.dx-axes label { display:grid; grid-template-columns:auto 1fr; gap:0 5px; }
+.dx-axes input { grid-column:1 / -1; }
+.dx-triangles text { font:600 23px var(--mono); fill:var(--ink); }
+.dx-triangles [data-active=true] polygon { stroke:var(--warning); stroke-width:4; stroke-dasharray:9 3; }
+@media (prefers-reduced-motion:no-preference) {
+  .shell:not([data-reduced=true]) .dx-texel { transition:fill .18s ease-out; }
+  .shell:not([data-reduced=true]) .dx-triangles .dx-point { animation:dx-locate .32s ease-out; transform-box:fill-box; transform-origin:center; }
+}
+@keyframes dx-locate { from { transform:scale(1.65); } to { transform:scale(1); } }
+@media (forced-colors:active) {
+  .dx-pixel[data-passes=true] { fill:Highlight; }
+  .dx-inset,.dx-triangles [data-inside=true] polygon { fill:Highlight; }
+  .dx-triangles [data-inside=true] text { fill:HighlightText; }
+  .dx-point { fill:CanvasText; stroke:Canvas; }
+}

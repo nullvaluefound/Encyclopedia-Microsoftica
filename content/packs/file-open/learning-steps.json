@@ -1,0 +1,228 @@
+[
+  {
+    "id": "learning.file-open.start",
+    "kind": "learning-step",
+    "order": 10,
+    "aliases": [
+      "start file-open lesson"
+    ],
+    "reviewState": "verified",
+    "title": "Begin with the supported contract",
+    "componentIds": [
+      "component.createfilew",
+      "component.application"
+    ],
+    "nextStepIds": [
+      "learning.file-open.user-kernel"
+    ],
+    "sourceIds": [
+      "source.createfilew"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The lesson begins at the public API contract."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Read-only local OPEN_EXISTING",
+      "conditions": [
+        "learner starts path"
+      ],
+      "exclusions": [
+        "Native API as starting guidance"
+      ]
+    },
+    "goal": "Put the application, supported call and user-mode handoff in order.",
+    "instruction": "Start with a known local file. Follow the first three events and compare opening a handle with reading bytes.",
+    "termId": "glossary.open-existing",
+    "eventId": "trace.file-open.02-createfilew",
+    "check": {
+      "outcome": "sequence",
+      "prompt": "Which order starts this walkthrough?",
+      "choices": [
+        "Kernel32 → application → CreateFileW",
+        "Application → CreateFileW → Kernel32",
+        "Application → IRP_MJ_CREATE → CreateFileW"
+      ],
+      "answer": 1,
+      "rationale": "The application asks for a handle through the supported API. The model then shows how Kernel32 carries the request onward.",
+      "claimId": "claim.createfilew-contract"
+    }
+  },
+  {
+    "id": "learning.file-open.user-kernel",
+    "kind": "learning-step",
+    "order": 20,
+    "aliases": [
+      "follow the service handoff"
+    ],
+    "reviewState": "verified",
+    "title": "Follow the user-to-kernel handoff",
+    "componentIds": [
+      "component.kernel32",
+      "component.ntdll",
+      "component.ntcreatefile",
+      "component.system-service-boundary"
+    ],
+    "nextStepIds": [
+      "learning.file-open.kernel-io"
+    ],
+    "sourceIds": [
+      "source.security-file-creation",
+      "source.ntcreatefile"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "The stages are sourced and organized into one teachable boundary crossing."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "User-mode request enters kernel handling",
+      "conditions": [
+        "valid request"
+      ],
+      "exclusions": [
+        "dispatch mechanics"
+      ]
+    },
+    "goal": "Explain why the two API layers make different promises.",
+    "instruction": "Advance to the boundary. Compare the Win32 entry point with the Native API call and look at the evidence label on the transition.",
+    "termId": "glossary.native-api",
+    "eventId": "trace.file-open.06-service-boundary",
+    "check": {
+      "outcome": "boundary",
+      "prompt": "Which interface should an application rely on here?",
+      "choices": [
+        "The Win32 file-open contract",
+        "A particular processor instruction",
+        "The exact internal dispatch route illustrated here"
+      ],
+      "answer": 0,
+      "rationale": "The Win32 contract states the behavior an application can rely on. We use the Native API and boundary to explain what follows. The diagram leaves build details open.",
+      "claimId": "claim.native-contract"
+    }
+  },
+  {
+    "id": "learning.file-open.kernel-io",
+    "kind": "learning-step",
+    "order": 30,
+    "aliases": [
+      "inspect kernel collaboration"
+    ],
+    "reviewState": "verified",
+    "title": "Inspect kernel object and access work",
+    "componentIds": [
+      "component.io-manager",
+      "component.object-manager",
+      "component.access-checks",
+      "component.irp-mj-create"
+    ],
+    "nextStepIds": [
+      "learning.file-open.complete"
+    ],
+    "sourceIds": [
+      "source.security-file-creation",
+      "source.irp-major-codes"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The security scenario enumerates these responsibilities and the create dispatch."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Access succeeds",
+      "conditions": [
+        "required rights granted"
+      ],
+      "exclusions": [
+        "denied branch"
+      ]
+    },
+    "goal": "Identify which manager dispatches the driver request.",
+    "instruction": "Compare both visits to the I/O Manager. Follow the detour through object resolution and the checks before dispatch.",
+    "termId": "glossary.irp",
+    "eventId": "trace.file-open.09b-dispatch",
+    "check": {
+      "outcome": "responsibility",
+      "prompt": "After successful checks, who sends IRP_MJ_CREATE?",
+      "choices": [
+        "The application",
+        "The Object Manager",
+        "The I/O Manager"
+      ],
+      "answer": 2,
+      "rationale": "The Object Manager resolves the path and checks traversal. The I/O Manager checks device access and sends the request. The driver can perform further checks.",
+      "claimId": "claim.irp-create"
+    }
+  },
+  {
+    "id": "learning.file-open.complete",
+    "kind": "learning-step",
+    "order": 40,
+    "aliases": [
+      "complete file-open lesson"
+    ],
+    "reviewState": "verified",
+    "title": "Finish through conditional drivers and completion",
+    "componentIds": [
+      "component.file-system-driver",
+      "component.device-stack",
+      "component.completion"
+    ],
+    "nextStepIds": [],
+    "sourceIds": [
+      "source.io-stack-locations",
+      "source.driver-stacks",
+      "source.irp-completion",
+      "source.createfilew"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "The sources support layered participation and completion while the lesson preserves variability."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Successful synchronous open",
+      "conditions": [
+        "lower processing completes"
+      ],
+      "exclusions": [
+        "one fixed device stack"
+      ]
+    },
+    "goal": "Distinguish a reproducible simulation from a guarantee about every machine.",
+    "instruction": "Simulate the call in two languages. Compare the normalized inputs and the condition attached to the lower drivers.",
+    "termId": "glossary.irp",
+    "eventId": "trace.file-open.12-device-stack",
+    "check": {
+      "outcome": "trust",
+      "prompt": "What does the same simulated trace in two languages establish?",
+      "choices": [
+        "Every Windows open uses this exact driver stack.",
+        "Equivalent inputs follow the same teaching rules.",
+        "A real file exists at the entered path."
+      ],
+      "answer": 1,
+      "rationale": "The simulation assumes a successful local open that needs lower driver work. A real request can involve a different driver stack, and no file was checked.",
+      "claimId": "claim.driver-stack-conditional"
+    }
+  }
+]

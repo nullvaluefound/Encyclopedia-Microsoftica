@@ -1,0 +1,28 @@
+.walk-board,.line-board svg { width:100%; height:auto; max-height:175px; display:block; font-size:13px; font-weight:600; text-anchor:middle; }
+.line-board svg { font:600 17px var(--mono); }
+.walk-highlight { stroke-dasharray:1; }
+.mutex-board b,.bounds-board span { font-size:20px; }
+.depth-bars { display:flex; gap:2px; width:100%; max-width:76px; }
+.depth-bars i { height:7px; flex:1; background:var(--border); border-radius:2px; }
+.depth-bars [data-full=true] { background:var(--native); }
+.bounds-board,.count-board,.progress-demo,.line-board { text-align:center; display:grid; gap:7px; }
+.count-board .program-tiles { gap:3px; }
+.progress-demo > div {
+  position:relative; margin-inline:4%; border:1px solid var(--control); border-radius:7px;
+  overflow:hidden; background:var(--code); padding:17px 4px;
+}
+.progress-demo > div > div {
+  position:absolute; inset:0 auto 0 0; background:color-mix(in srgb,var(--complete) 17%,var(--code));
+  border-bottom:4px solid var(--complete);
+}
+.progress-demo b { position:relative; }
+.progress-demo[data-paused=true] > div > div {
+  background:color-mix(in srgb,var(--warning) 16%,var(--code)); border-color:var(--warning);
+}
+@media (prefers-reduced-motion:no-preference){
+  .shell[data-reduced=false] .progress-demo > div > div { transition:width .35s ease-out; }
+  .shell[data-reduced=false] .walk-highlight { animation:follow-branch .35s ease-out; }
+  .shell[data-reduced=false] .walk-highlight[data-back=true] { animation-name:follow-reverse; }
+}
+@keyframes follow-branch { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@keyframes follow-reverse { from { stroke-dashoffset:-1; } to { stroke-dashoffset:0; } }

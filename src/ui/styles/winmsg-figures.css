@@ -1,0 +1,13 @@
+.wm-envelope,.wm-compare { display:grid; gap:5px; }
+.wm-envelope > div,.wm-compare > div {
+  display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px;
+  padding:8px; background:var(--bench); border:1px solid var(--subtle); border-radius:6px;
+}
+.wm-envelope b,.wm-compare code { min-width:0; margin-right:auto; color:var(--ink); }
+.wm-envelope [data-received=true] { background:var(--selected); color:var(--link); border-color:currentColor; }
+.wm-compare > div:first-child { margin-bottom:5px; border-style:dashed; }
+.wm-compare [data-alert=true] { color:var(--warning); font-weight:600; }
+.wm-advance { justify-self:start; border-color:var(--control); color:var(--link); }
+@media(forced-colors:active) {
+  .wm-envelope [data-received=true] { outline:2px solid Highlight; }
+}

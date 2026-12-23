@@ -1,0 +1,58 @@
+.compact-simulation { display:none; }
+@media(width < 1199.5px) {
+  .shell .meta .compact-simulation { display:inline-block; color:var(--warning); font-weight:600; white-space:nowrap; }
+}
+@media(max-width:499px) {
+  /* Prioritize the trace location, draft state and simulation boundary in a single row. */
+  .shell .meta:has(.compact-simulation) .context-lesson { display:none; }
+  .shell .meta:has(.compact-simulation) .trace-position { flex:0 1 auto; min-width:0; white-space:nowrap; }
+  .shell .meta:has(.compact-simulation) .trace-position b { max-width:clamp(58px,20vw,87px); }
+}
+@media (width < 1199.5px) {
+  .shell .focus-map { display:none; }
+  .shell .context-strip { padding:0 9px 5px; }
+  .shell .rail { padding-inline:9px; border-bottom:1px solid var(--subtle); background:var(--bench); }
+  .shell .rail .rail-content[data-open=true] { display:block; height:auto; }
+  .shell .rail .rail-content[data-open=true] .rail-title { padding-inline:3px; }
+  .rail .rail-commands { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:6px; gap:2px; }
+  .shell .rail-commands .eyebrow { grid-column:1/-1; }
+  .shell .rail .progress .text-link { width:auto; gap:6px; }
+  .shell .rail .progress .next-goal,.shell .rail .progress progress { display:none; }
+  .study-dock { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .shortcut { padding:8px; gap:7px; font-size:12px; }
+  .shortcut .tile-icon { width:30px; height:30px; }
+  .shortcut svg { width:17px; }
+  .shell .brand { padding-left:5px; }
+  .shell .global-header .profile > svg { display:none; }
+  .shell .global-header .actions button { padding-inline:5px; }
+  .shell .meta .scope { display:none; }
+}
+@media (max-width:720px) {
+  .shell .global-header { grid-template-columns:minmax(0,1fr) auto; gap:4px; padding:5px 8px; }
+  .shell .search { grid-row:2; grid-column:1/-1; }
+  .shell .rail-commands,.study-dock { grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+  .shell .brand { font-size:18px; }
+  .shell .profile > span { width:28px; height:28px; }
+  .shell .global-header .actions { gap:0; }
+  .shell .global-header .actions .theme-switch,.shell .global-header .actions .review { display:none; }
+  .shell .rail-commands .mobile-reminders { display:inline-flex; }
+  .shell .rail-commands :is(button,a) { font-size:12px; padding-inline:4px; gap:6px; }
+  .shell .meta span { padding-left:5px; }
+  .shell .meta { gap:6px; }
+  .shell .crumbs { gap:3px; }
+  .shell .crumbs .workflow-name { max-width:40%; flex:0 1 auto; font-size:12px; }
+  .shell .crumbs > strong { flex:1; font-size:12px; }
+  .shell .crumbs .open-trail { font-size:12px; padding-inline:2px; }
+  .shell .crumbs .open-trail span { display:none; }
+  .shell .crumbs dialog:has(.past-selections) { padding:12px; }
+  .shell .shortcut small { font-size:11px; margin-top:2px; }
+}
+@media (max-width:360px) {
+  .shell .search > kbd { display:none; }
+  .shell .search input { padding-inline:37px 8px; }
+  .shell .search:has(>button) input { padding-right:52px; }
+  .shell .brand img,.shell .shortcut .tile-icon { display:none; }
+  .shell .brand { font-size:17px; padding-inline:0; }
+  .shell .shortcut { justify-content:center; }
+  .shell .meta { font-size:11px; }
+}

@@ -1,0 +1,18 @@
+.permission-fields { display:grid; gap:4px; }
+.permission-fields > div {
+  display:flex; gap:7px; flex-wrap:wrap; justify-content:space-between; align-items:center;
+  padding:7px 9px; background:var(--code); border:1px solid var(--border); border-radius:6px;
+}
+.permission-fields > [data-focus=true] { color:var(--link); border-color:currentColor; background:var(--selected); }
+.permission-memory { display:flex; min-height:42px; background:var(--code); border:1px solid var(--control); border-radius:6px; overflow:hidden; }
+.permission-memory > span { background:var(--link); }
+.permission-memory b { display:grid; place-items:center; border-right:1px solid var(--link); color:var(--link); background:var(--selected); }
+.permission-memory i { background:repeating-linear-gradient(-45deg,var(--border) 0 2px,transparent 2px 7px); }
+.permission-matrix { border-collapse:collapse; width:100%; font-size:12px; table-layout:fixed; }
+.permission-matrix :is(th,td) { border-bottom:1px solid var(--border); padding:5px 2px; overflow-wrap:anywhere; }
+.permission-matrix th:first-child { width:43%; text-align:left; font-weight:500; }
+.permission-matrix :is(td,th):not(:first-child) { text-align:center; }
+.permission-matrix :is(td,th):nth-child(2) { color:var(--link); background:var(--selected); }
+@media(prefers-reduced-motion:no-preference){
+  .shell[data-reduced=false] .permission-memory > * { transition:width .28s ease; }
+}

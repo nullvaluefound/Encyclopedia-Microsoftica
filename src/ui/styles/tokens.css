@@ -1,0 +1,50 @@
+:root {
+  color-scheme: dark;
+  --canvas: #02060c;
+  --bench: #050b14;
+  --panel: #08101c;
+  --raised: #0b1726;
+  --selected: #102b43;
+  --code: #050d16;
+  --scrim: #02050acc;
+  --ink: #f1f7fc;
+  --ink2: #a9b9ca;
+  --muted: #97a9be;
+  --subtle: #192b3d;
+  --border: #31506a;
+  --control: #557792;
+  --focus: #9aeaff;
+  --link: #67d4ff;
+  --user: #39e3c9;
+  --native: #54b5ff;
+  --boundary: #cf8fff;
+  --kernel: #f080d9;
+  --driver: #ffc557;
+  --hardware: #4cd2ff;
+  --complete: #46d0bf;
+  --syntax-keyword: #ce9dff;
+  --syntax-string: #9fdfa3;
+  --syntax-literal: #ffca7c;
+  --syntax-call: #65dafa;
+  --syntax-type: #89b7ff;
+  --return: #8ea1b5;
+  --warning: #f2b63f;
+  --error: #ff7c87;
+  --font: "Segoe UI Variable", "Segoe UI", Inter, system-ui, sans-serif;
+  --mono: "Cascadia Code", "Cascadia Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --sm: 4px;
+  --md: 7px;
+  --lg: 10px;
+  --xl: 14px;
+  --full: 9999px;
+  --target: 44px;
+  --gap: 8px;
+  --pad: 16px;
+  --rail: 232px;
+}
+[data-layer="user-mode"] { --layer: var(--user); }
+[data-layer="native-api"] { --layer: var(--native); }
+[data-layer="trust-boundary"] { --layer: var(--boundary); }
+[data-layer="kernel-services"] { --layer: var(--kernel); }
+[data-layer="io-stack"] { --layer: var(--driver); }
+[data-layer="completion"] { --layer: var(--hardware); }

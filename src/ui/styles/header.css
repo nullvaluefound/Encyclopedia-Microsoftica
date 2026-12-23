@@ -1,0 +1,81 @@
+.shell { background:var(--canvas); color:var(--ink); --rail:clamp(184px,15vw,247px); --panel-line:color-mix(in srgb,var(--border) 68%,var(--bench)); }
+.shell .surface { border-color:var(--panel-line); }
+.shell main .surface.workpad { border-color:color-mix(in srgb,var(--native) 55%,var(--panel-line)); }
+.shell main .surface.dossier { border-color:color-mix(in srgb,var(--native) 32%,var(--panel-line)); }
+.shell main :is(.surface.workpad,.surface.dossier):focus-within { border-color:var(--native); }
+.shell .global-header { background:linear-gradient(115deg,var(--panel),var(--bench) 48%); border-color:var(--panel-line); }
+@media (forced-colors:none) {
+  .shell[data-theme=dark] .global-header {
+    background:linear-gradient(100deg,#45d7fa 0%,#368dce 33%,#26436c 68%,#ab78ea 100%) top / 100% 1px no-repeat,
+      linear-gradient(110deg,#071725 0%,#050b14 42%,#070b16 92%,#140f26 100%);
+  }
+  .shell[data-theme=dark] main .surface.dossier {
+    border-color:transparent;
+    background:linear-gradient(var(--panel),var(--panel)) padding-box,
+      linear-gradient(32deg,#12608e 0%,#1e415f 56%,#3884bd 77%,#916ce0 100%) border-box;
+  }
+  .shell[data-theme=dark] main .surface.workpad {
+    border-color:#197fb7;
+    box-shadow:0 0 10px #0b8ad31a, inset 0 1px 8px #30c2fb13;
+  }
+  .shell[data-theme=dark] main .surface:is(.workpad,.dossier):focus-within {
+    border-color:var(--link);
+    box-shadow:0 0 12px #15adf638;
+  }
+}
+.shell .brand { padding-left:14px; gap:8px; font-size:clamp(19px,1.53vw,26px); }
+.review b { position:absolute; border-radius:1em; background:var(--link); font-size:10px; color:var(--bench); padding:2px 4px; right:0; top:2px; }
+.shell .brand b { color:var(--link); }
+.shell .global-header .actions { gap:1px; }
+.shell .profile > span { display:grid; place-content:center; width:32px; height:32px; background:linear-gradient(135deg,var(--selected),var(--raised));
+ color:var(--ink); border-radius:100%; border:1px solid var(--border); }
+.shell .search kbd { font-size:11px; }
+.shell .search-pop button { font-size:14px; color:var(--ink); }
+.shell .global-header .actions button { padding:4px 8px; }
+.shell .global-header .actions button:hover { color:var(--focus); }
+.shell .global-header .actions .open-stories { color:var(--link); padding-inline:8px; }
+.rail-stories { display:none; }
+@media (width < 1199.5px) {
+  .shell .global-header .actions .open-stories { display:none; }
+  .shell .rail .rail-stories { display:inline-flex; float:right; padding-inline:6px; color:var(--link); background:transparent; border-color:transparent; }
+  .shell .rail-content { clear:both; }
+}
+@media (1199.5px <= width < 1510px) {
+  .shell .global-header .actions:has(.portable-storage) :is(.theme-switch,.open-index) span { display:none; }
+}
+@media (1199.5px <= width < 1300px) {
+  .shell .global-header .actions :is(.theme-switch,.portable-storage) span { display:none; }
+}
+.portable-storage { position:relative; font-size:13px; color:var(--link); }
+.portable-storage[data-changed=true] { color:var(--driver); }
+.portable-storage[data-changed=true]::after { content:""; position:absolute; width:7px; height:7px; right:1px; top:5px; background:var(--driver); border-radius:50%; }
+@media (max-width:990px) {
+  .shell .global-header .actions .portable-storage span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+}
+.shell .review { position:relative; }
+.shell .search input { padding-right:66px; }
+@media (min-width:721px) and (max-width:870px) {
+  .shell .search > kbd { display:none; }
+  .shell .search input { padding-right:12px; }
+}
+.shell .search-pop { padding:8px; }
+.shell .search-pop small { font-size:11.5px; margin-block:1px; }
+.shell .search-pop small:first-child { color:var(--link); text-transform:capitalize; }
+.shell .search-pop .search-guide button { display:flex; gap:10px; justify-content:start; align-items:center; }
+.shell .search-guide svg,.shell .search-pop .more-matches { color:var(--link); }
+.rail-system { display:none; }
+.shell .global-header .actions .open-system { color:var(--user); }
+@media (width < 1199.5px) {
+  .shell .global-header .actions .open-system { display:none; }
+  .shell .rail .rail-system { display:inline-flex; float:right; padding-inline:6px; color:var(--user); background:transparent; border-color:transparent; }
+}
+@media (width < 380px) {
+  .shell .rail .rail-system span { display:none; }
+}
+@media (1199.5px <= width < 1410px) {
+  .shell .global-header .actions .open-system span { display:none; }
+  .shell .global-header .actions .theme-switch span { display:none; }
+}
+@media (1199.5px <= width < 1310px) {
+  .shell .global-header .actions .open-index span { display:none; }
+}

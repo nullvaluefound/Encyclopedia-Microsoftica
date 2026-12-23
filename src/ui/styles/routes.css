@@ -1,0 +1,64 @@
+.shell .atlas-toolbar .connect-topics { gap:3px; padding:2px 5px; }
+@container architecture (max-width:946px) {
+  .shell .architecture[data-style="sequence"] .atlas-toolbar .legend .map-count,
+  .shell .architecture[data-style="classic"] .atlas-toolbar .legend > span { display:none; }
+}
+@container architecture (max-width:805px) {
+  .shell .architecture[data-style="overview"] .atlas-toolbar .legend .map-count { display:none; }
+}
+@container architecture (min-width:405px) and (max-width:695px) {
+  .shell .atlas-toolbar .connect-topics span { display:none; }
+}
+.shell dialog:has(.connection-finder) { width:min(680px,calc(100% - 20px)); }
+.connection-finder { font-size:14px; }
+.endpoints { display:grid; grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr); align-items:center; gap:6px; margin-top:14px; }
+.endpoints .endpoint,.endpoint-choices button,.waypoint { justify-content:start; text-align:left; gap:9px; }
+.endpoints .endpoint { padding:10px 12px; justify-content:space-between; height:100%; background:var(--bench); }
+.endpoint small { color:var(--layer); font-weight:500; margin-bottom:4px; }
+.endpoint b { color:var(--ink); font-size:14px; }
+.endpoints .endpoint[aria-expanded=true] { border-color:var(--layer); }
+.endpoints .reverse { color:var(--link); background:none; border:none; }
+.choose-end { margin-top:12px; }
+.choose-end > .bar { align-items:end; }
+.route-options label { display:flex; align-items:center; gap:8px; min-height:44px; cursor:pointer; }
+.choose-end > .bar label { flex:auto; }
+.choose-end > small { margin:9px 0; }
+.endpoint-choices { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.endpoint-choices button { font-weight:500; color:var(--ink); }
+.endpoint-choices svg,.waypoint svg:first-child { color:var(--layer); }
+.endpoint-choices button small { font-size:11px; }
+.route-options input { accent-color:var(--link); width:18px; height:18px; min-width:18px; min-height:18px; margin:0; }
+.route-total { padding-top:10px; border-top:1px solid var(--border); font-weight:600; margin-bottom:9px; }
+.route-list { list-style:none; padding:0; }
+.route-list li { margin:0; }
+.route-list .waypoint { border-color:color-mix(in srgb,var(--layer) 50%,var(--border)); color:var(--ink); padding:5px 12px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--layer) 9%,var(--bench)),var(--bench)); }
+.waypoint svg:last-child { color:var(--ink2); margin-left:auto; }
+.study-link { position:relative; display:flex; align-items:start; gap:8px; padding:11px 0 12px 43px; }
+.study-link::before { content:''; position:absolute; inset:0 auto 0 20px; border-left:1px solid var(--border); }
+.study-link > svg { position:absolute; top:40%; left:11px; padding-block:2px; background:var(--panel); color:var(--link); width:19px; height:24px; }
+.study-link > div { flex:1; min-width:0; }
+.study-link small:first-child { color:var(--link); }
+.study-link .link-name { background:none; text-align:left; padding:4px 0; border:none; color:var(--ink); font-size:14px; }
+.study-link .link-name:hover { text-decoration:underline; }
+.route-list [data-reverse=true] .study-link :is(small:first-child,svg) { color:var(--boundary); }
+.route-list [data-reverse=true] .study-link::before { border-left-style:dashed; }
+.study-link p { font-size:13px; color:var(--ink2); margin:4px 0 0; }
+@media(min-height:600px) {
+  .route-list,.endpoint-choices { max-height:42dvh; overflow:auto; scrollbar-width:thin; scrollbar-color:var(--border) transparent;
+    padding:5px; scroll-padding-block:6px; }
+}
+@media(max-width:560px) {
+  .shell dialog:has(.connection-finder) { padding:12px; }
+  .connection-finder { font-size:13px; }
+  .endpoints { grid-template-columns:minmax(0,1fr) 44px; }
+  .endpoints .reverse { grid-row:1/3; grid-column:2; padding:5px; }
+  .endpoints .reverse svg { transform:rotate(90deg); }
+  .endpoints .endpoint { padding:6px 9px; }
+  .endpoints .endpoint small { margin:0; }
+  .endpoint-choices { grid-template-columns:minmax(0,1fr); }
+  .study-link { gap:3px; padding-left:28px; }
+  .study-link::before { left:11px; }
+  .study-link > svg { left:2px; }
+  .route-list .waypoint { width:100%; }
+}

@@ -1,0 +1,8 @@
+.program-bytes,.program-samples { display:grid; width:98%; gap:3px; grid-template-columns:repeat(6,minmax(0,1fr)); }
+.program-samples { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.program-samples i,.program-bytes i { height:13px; border:1px solid var(--control); background:var(--panel); border-radius:3px; }
+.program-samples [data-lit=true],.program-bytes [data-lit=true] { background:currentColor; }
+.program-tiles.sheet-list,.program-tiles.program-pages,.program-tiles.key-queue { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,95px),1fr)); }
+.program-tiles.key-queue { grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr)); }
+.program-tiles.sheet-list > div { padding:8px; position:relative; border-radius:3px 12px 3px 3px; }
+.program-tiles.sheet-list > div::after { content:""; position:absolute; right:0; top:0; border:5px solid transparent; border-bottom-color:var(--control); border-left-color:var(--control); }

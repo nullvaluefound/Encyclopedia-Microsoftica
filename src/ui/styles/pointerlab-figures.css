@@ -1,0 +1,31 @@
+.mouse-plane {
+  display:grid; justify-items:center; padding:6px;
+  background:radial-gradient(var(--border) 1px,transparent 1px) center/12px 12px var(--bench);
+  border:1px solid var(--panel-line); border-radius:8px;
+}
+.mouse-plane svg { width:100%; min-width:0; max-width:395px; cursor:crosshair; touch-action:none; user-select:none; }
+.mouse-plane[data-client=true] svg { max-width:340px; }
+.mouse-plane rect { fill:var(--raised); stroke:var(--control); stroke-width:1.5; vector-effect:non-scaling-stroke; }
+.mouse-plane rect[data-hit=true] { fill:var(--selected); stroke:var(--link); stroke-width:2; }
+.mouse-plane rect.mouse-client-box { stroke:var(--complete); fill:color-mix(in srgb,var(--complete) 15%,var(--code)); }
+.mouse-plane rect.mouse-client-box[data-hit=true] { stroke-width:3; }
+.mouse-plane text { font:600 18px var(--font); fill:var(--ink); text-anchor:middle; }
+.mouse-plane[data-client=true] text { font-size:8px; }
+.mouse-exclusive,.mouse-delta { stroke:var(--driver); stroke-dasharray:3 3; stroke-width:1.5; fill:none; vector-effect:non-scaling-stroke; }
+.mouse-pin { fill:var(--driver); stroke:var(--driver); stroke-width:1; }
+.mouse-pin circle:first-of-type { fill:var(--code); }
+.mouse-pin circle:last-of-type { stroke:none; }
+.mouse-axis { display:grid; gap:2px; }
+.mouse-axis button { justify-self:center; }
+.mouse-slide { display:grid; grid-template-columns:auto minmax(48px,1fr) auto; align-items:center; gap:6px; }
+.mouse-slide input { width:100%; min-width:0; min-height:44px; accent-color:var(--link); cursor:pointer; margin:0; }
+.mouse-slide b { min-width:3ch; font:600 14px var(--mono); text-align:right; color:var(--link); }
+.mouse-gap { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; row-gap:10px; padding:16px 8px 6px; }
+.mouse-gap > div { position:relative; grid-column:1/-1; height:10px; background:var(--control); border-radius:4px; }
+.mouse-gap > div::after { content:""; position:absolute; left:50%; inset-block:-6px; border-left:2px solid var(--driver); }
+.mouse-gap span { display:block; height:100%; background:var(--link); border-radius:4px; }
+.mouse-gap small:last-child { text-align:right; }
+.mouse-events { display:flex; gap:3px; }
+.mouse-events span { flex:1; min-width:0; display:grid; gap:4px; padding:8px 1px; text-align:center; border:1px solid var(--border); border-radius:6px; background:var(--code); }
+.mouse-events b { font-size:.88em; overflow-wrap:anywhere; }
+.mouse-events [data-hit=true] { background:var(--selected); border-color:var(--link); color:var(--link); }

@@ -1,0 +1,40 @@
+.shell .workpad:has(.trace) .pad-heading { justify-content:start; }
+.shell .workpad:has(.trace) .pad-expand { margin-left:auto; }
+.shell .controls .open-walk { color:var(--boundary); }
+.shell .controls button { white-space:nowrap; flex-shrink:0; }
+@container workpad (max-width:1080px) {
+  .controls button[title]:not(.open-walk,.text-trace) > span { display:none; }
+}
+@container workpad (max-width:900px) {
+  .workpad:has(.trace) .pad-heading .optional-word, .controls .text-trace span { display:none; }
+}
+@container workpad (max-width:810px) {
+  .workpad:has(.trace) .pad-heading .button-tabs button { padding-inline:5px; gap:4px; }
+  .controls button[title] > span { display:none; }
+}
+@container workpad (max-width:735px) {
+  .workpad:has(.trace) .pad-heading .button-tabs button svg { display:none; }
+}
+@container workpad (max-width:685px) {
+  .workpad:has(.trace) .pad-heading .button-tabs { gap:0; }
+  .shell .controls .actions button { padding-inline:4px; }
+  .shell .controls .primary svg { display:none; }
+}
+@media(width < 1199.5px) {
+  .shell .workpad .controls { width:100%; }
+  .shell .workpad .controls strong { display:none; }
+  .shell .workpad .controls .actions { flex:1 1 auto; justify-content:center; }
+  .shell .workpad .controls .actions .open-walk span,.shell .workpad .controls .actions .text-trace span { display:inline; }
+}
+@media(max-width:540px) {
+  .shell .workpad .controls .actions { display:grid; grid-template-columns:minmax(68px,1fr) repeat(3,minmax(44px,1fr)) minmax(54px,1fr); gap:4px; }
+  .shell .workpad .controls .actions .text-trace { grid-column:1/3; }
+  .shell .workpad .controls .actions .open-walk { grid-column:3/6; }
+  .shell .workpad .controls select { width:100%; }
+}
+@media(width >= 1199.5px) {
+  .shell .workpad .controls .actions { flex-wrap:wrap; }
+  .shell .workpad:has(.trace) .pad-expand { margin-left:0; }
+  .shell .workpad .pad-heading .controls { margin-left:auto; }
+  .shell .workpad .pad-heading .controls strong { display:none; }
+}

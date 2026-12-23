@@ -1,0 +1,69 @@
+.course-filters { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:6px; margin-block:12px; }
+.course-filters :is(input,select) { font-size:13px; }
+.course-section h3 { font-size:13px; margin:16px 0 7px; color:var(--link); }
+.course-section .course { justify-content:start; width:100%; text-align:left; margin-bottom:4px; gap:10px; padding:10px 11px; }
+.course > svg:first-child { color:var(--native); }
+.course b { color:var(--ink); display:block; margin-bottom:2px; }
+.course strong { white-space:nowrap; margin-left:auto; font-size:12px; }
+.course .positive { color:var(--complete); }
+.personal label,.pending-only { display:flex; align-items:center; min-height:44px; gap:10px; cursor:pointer; }
+.personal fieldset { margin-block:8px 12px; }
+.personal legend { font-size:14px; font-weight:600; padding:0 0 5px; }
+.personal input[type=checkbox],.pending-only input { width:18px; height:18px; min-width:18px; min-height:18px; margin:0; accent-color:var(--link); }
+.personal .sizing label { display:block; }
+.personal input[type=range] { display:block; padding:0; margin:0; accent-color:var(--link); }
+.progress-brief { display:flex; align-items:center; gap:15px; padding:13px; border-radius:9px; margin:12px 0; background:var(--raised); }
+.progress-brief > strong { font-size:29px; color:var(--complete); }
+.progress-brief > div { flex:1; min-width:0; }
+.progress-brief progress { display:block; width:100%; height:10px; margin:6px 0; accent-color:var(--complete); }
+.skill-bars { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:10px 0; }
+.skill-bars button { --tint:var(--native); display:grid; grid-template-columns:1fr auto; gap:5px 8px; padding:10px 12px; color:var(--ink); }
+.skill-bars button[data-outcome=boundary] { --tint:var(--boundary); }
+.skill-bars button[data-outcome=trust] { --tint:var(--driver); }
+.skill-bars button[data-outcome=responsibility] { --tint:var(--user); }
+.skill-bars button[aria-expanded=true] { border-color:var(--tint); background:color-mix(in srgb,var(--tint) 8%,var(--bench)); }
+.skill-bars span { display:flex; gap:7px; text-align:left; align-items:center; }
+.skill-bars strong { white-space:nowrap; font:12px var(--mono); }
+.skill-bars :is(svg,strong) { color:var(--tint); }
+.skill-bars .earned { grid-column:1/-1; height:4px; background:var(--subtle); border-radius:2px; }
+.skill-bars .earned i { background:var(--tint); height:100%; border-radius:2px; }
+.skill-bars small { grid-column:1/-1; text-align:left; color:var(--warning); }
+.skill-detail p { font-size:14px; }
+.skill-detail ol { max-height:29dvh; overflow:auto; list-style:none; padding:6px; border:1px solid var(--subtle); border-radius:7px; scrollbar-width:thin; }
+.skill-detail button { width:100%; justify-content:space-between; text-align:left; margin-bottom:3px; }
+.skill-detail button[data-review=true] strong { color:var(--warning); }
+.skill-detail strong { color:var(--link); }
+@media(max-width:490px) {
+  .skill-bars button { grid-template-columns:1fr; justify-items:start; padding:7px; }
+  .skill-bars .earned { width:100%; }
+  .skill-bars svg { display:none; }
+}
+.paths-browser { display:grid; gap:8px; }
+.paths-browser h3, .paths-browser p { margin:0; }
+.paths-browser > p { margin-block:6px; }
+.path-card { border:1px solid var(--panel-line); border-radius:9px; background:var(--panel); }
+.path-card h3 button, .path-steps button, .continue-path { display:grid; width:100%; gap:10px;
+  grid-template-columns:auto minmax(0,1fr) auto; text-align:left; padding:10px 13px; }
+.path-card h3 button { border-color:transparent; color:var(--ink); background:transparent; font-size:15px; }
+.path-card h3 button[aria-expanded=true] { color:var(--link); }
+.path-card h3 small { margin-block:3px; }
+.path-card h3 progress { display:block; width:100%; height:6px; accent-color:var(--complete); }
+.path-marker { color:var(--native); display:grid; place-items:center; width:29px; height:29px; border-radius:50%;
+  background:color-mix(in srgb,var(--native) 10%,var(--bench)); font-family:var(--mono); }
+.path-steps { padding:4px 14px 12px; font-size:14px; }
+.path-steps ol { padding:0; margin:7px 0 0; list-style:none; display:grid; gap:4px; }
+.path-steps button { background:var(--bench); padding-block:8px; }
+.path-steps strong,.lesson-path { color:var(--link); }
+.lesson-path { margin-bottom:6px; }
+.continue-path { border-color:var(--native); background:var(--selected); color:var(--ink); margin-bottom:6px; }
+.continue-path small { margin-bottom:3px; color:var(--link); }
+.continue-path svg { color:var(--link); }
+@media(max-width:430px){
+  .path-card h3 button,.path-steps button,.continue-path { gap:6px; padding-inline:6px; }
+  .path-steps { padding-inline:7px; }
+  .path-steps button { grid-template-columns:minmax(0,1fr) auto; }
+  .path-steps svg { display:none; }
+  .course-filters { grid-template-columns:minmax(0,1fr); }
+  .course-section .course { gap:5px; padding-inline:5px; }
+  .course > svg:last-child { display:none; }
+}

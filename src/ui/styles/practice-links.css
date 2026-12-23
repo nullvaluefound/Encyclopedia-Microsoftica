@@ -1,0 +1,21 @@
+.walk-title .rebuild-start { color:var(--link); font-size:13px; gap:6px; padding-inline:9px; }
+.walk-title:has(.rebuild-start) { display:flex; flex-wrap:wrap; }
+.walk-title:has(.rebuild-start) b { flex:1; min-width:min(250px,100%); }
+.walk-title .rebuild-start+small { white-space:normal; }
+.rebuild-switch { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:5px 12px; margin:12px 0; }
+.rebuild-switch > div { display:flex; gap:3px; flex-wrap:wrap; }
+.rebuild-switch > div button { font-size:14px; padding-inline:10px; }
+.rebuild-switch > span { font-size:13px; color:var(--complete); }
+.course-browser .rebuild-switch > small { display:block; flex-basis:100%; font-size:13px; color:var(--ink2); }
+@media(max-width:910px) {
+  .walk-title:has(.rebuild-start) b { flex-basis:100%; }
+}
+@media(max-width:620px) {
+  .walk-title:has(.rebuild-start) { gap:4px; }
+  .walk-title:has(.rebuild-start) small { max-width:none; font-size:11px; }
+  .walk-title .rebuild-start,.rebuild-switch > div button { font-size:12px; gap:4px; padding-inline:6px; }
+  .walk-title:has(.rebuild-start) .seq-format button { padding-inline:5px; }
+}
+@media(max-width:395px) {
+  .walk-title:has(.rebuild-start) :is(.seq-format,.rebuild-start) svg { display:none; }
+}

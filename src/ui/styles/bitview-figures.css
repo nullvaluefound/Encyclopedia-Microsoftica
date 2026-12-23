@@ -1,0 +1,9 @@
+.bc-slots { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:3px; }
+.bc-slots span { display:grid; place-items:center; background:var(--bench); border:1px dashed var(--border); min-height:24px; font:600 14px var(--mono); border-radius:3px; }
+.bc-slots span[data-fits=true] { border:1px solid var(--control); }
+.bc-slots span[data-fits=true][data-need=true] { background:var(--selected); color:var(--link); }
+.bc-slots span[data-null=true] { box-shadow:inset 0 -2px currentColor; }
+.bc-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.bc-pair div { display:grid; align-content:center; gap:4px; text-align:center; border:1px solid var(--border); border-radius:6px; background:var(--bench); padding:9px 4px; overflow-wrap:anywhere; }
+.bc-pair div[data-on=true] { border-color:var(--link); background:var(--selected); }
+.bc-pair b { color:var(--link); font-family:var(--mono); }

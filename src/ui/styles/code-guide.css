@@ -1,0 +1,111 @@
+.expression-note .bar { padding-block:5px; line-height:1.4; }
+.expression-note b { display:block; font:600 13px/1.4 var(--mono); }
+.expression-note .actions { gap:4px; border-top:1px solid var(--panel-line); }
+.expression-note button { flex:1 1 110px; overflow-wrap:anywhere; }
+.expression-note small { color:var(--ink2); }
+.editor-tabs .guide-button {
+  padding-inline:5px; gap:5px; margin-left:auto; border-color:transparent;
+  color:var(--link); background:none; font-size:12px;
+}
+.shell .editor-tabs .swap-editor { margin-left:0; min-width:44px; }
+.simulator .editor-tabs { gap:0; }
+.shell dialog:has(.guide) { width:min(972px,calc(100% - 20px)); }
+.guide { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+.guide p { font-size:14px; line-height:1.55; }
+.guide h3 { line-height:1.4; font-size:17px; }
+.guide-head,.guide-bottom,.guide-head span,.goal-credit,.guide-keys,.guide-keys span {
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px;
+}
+.guide-head,.guide-bottom { justify-content:space-between; gap:6px 12px; }
+.guide-head span,.goal-credit { font-size:12px; color:var(--complete); }
+.guide-head h3 { font:600 18px/1.45 var(--mono); color:var(--link); }
+.guide-steps { display:grid; gap:5px; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.guide-steps button { padding:3px; gap:7px; border-color:var(--subtle); background:var(--bench); }
+.guide-steps i { display:grid; place-items:center; border:1px solid currentColor; border-radius:100%; width:21px; height:21px; font:12px var(--mono); }
+.guide-columns { display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr); gap:20px; align-items:start; }
+.guide-listing { display:grid; grid-template-columns:minmax(0,1fr); align-content:start;
+  background:var(--bench); border:1px solid var(--border); border-radius:9px; font-size:13px; }
+.guide-listing .bar { padding-inline:14px 8px; }
+.guide-excerpt { max-height:min(368px,40dvh); white-space:pre-wrap; overflow-wrap:anywhere; position:relative; display:block;
+  border-block:1px solid var(--subtle); border-radius:0; padding:10px 0; overflow:auto;
+  tab-size:4; scrollbar-color:var(--control) var(--bench); }
+.guide-line { display:grid; gap:10px; grid-template-columns:4ch minmax(0,1fr);
+  padding:1px 10px 1px 3px; border-left:2px solid transparent; background:var(--code); }
+.guide-line code,.guide-line i { font:13px/1.55 var(--mono); color:var(--ink); }
+.guide-line i { color:var(--muted); text-align:right; user-select:none; }
+.guide-line[data-current=true] { background:var(--selected); border-color:var(--link); }
+.guide-line[data-current=true] i { color:var(--link); font-weight:600; }
+.guide-keys { gap:6px 14px; padding:11px 12px; font-size:12px; color:var(--ink2); }
+.guide mark { border-bottom:1px dashed currentColor; font-weight:600; color:var(--native);
+  background:color-mix(in srgb,var(--native) 8%,var(--bench)); }
+.guide mark[data-mark=input] { color:var(--driver); border-bottom-style:solid;
+  background:color-mix(in srgb,var(--driver) 8%,var(--bench)); }
+.guide-keys mark { padding:1px 3px; font-family:var(--mono); }
+.guide-anchor,.guide-aside,.practice-check { border:1px solid var(--subtle); background:var(--bench); padding:12px; border-radius:8px; }
+.guide-lesson { padding-top:7px; }
+.guide-anchor { border-left:3px solid var(--layer); }
+.guide-anchor .text-link { color:var(--layer); padding-inline:0; }
+.guide-anchor p { margin:0 0 12px; }
+.guide-fields { display:flex; gap:6px; flex-wrap:wrap; margin:10px 0; }
+.guide-fields button { display:grid; grid-template-columns:minmax(0,1fr); justify-items:start; text-align:left; gap:4px; padding:7px 11px; flex:1 auto; }
+.guide-fields span:first-letter,.practice-input label:first-letter { text-transform:uppercase; }
+.guide-fields code { font:600 14px/1.5 var(--mono); color:var(--driver); }
+.syntax-guide { margin:11px 0 0; display:grid; grid-template-columns:minmax(0,1fr); gap:8px; font-size:13px; }
+.syntax-guide legend { margin-bottom:8px; font-weight:600; padding:0; color:var(--ink2); }
+.syntax-guide .actions button { flex:auto; padding:4px 8px; font:600 13px var(--mono); }
+.guide mark[data-mark=syntax],.syntax-guide button[aria-pressed=true] {
+  color:var(--boundary); background:color-mix(in srgb,var(--boundary) 10%,var(--bench)); border-color:currentColor;
+}
+.syntax-guide b { color:var(--boundary); }
+.syntax-guide .guide-aside p { margin:5px 0 0; }
+.practice-input { display:flex; align-items:end; flex-wrap:wrap; gap:4px 8px; margin-bottom:8px; }
+.practice-factor { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding-bottom:8px; color:var(--link); }
+.practice-input label { flex:1 1 150px; min-width:0; }
+.practice-input input,.practice-input select { font:13px var(--mono); color:var(--ink); }
+.practice-input input[aria-invalid=true] { border-color:var(--error); }
+.practice-input button { flex:1 0 auto; }
+.practice-check { margin-top:10px; display:grid; grid-template-columns:minmax(0,1fr); gap:6px; }
+.practice-check p { margin:0; }
+.practice-check b { color:var(--warning); }
+.practice-check[data-success=true] b { color:var(--complete); }
+.practice-check button { justify-self:start; }
+.guide-bottom { padding-top:8px; border-top:1px solid var(--subtle); }
+.practice-meter { background:var(--bench); border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin:8px 0 16px; font-size:13px; }
+.practice-meter progress { display:block; width:100%; height:8px; margin:6px 0; accent-color:var(--complete); }
+@container workpad (max-width:646px) {
+  .guide-button span { display:none; }
+}
+@container workpad (max-width:700px) {
+  .shell .simulator .editor-tabs .tabs button { padding-inline:2px; }
+}
+@media (width >= 1199.5px) {
+  .simulator .editor-tabs:has(.guide-button) .tabs { flex:1; flex-wrap:nowrap; min-width:0; }
+  .shell[data-large=true] .simulator .editor-tabs .guide-button span { display:none; }
+  .shell[data-large=true] .editor-tabs .tabs button { flex-shrink:0; }
+}
+@media(max-width:760px) {
+  .shell dialog:has(.guide) { padding:12px; }
+  .guide { gap:9px; }
+  .guide-steps button { gap:4px; }
+  .guide-columns { grid-template-columns:minmax(0,1fr); gap:9px; }
+  .guide-excerpt { max-height:clamp(96px,24dvh,220px); padding-block:6px; }
+  .guide-line { gap:6px; padding-right:6px; grid-template-columns:3ch minmax(0,1fr); }
+  .guide-line code,.guide-line i { font-size:12px; }
+  .guide-keys { padding:6px 10px; }
+  .guide-bottom .actions { margin-left:auto; }
+  .guide-lesson { padding-top:0; }
+  .guide-lesson p { margin-block:6px; }
+}
+@media(max-width:520px) {
+  .guide-steps i,.guide-button span { display:none; }
+  .guide-steps button { font-size:12px; }
+  .guide-head h3 { font-size:15px; }
+  .guide-head small { font-size:11.5px; }
+}
+@media(max-width:360px) {
+  .simulator .editor-tabs .guide-button span { display:inline; }
+}
+@media(forced-colors:active) {
+  .guide-line[data-current=true] { border-color:Highlight; }
+  .guide mark { color:MarkText; background:Mark; }
+}

@@ -1,0 +1,20 @@
+.rg-surface { display:grid; place-items:center; gap:6px; padding:10px; background:var(--code); border:1px solid var(--border); border-radius:8px; }
+.rg-surface svg { width:100%; max-width:336px; fill:none; }
+.rg-surface svg[data-pick=true] { cursor:crosshair; touch-action:none; }
+.rg-surface text { font:500 .65px sans-serif; text-anchor:middle; fill:var(--ink2); }
+.rg-surface > div { display:flex; gap:5px 14px; justify-content:center; flex-wrap:wrap; }
+.rg-a,.rg-b { stroke-width:.11; }
+.rg-a { stroke:var(--link); }
+.rg-b { stroke:var(--driver); stroke-dasharray:.32 .2; }
+.rg-surface b:first-child { color:var(--link); }
+.rg-surface b:nth-child(2) { color:var(--driver); }
+.rg-cell { stroke:var(--border); stroke-width:.05; fill:var(--bench); }
+.rg-cell[data-on=true] { fill:var(--complete); fill-opacity:.35; }
+.rg-hatch,.rg-outside { stroke-width:.14; stroke-linecap:round; }
+.rg-hatch { stroke:var(--complete); }
+.rg-outside,.rg-border { stroke:var(--ink); }
+.rg-border { stroke-width:.075; }
+.rg-marker { stroke:var(--ink); stroke-width:.14; fill:var(--code); }
+.rg-fill { fill:var(--ink); }
+.rg-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr)); gap:6px 14px; }
+.rg-controls label { display:grid; min-width:0; }

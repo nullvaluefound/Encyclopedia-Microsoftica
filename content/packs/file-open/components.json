@@ -1,0 +1,547 @@
+[
+  {
+    "id": "component.application",
+    "kind": "component",
+    "order": 10,
+    "aliases": [
+      "calling application"
+    ],
+    "reviewState": "verified",
+    "title": "User-mode application",
+    "componentType": "application",
+    "layer": "user-mode",
+    "responsibility": "Initiates the supported file-open request and receives either a handle or a Win32 failure result.",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.createfilew",
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Both primary sources describe an application initiating the request."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Read-only local OPEN_EXISTING",
+      "conditions": [
+        "user-mode caller"
+      ],
+      "exclusions": [
+        "kernel caller"
+      ]
+    },
+    "shortTitle": "Application"
+  },
+  {
+    "id": "component.createfilew",
+    "kind": "component",
+    "order": 20,
+    "aliases": [
+      "CreateFile"
+    ],
+    "reviewState": "verified",
+    "title": "CreateFileW",
+    "componentType": "api",
+    "layer": "user-mode",
+    "responsibility": "Defines the supported Win32 contract for opening the existing file and returning an application handle.",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.createfilew"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The public API contract directly supports this responsibility."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Read-only local OPEN_EXISTING",
+      "conditions": [
+        "GENERIC_READ",
+        "OPEN_EXISTING"
+      ],
+      "exclusions": [
+        "create",
+        "overwrite",
+        "remote"
+      ]
+    },
+    "shortTitle": "CreateFileW"
+  },
+  {
+    "id": "component.kernel32",
+    "kind": "component",
+    "order": 30,
+    "aliases": [
+      "Kernel32.dll"
+    ],
+    "reviewState": "verified",
+    "title": "Kernel32 user-mode boundary",
+    "componentType": "library",
+    "layer": "user-mode",
+    "responsibility": "Carries the documented user-mode request toward Ntdll without being modeled as a stable internal implementation contract.",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The security-model scenario explicitly names Kernel32.dll in the handoff."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Documented file creation/open path",
+      "conditions": [
+        "Win32 request"
+      ],
+      "exclusions": [
+        "export forwarding details"
+      ]
+    },
+    "shortTitle": "Kernel32"
+  },
+  {
+    "id": "component.ntdll",
+    "kind": "component",
+    "order": 40,
+    "aliases": [
+      "Ntdll.dll"
+    ],
+    "reviewState": "verified",
+    "title": "Ntdll",
+    "componentType": "library",
+    "layer": "native-api",
+    "responsibility": "Receives the documented Kernel32 handoff, prepares the NT-form name, and invokes the Native API service.",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Microsoft documents these actions in the file-creation security scenario."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Valid Win32 path",
+      "conditions": [
+        "user-mode handoff"
+      ],
+      "exclusions": [
+        "undocumented implementation details"
+      ]
+    },
+    "shortTitle": "Ntdll"
+  },
+  {
+    "id": "component.ntcreatefile",
+    "kind": "component",
+    "order": 50,
+    "aliases": [
+      "NtCreateFile"
+    ],
+    "reviewState": "verified",
+    "title": "NtCreateFile",
+    "componentType": "api",
+    "layer": "native-api",
+    "responsibility": "Represents the Native API system-service contract used as architectural context beneath CreateFileW.",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.ntcreatefile",
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Microsoft documents both the function and its place in the security scenario."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Native API context for FILE_OPEN",
+      "conditions": [
+        "user-mode name NtCreateFile"
+      ],
+      "exclusions": [
+        "public app-development recommendation",
+        "ZwCreateFile differences"
+      ]
+    },
+    "shortTitle": "NtCreateFile"
+  },
+  {
+    "id": "component.system-service-boundary",
+    "kind": "component",
+    "order": 60,
+    "aliases": [
+      "user-kernel transition"
+    ],
+    "reviewState": "verified",
+    "title": "System-service boundary",
+    "componentType": "boundary",
+    "layer": "trust-boundary",
+    "responsibility": "Marks the security-relevant transition from the user-mode Native API context into kernel handling.",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "inferred",
+    "confidence": {
+      "level": "medium",
+      "rationale": "The source places Ntdll before Ntoskrnl handling; the named boundary is a teaching abstraction."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "User-mode Native API request",
+      "conditions": [
+        "system service invoked"
+      ],
+      "exclusions": [
+        "CPU-specific dispatch mechanics"
+      ]
+    },
+    "shortTitle": "Service boundary"
+  },
+  {
+    "id": "component.io-manager",
+    "kind": "component",
+    "order": 70,
+    "aliases": [
+      "I/O Manager"
+    ],
+    "reviewState": "verified",
+    "title": "I/O Manager",
+    "componentType": "kernel-service",
+    "layer": "kernel-services",
+    "responsibility": "Handles NtCreateFile, coordinates object and access work, and dispatches the create request to the responsible driver layer.",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The security-model scenario enumerates these I/O Manager responsibilities."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "File-handle creation",
+      "conditions": [
+        "NtCreateFile handled"
+      ],
+      "exclusions": [
+        "all I/O Manager responsibilities"
+      ]
+    },
+    "shortTitle": "I/O Manager"
+  },
+  {
+    "id": "component.object-manager",
+    "kind": "component",
+    "order": 80,
+    "aliases": [
+      "Object Manager"
+    ],
+    "reviewState": "verified",
+    "title": "Object Manager",
+    "componentType": "kernel-service",
+    "layer": "kernel-services",
+    "responsibility": "Resolves object-path elements and traversal rights before returning control to the owner of file and device objects.",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The source explicitly describes object resolution and traversal-right checks."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "File object path resolution",
+      "conditions": [
+        "object path supplied"
+      ],
+      "exclusions": [
+        "reparse-specific behavior"
+      ]
+    },
+    "shortTitle": "Object Manager"
+  },
+  {
+    "id": "component.access-checks",
+    "kind": "component",
+    "order": 90,
+    "aliases": [
+      "access validation"
+    ],
+    "reviewState": "verified",
+    "title": "Layered access checks",
+    "componentType": "kernel-service",
+    "layer": "kernel-services",
+    "responsibility": "Preserves the distinct Object Manager, I/O Manager, and driver checks relevant to granting the requested access.",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "high",
+      "rationale": "Each check is documented; their grouping is intentionally pedagogical."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Successful read access",
+      "conditions": [
+        "required rights present"
+      ],
+      "exclusions": [
+        "privilege bypass",
+        "device-specific policy"
+      ]
+    },
+    "shortTitle": "Access checks"
+  },
+  {
+    "id": "component.irp-mj-create",
+    "kind": "component",
+    "order": 100,
+    "aliases": [
+      "create IRP"
+    ],
+    "reviewState": "verified",
+    "title": "IRP_MJ_CREATE request",
+    "componentType": "request",
+    "layer": "io-stack",
+    "responsibility": "Carries the create/open major function toward the file-system or device driver after required access succeeds.",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation",
+      "source.irp-major-codes"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Both sources directly support this request type and dispatch."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Existing-file open",
+      "conditions": [
+        "access checks succeed"
+      ],
+      "exclusions": [
+        "read IRP",
+        "write IRP"
+      ]
+    },
+    "shortTitle": "IRP_MJ_CREATE"
+  },
+  {
+    "id": "component.file-system-driver",
+    "kind": "component",
+    "order": 110,
+    "aliases": [
+      "FSD"
+    ],
+    "reviewState": "verified",
+    "title": "File-system driver",
+    "componentType": "driver",
+    "layer": "io-stack",
+    "responsibility": "Handles the file-system portion of the create/open request and may pass required work to lower drivers.",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation",
+      "source.io-stack-locations"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "medium",
+      "rationale": "File-system participation is documented, while exact processing varies by file system and configuration."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Local file-system target",
+      "conditions": [
+        "file-system driver owns target namespace"
+      ],
+      "exclusions": [
+        "specific NTFS/ReFS internals",
+        "filter ordering"
+      ]
+    },
+    "shortTitle": "File system"
+  },
+  {
+    "id": "component.device-stack",
+    "kind": "component",
+    "order": 120,
+    "aliases": [
+      "storage stack"
+    ],
+    "reviewState": "verified",
+    "title": "Conditional device and storage stack",
+    "componentType": "device-stack",
+    "layer": "io-stack",
+    "responsibility": "Represents lower driver participation only when the chosen file system and target require it, without fixing one topology.",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.io-stack-locations",
+      "source.driver-stacks"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "Layered device participation is documented; this bounded node avoids unsupported topology claims."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Local storage-backed file",
+      "conditions": [
+        "lower driver work required"
+      ],
+      "exclusions": [
+        "one universal stack",
+        "hardware-specific path"
+      ]
+    },
+    "shortTitle": "Device stack"
+  },
+  {
+    "id": "component.completion",
+    "kind": "component",
+    "order": 130,
+    "aliases": [
+      "completion result"
+    ],
+    "reviewState": "verified",
+    "title": "Completion and handle result",
+    "componentType": "result",
+    "layer": "completion",
+    "responsibility": "Models successful request completion and the return of a usable file handle to the calling application.",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.createfilew",
+      "source.ntcreatefile",
+      "source.irp-completion"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "The return contracts are documented; the unified completion node is a teaching abstraction."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Successful synchronous open",
+      "conditions": [
+        "request succeeds"
+      ],
+      "exclusions": [
+        "asynchronous pending state",
+        "failure unwinding"
+      ]
+    },
+    "shortTitle": "Handle returned"
+  }
+]

@@ -1,0 +1,21 @@
+.powershell-flow,.powershell-view { display:grid; gap:5px; }
+.powershell-flow > div,.powershell-view > div,.powershell-bucket {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 8px;
+  padding:7px 10px; border-radius:6px; background:var(--code); border:1px solid var(--border);
+}
+.powershell-flow [data-selected=true],.powershell-view > div:last-child {
+  background:var(--selected); color:var(--link); border-color:currentColor;
+}
+.powershell-view { padding:8px; border:1px solid var(--link); border-radius:9px; }
+.powershell-view[data-under=true] { border-color:transparent; }
+.powershell-bucket > div,.powershell-actions { display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
+.powershell-bucket > div { min-height:31px; }
+.powershell-bucket b {
+  color:var(--link); background:var(--selected); border:1px solid currentColor;
+  padding:5px 8px; border-radius:5px;
+}
+.powershell-actions button { flex:1; min-height:44px; padding:4px 6px; }
+@media(prefers-reduced-motion:no-preference) {
+  .shell[data-reduced=false] .powershell-bucket b { animation:ps-arrival .28s ease-out; }
+}
+@keyframes ps-arrival { from { transform:translateX(-5px); opacity:.5; } }

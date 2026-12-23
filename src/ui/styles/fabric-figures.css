@@ -1,0 +1,12 @@
+.fabric-bits,.fabric-ports,.fabric-displays { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px; text-align:center; }
+.fabric-bits b,.fabric-ports b,.fabric-displays b { padding:9px 2px; background:var(--bench); border:1px dashed var(--control); border-radius:4px; font-size:12px; }
+.fabric-bits b { font-family:var(--mono); }
+.fabric-ports { border-bottom:3px solid var(--link); padding-bottom:16px; }
+.fabric-ports b { position:relative; }
+.fabric-ports [data-on=true]::after { content:""; position:absolute; background:currentColor; width:2px; height:17px; left:50%; top:100%; }
+.fabric-bits [data-on=true],.fabric-ports [data-on=true],.fabric-displays [data-on=true] { background:var(--selected); color:var(--link); border:1px solid currentColor; }
+.fabric-bits [data-spill=true] { outline:2px dashed currentColor; outline-offset:2px; }
+.fabric-displays b { padding-block:18px; margin-bottom:10px; border-width:3px; box-shadow:0 7px 0 -2px var(--control); }
+@media(prefers-reduced-motion:no-preference){
+  .shell:not([data-reduced=true]) :is(.fabric-ports,.fabric-bits,.fabric-displays) [data-on=true] { animation:figure-enter .25s ease-out; }
+}

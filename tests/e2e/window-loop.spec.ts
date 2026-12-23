@@ -1,0 +1,171 @@
+import {startAtlas} from './navigation';
+import {expect,test,type Page} from '@playwright/test';
+import {createRequire} from 'node:module';
+
+const axePath=createRequire(import.meta.url).resolve('axe-core/axe.min.js');
+const button=(page:Page,name:string)=>page.getByRole('button',{name,exact:true});
+async function open(page:Page,width:number,manual=false){
+  test.setTimeout(65000);
+  await page.setViewportSize({width,height:width>820?768:740});
+  await page.emulateMedia({reducedMotion:manual?'reduce':'no-preference'});
+  await page.addInitScript({path:axePath});
+  await startAtlas(page);
+  await expect(page.locator('#top')).toHaveAttribute('data-topic-id','workflow.windows',{timeout:18000});
+  const ask=page.locator('#global-search');
+  await page.keyboard.press('Control+k');
+  await ask.fill('How do I create a window in C++?');
+  await expect(page.locator('#search-results [role=option]').first()).toContainText('CreateWindowExW');
+  await ask.press('Enter');
+  const action=(s:string)=>button(page,s);
+  const launch=action('Interact with window');
+  const dialog=page.getByRole('dialog',{name:'Window message lab'});
+  await expect(launch).toBeEnabled();
+  const loop=dialog.getByRole('status');
+  const grid=action('Place marker in client area');
+  const select=dialog.getByLabel('Message step',{exact:true});
+  const frame=async(n:number)=>{await select.selectOption(String(n-1));};
+  const finish=()=>action('Finish event').click();
+  return {action,launch,dialog,loop,grid,frame,finish};
+}
+async function audit(page:Page){
+  const issues=await page.evaluate(async()=>{
+    const {axe}=window as unknown as {axe:{run(root:Document,options:{runOnly:string[]}):Promise<{
+      violations:{id:string;nodes:{target:string[];failureSummary:string}[]}[]
+    }>}};
+    const {violations}=await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa','wcag22aa']});
+    return violations.map(v=>[v.id,v.nodes.slice(0,2).map(n=>[n.target,n.failureSummary])]);
+  });
+  expect(issues).toEqual([]);
+}
+
+for(const width of [1366,320]){
+  test('follows a keyboard event, updates the model and repaints the previous data at '+width,async({page})=>{
+    const {action,launch,dialog,loop,grid,frame,finish}=await open(page,width,true);
+    await launch.focus();
+    await page.evaluate(()=>new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+    await expect(launch).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('dialog[open]')).toHaveCount(1);
+    await expect(dialog.locator('.loop-head')).toContainText('Untitled · Draft preview · Line 4 · C/C++');
+    await expect(action('Play')).toHaveCount(0);
+    await expect(dialog.locator('.loop-bounds')).toContainText('320 × 180');
+    await grid.press('End');
+    await grid.press('Shift+ArrowLeft');
+    await grid.press('ArrowUp');
+    await expect(dialog.locator('.loop-bounds')).toContainText('Aim · 309, 178');
+    await grid.press('Enter');
+    await expect(loop).toContainText('A click arrives');
+    await expect(action('Step')).toBeFocused();
+    await expect(action('Step')).toBeInViewport({ratio:.95});
+    await expect(dialog.locator('.loop-records')).toContainText('WM_LBUTTONDOWN → WM_LBUTTONUP');
+    await frame(8);
+    await expect(loop).toContainText('InvalidateRect(hwnd, &areas[0], FALSE)');
+    await expect(dialog.locator('.loop-mark')).toHaveCount(0);
+    await expect(dialog.locator('.loop-surface')).toContainText('(309, 178)');
+    await expect(dialog.locator('.loop-surface')).toContainText('Blank');
+    await expect(dialog.getByRole('link').first()).toHaveAttribute('href',/nf-winuser-invalidaterect$/);
+    await expect.poll(()=>dialog.evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0);
+    await audit(page);
+    await finish();
+    await expect(dialog.locator('.loop-mark')).toHaveAttribute('transform','translate(309 178)');
+    const translate=dialog.getByLabel('Translate keys');
+    await translate.uncheck();
+    await action('Key A').click();
+    await frame(3);
+    await expect(loop).toContainText('Skip translation');
+    await finish();
+    await expect(dialog.locator('.loop-client text')).toHaveCount(0);
+    await translate.check();
+    await dialog.getByLabel('Request repaint after input').uncheck();
+    await action('Key B').click();
+    await frame(3);
+    await expect(loop).toContainText('Queue “b”');
+    await expect(dialog.locator('.loop-records')).toContainText('WM_CHAR');
+    await expect(dialog.locator('.loop-records')).toContainText('WM_KEYDOWN');
+    for(const [name,fragment] of [['rust','&mut msg'],['python','byref(msg)'],['csharp','ref msg'],['powershell','[ref]$msg'],['c','&msg']] as const){
+      await dialog.getByLabel('Message code language').selectOption(name);
+      await expect(loop).toContainText(fragment);
+    }
+    await finish();
+    await expect(loop).toContainText('The display is behind');
+    await expect(dialog.locator('.loop-client text')).toHaveCount(0);
+    await action('Repaint').click();
+    await frame(4);
+    await expect(loop).toContainText('BeginPaint');
+    await expect(dialog.locator('.loop-records')).toContainText('Validated');
+    await expect(dialog.locator('.loop-client text')).toHaveCount(0);
+    await action('Step').press('Enter');
+    await expect(dialog.locator('.loop-client text')).toHaveText('b');
+    await action('Previous message step').click();
+    await expect(dialog.locator('.loop-client text')).toHaveCount(0);
+    await finish();
+    await expect(dialog.locator('.loop-client text')).toHaveText('b');
+    await dialog.getByLabel('Accept close requests').uncheck();
+    await action('Close sample').click();
+    await finish();
+    await expect(grid).toBeEnabled();
+    await dialog.getByLabel('Accept close requests').check();
+    await action('Close sample').click();
+    await frame(4);
+    await expect(loop).toContainText('PostQuitMessage(0)');
+    await expect(dialog.locator('.loop-records')).toContainText('WM_DESTROY');
+    await finish();
+    await expect(loop).toContainText('GetMessageW returns zero');
+    await expect(dialog.locator('.loop-records')).toContainText('WM_QUIT');
+    await expect(grid).toHaveCount(0);
+    await expect(action('Key A')).toBeDisabled();
+    await expect.poll(()=>dialog.evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0);
+    await action('Reset sample').press('Enter');
+    await expect(grid).toBeEnabled();
+    await expect(loop).toContainText('Your window has focus');
+    await expect(dialog.locator('.loop-mark')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await expect(launch).toBeFocused();
+    await expect(page.locator('.program-choice')).toContainText('0 /');
+    await expect(page.locator('.program-run')).toContainText('Step 0 / 4');
+    await action('Next call').press('Enter');
+    await expect(launch).toBeDisabled();
+    await expect(page.locator('.loop-requires')).toContainText('ShowWindow');
+    await page.locator('.program-trace button').nth(2).click();
+    await launch.click();
+    await expect(dialog.locator('.loop-head')).toContainText('Current step · Line 3');
+    await dialog.locator('summary').filter({hasText:'Related labs'}).click();
+    await action('Translate a key').click();
+    await expect(page.getByLabel('Multi-call lab',{exact:true})).toHaveValue('keyboard');
+    await expect(page.getByLabel('Multi-call lab',{exact:true})).toBeFocused();
+  });
+}
+
+test('plays a pointer event, pauses on a manual step and opens a component in the correct map',async({page})=>{
+  const {action,launch,dialog,loop,grid,frame}=await open(page,851);
+  await page.locator('.program-notes summary').filter({hasText:'Worked solution'}).click();
+  await action('Load solution').click();
+  await action('Simulate program').click();
+  await launch.click();
+  await expect(dialog.locator('.loop-head')).toContainText('Atlas · Earlier step · Line 6');
+  const drawing=grid.locator('svg');
+  await expect(drawing).toBeVisible();
+  await drawing.scrollIntoViewIfNeeded();
+  const box=await drawing.boundingBox();
+  if(!box)throw Error('No client rect');
+  await page.mouse.click(box.x+box.width*.25,box.y+box.height*.25);
+  await expect(loop).toContainText('A click arrives');
+  const click=await dialog.locator('.loop-scrub strong').innerText();
+  const coords=click.match(/\d+/g)?.map(Number)??[];
+  expect(Math.abs((coords[0]??0)-160)).toBeLessThan(4);
+  expect(Math.abs((coords[1]??0)-90)).toBeLessThan(4);
+  await dialog.getByLabel('Event playback speed').selectOption('2');
+  await action('Play').click();
+  await expect(loop).toContainText('Step 2 of');
+  await action('Step').click();
+  await expect(action('Play')).toBeVisible();
+  await frame(8);
+  await expect(loop).toContainText('Request a repaint');
+  const inspect=dialog.locator('.loop-output button:has(svg)').last();
+  const title=(await inspect.innerText()).trim();
+  await inspect.click();
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await expect(page.locator('#top')).toHaveAttribute('data-topic-id','workflow.painting');
+  await expect(page.locator('#dossier-title')).toHaveText(title);
+});

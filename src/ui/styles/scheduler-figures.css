@@ -1,0 +1,18 @@
+.scheduler-list,.instance-lanes { display:grid; gap:5px; }
+.scheduler-list > div { display:flex; gap:10px; align-items:center; background:var(--panel); border-radius:6px; padding:5px; }
+.scheduler-list b { color:var(--link); background:var(--selected); padding:5px 8px; border-radius:3px; }
+.scheduler-grid,.scheduler-period { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; text-align:center; font-size:12px; }
+.scheduler-period { grid-template-columns:repeat(auto-fit,minmax(54px,1fr)); }
+.scheduler-grid b,.scheduler-period b { display:grid; place-content:center; padding-block:7px; background:var(--bench); border:1px dashed var(--border); border-radius:4px; }
+.scheduler-grid [data-on=true],.scheduler-period [data-on=true] {
+  border:1px solid var(--link); background:var(--selected); color:var(--link); box-shadow:inset 0 -3px currentColor;
+}
+.scheduler-grid [data-at=true],.scheduler-period [data-at=true] { outline:2px solid var(--focus); outline-offset:0; }
+.instance-lanes > div { height:20px; background:var(--raised); position:relative; border-radius:5px; margin-bottom:3px; }
+.instance-lanes b { position:absolute; inset:1px auto 1px 0; border-radius:4px; background:var(--native); }
+.instance-lanes div:last-child b { background:var(--user); }
+.instance-lanes i { position:absolute; inset:-3px auto -3px 0; width:3px; background:var(--ink); outline:1px solid var(--bench); transform:translateX(-50%); }
+@media(forced-colors:active) {
+  .instance-lanes b { border:3px solid Highlight; }
+  .instance-lanes i { border-inline-start:2px solid CanvasText; }
+}

@@ -1,0 +1,76 @@
+.opening .brand,.opening-title { display:flex; align-items:center; }
+.opening .brand { color:var(--ink); font-weight:650; }
+.opening .global-header [role=status] { padding-inline:14px; color:var(--ink2); font-size:14px; }
+.opening-title { min-height:44px; gap:8px; padding-inline:12px; color:var(--link); font-size:14px; }
+.opening .rail ol { list-style:none; padding:0; }
+.opening .rail button { justify-content:start; width:100%; text-align:left; border-color:transparent; background-color:transparent; }
+.opening .rail button span { color:var(--link); min-width:20px; }
+.opening.shell .context-strip { justify-content:start; color:var(--ink2); gap:12px; }
+.opening .rail button[aria-current=step] { background:var(--selected); border-color:var(--native); }
+.opening .context-strip b { color:var(--ink); }
+.opening-detail { grid-area:2 / 2 / 4; padding:16px; }
+.opening-detail h2 { font-size:19px; margin-block:5px; }
+.opening-detail h3 { border-top:1px solid var(--border); margin-top:16px; padding-top:12px; }
+.opening-detail p,.opening-step p { line-height:1.53; color:var(--ink2); font-size:14px; }
+.opening-step { grid-area:3 / 1; padding:14px; }
+.opening-step small { color:var(--link); margin-bottom:5px; }
+.opening main .architecture { display:flex; flex-direction:column; }
+.opening main .projections { flex:1; min-height:0; }
+@media (width < 1199.5px) {
+  .shell.opening .global-header { grid-template-columns:auto 1fr; }
+  .shell.opening .rail { display:none; }
+  .shell.opening .context-strip { display:flex; }
+  .shell.opening main :is(.architecture,.opening-detail,.opening-step) { display:block; }
+  .shell.opening .opening-detail,.shell.opening .opening-step { margin-top:9px; }
+  .opening .architecture .projections:has(.layer-scroll) { height:460px; }
+  .opening .architecture .projections:has(.platform-map) { height:420px; }
+}
+@media (max-width:420px) {
+  .opening .global-header [role=status] { padding-inline:6px; font-size:12px; }
+  .shell.opening .context-strip { flex-wrap:wrap; gap:3px 10px; }
+}
+
+/* First paint while an address outside the opening map is verified. */
+.atlas-load {
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  justify-content:center; margin:auto; padding:28px 18px; min-height:100dvh;
+  background:radial-gradient(ellipse at center, var(--panel), var(--canvas) 64%);
+}
+.load-wordmark {
+  display:flex; gap:11px; align-items:center; font-size:clamp(23px,4.7vw,28px);
+  line-height:1.2; letter-spacing:-.04em; font-weight:650;
+}
+.atlas-load .load-wordmark b { color:var(--link); font-weight:inherit; }
+.load-schematic {
+  display:grid; grid-template-columns:repeat(5,1fr); gap:18px;
+  position:relative; margin:29px 0; width:min(100%,285px);
+}
+.load-schematic::before {
+  content:""; position:absolute; width:90%; left:5%; top:50%; height:1px;
+  background:linear-gradient(90deg,var(--user),var(--native),var(--boundary),var(--driver),var(--hardware));
+}
+.load-schematic i {
+  display:grid; place-items:center; z-index:1; color:var(--user);
+  height:25px; border:1px solid; background:var(--panel); border-radius:var(--sm);
+}
+.load-schematic i::before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+.load-schematic i:nth-child(2) { color:var(--native); animation-delay:.15s; }
+.load-schematic i:nth-child(3) { color:var(--boundary); animation-delay:.3s; }
+.load-schematic i:nth-child(4) { color:var(--driver); animation-delay:.45s; }
+.load-schematic i:nth-child(5) { color:var(--hardware); animation-delay:.6s; }
+@media (prefers-reduced-motion:no-preference) {
+  .load-schematic i { animation:prepare-atlas .9s ease-out both; }
+}
+@keyframes prepare-atlas {
+  0%,100% { box-shadow:none; }
+  45% { box-shadow:0 0 11px currentColor; }
+}
+.atlas-load h1 { font-size:clamp(18px,4vw,22px); line-height:1.35; font-weight:600; }
+.atlas-load p { color:var(--link); font-size:14px; margin-block:6px 14px; }
+.atlas-load small { max-width:40ch; }
+.atlas-load.failed button { margin-top:14px; padding-inline:16px; }
+.atlas-load.failed p { max-width:50ch; color:var(--ink2); }
+.atlas-load.failed h1 { margin-top:26px; color:var(--warning); }
+noscript:has(h2) { display:block; text-align:center; padding:22px; }
+body:has(noscript h2) .atlas-load { min-height:auto; padding-top:10vh; }
+body:has(noscript h2) .atlas-load :is(h1,p,small) { display:none; }

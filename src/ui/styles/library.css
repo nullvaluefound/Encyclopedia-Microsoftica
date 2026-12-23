@@ -1,0 +1,58 @@
+button.path-saved > svg { color:var(--driver); flex:none; }
+.shell dialog:has(.saved-library) { width:min(680px,calc(100% - 24px)); }
+.saved-metrics { display:flex; gap:12px; align-items:center; font-size:13px; color:var(--ink2); }
+.saved-metrics b { color:var(--ink); font-size:17px; }
+.saved-metrics progress { flex:1; min-width:20px; height:8px; accent-color:var(--complete); }
+.saved-library > p { font-size:13px; }
+.saved-filters { display:grid; grid-template-columns:1fr 1.3fr 1fr; gap:8px; margin-top:8px; }
+.saved-filters select { font-size:14px; }
+.saved-count { min-height:44px; }
+.saved-count p { margin:0; color:var(--link); font-size:13px; font-weight:600; }
+.saved-entry { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:12px; margin:0 0 9px; padding:8px 14px 12px; }
+.saved-entry .saved-title { justify-self:start; font-size:16px; line-height:1.35; font-weight:600; padding-left:0; }
+.saved-entry .saved-title svg { flex:none; }
+.saved-entry .remove-saved { grid-column:2; grid-row:1; border-color:transparent; background:transparent; font-size:12px; padding:4px; }
+.saved-entry .remove-saved[hidden] { display:none; }
+.saved-entry :is(p,small,section,button:not(.remove-saved,.saved-title)) { grid-column:1/-1; }
+.saved-entry small span { color:var(--link); }
+.saved-entry .note { line-height:1.5; margin-top:10px; color:var(--ink); padding-left:12px; border-left:2px solid var(--driver); }
+.saved-entry:first-of-type { margin-top:0; }
+@media(max-width:510px){
+  .shell dialog:has(.saved-library) { padding:12px; }
+  .saved-metrics { gap:6px; }
+  .saved-filters { grid-template-columns:1fr 1fr; gap:5px; }
+  .saved-filters select { font-size:13px; padding-inline:5px; }
+  .saved-filters select:nth-child(2) { grid-row:1; grid-column:1/-1; }
+  .saved-entry { padding:6px 9px 9px; column-gap:0; grid-template-columns:minmax(0,1fr); }
+  .saved-entry .remove-saved { grid-area:auto; justify-self:end; }
+  .saved-entry .saved-title { font-size:15px; }
+}
+.browse-listings { display:flex; width:100%; justify-content:space-between; margin:10px 0; padding:9px 12px; text-align:left; border-color:var(--control); color:var(--user); }
+button.browse-listings span { flex:1; }
+.browse-listings small { margin-top:3px; }
+.open-listing { color:var(--link); }
+.example-snippet + .open-listing,.dossier .open-listing { width:100%; margin-block:5px; }
+.recorded-result { display:flex; width:100%; padding:5px 8px; text-align:left; border-color:var(--control); background:var(--bench); color:var(--user); margin:7px 0; }
+button.recorded-result span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.recorded-result strong { display:block; margin-top:4px; color:var(--warning); }
+button.recorded-result code { white-space:pre-wrap; color:var(--ink); font-variant-ligatures:none; }
+
+.saved-scope { display:grid; gap:5px; padding:10px; color:var(--link); background:var(--bench); margin-bottom:12px; border-left:3px solid currentColor; }
+.saved-scope small { display:block; color:var(--ink2); line-height:1.48; }
+.path-saved { width:100%; padding:7px 11px; gap:10px; text-align:left; justify-content:start; }
+button.path-saved > span { min-width:0; flex:1; }
+.path-saved :is(strong,small) { display:block; line-height:1.42; }
+.path-saved strong { font-size:14px; color:var(--ink); font-weight:600; }
+.path-saved small { font-size:12px; color:var(--muted); font-weight:400; }
+.lesson-saved { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; margin-block:12px; align-items:stretch; }
+.lesson-saved:has(> :only-child) { grid-template-columns:minmax(0,1fr); }
+.path-progress .pp-foot { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:7px; }
+.path-progress .pp-foot .guide-trigger { margin:0; padding-inline:9px; }
+.path-progress .pp-current { padding:9px 11px; background:var(--bench); display:grid; gap:4px; border-left:3px solid var(--link); }
+.pp-current small { color:var(--ink2); line-height:1.45; }
+.pp-current strong { overflow-wrap:anywhere; line-height:1.4; font-size:14px; }
+.pp-current b { font-weight:600; color:var(--link); }
+.pp-current .text-link { justify-self:start; text-align:left; }
+@media(max-width:570px){
+  .lesson-saved,.path-progress .pp-foot { grid-template-columns:minmax(0,1fr); }
+}

@@ -1,0 +1,129 @@
+.shell dialog:has(.step-player) { width:min(1032px,calc(100% - 18px)); padding-top:0; max-height:94dvh; }
+.step-player { gap:8px; overflow-wrap:anywhere; }
+.step-code .guide-listing .bar { min-height:42px; padding-right:12px; }
+.step-controls,.step-rail,.step-footer { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+.step-controls { background:var(--panel); padding-block:3px; }
+.step-content > small { color:var(--ink2); }
+.step-controls > strong { margin-left:auto; font:600 14px var(--mono); color:var(--link); }
+.step-controls .primary { min-width:110px; }
+.step-rail { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--border) transparent; padding:3px 0; }
+.step-rail button { min-width:61px; flex:1 0 auto; padding:3px 7px; border:1px solid var(--subtle); font:600 12px var(--font); color:var(--ink2); flex-direction:column; gap:1px; }
+.step-code { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; min-width:0; }
+.step-code .actions button { font-size:13px; }
+.step-notes { min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:3px 12px; }
+.step-annotation { --shade:var(--link); width:100%; padding:13px; background:var(--bench); border:1px solid var(--border); border-radius:7px; margin-bottom:5px; }
+.step-annotation small { display:block; color:var(--shade); font-size:13px; }
+.step-annotation strong { font-size:13px; }
+.step-annotation h3 { margin:6px 0; }
+.step-controls button { white-space:nowrap; }
+.step-annotation code { display:block; margin-block:10px; padding:10px; color:var(--shade); font:600 15px/1.55 var(--mono); white-space:pre-wrap;
+  border-left:2px solid var(--shade); background:color-mix(in srgb,var(--shade) 7%,var(--code)); }
+.step-annotation p { margin:9px 0 0; }
+.step-annotation dl { margin:10px 0 0; }
+.step-annotation dt { color:var(--ink2); font-size:13px; }
+.step-annotation dd { margin:0; font:600 13px/1.45 var(--mono); color:var(--link); }
+.step-footer small { max-width:70%; }
+.step-rail button span { font:600 12px var(--mono); color:var(--link); }
+@media(max-width:760px) {
+  .step-player { gap:6px; }
+  .step-controls .primary { min-width:65px; }
+  .step-controls { gap:4px; }
+  .step-controls button,.step-controls select { font-size:12px; padding-inline:7px; }
+  .step-controls button[aria-pressed] span { display:none; }
+  .step-content > .guide-columns { gap:7px; }
+  .step-footer small { max-width:100%; }
+  .step-code .guide-listing .bar { min-height:33px; }
+  .step-player .guide-excerpt { max-height:clamp(72px,17dvh,148px); }
+  .step-player .guide-keys { display:none; }
+  .step-code .actions { gap:2px; }
+  .step-code .actions button { padding:3px 4px; font-size:12px; }
+  .step-annotation { padding:10px; }
+  .step-annotation code { font-size:13px; padding:6px; margin-block:6px; }
+}
+.shell dialog:has(.step-player) > .bar { flex:none; background:var(--panel); margin:0; padding:4px 0; }
+.step-content { display:grid; grid-auto-rows:max-content; align-content:start; grid-template-columns:minmax(0,1fr); gap:inherit; min-height:0; }
+@media(min-height:431px) {
+  .shell dialog[open]:has(> .step-player) { display:flex; flex-direction:column; overflow:clip; }
+  dialog > .step-player { display:flex; flex-direction:column; min-height:0; }
+  .step-player > .guide-head,.step-controls { flex:none; }
+  .step-content { overflow:auto; padding:5px; margin:-5px; scroll-padding-block:5px; scrollbar-width:thin; scrollbar-color:var(--control) transparent; }
+}
+.step-controls select { width:auto; }
+.step-controls [aria-pressed=true] { color:var(--driver); border-color:var(--driver); background:var(--bench); }
+.step-rail button[data-kind=input] span { color:var(--driver); }
+.step-rail button[data-kind=argument] span { color:var(--complete); }
+.step-rail button[aria-current] { background:var(--selected); color:var(--ink); border-color:var(--link); }
+.step-rail button[data-stop=true] { box-shadow:inset 0 3px var(--driver); }
+.step-rail button:focus-visible { outline-offset:-3px; }
+.step-code .guide-listing { position:static; }
+.step-code .guide-keys { padding:6px 12px; }
+.step-code .actions { justify-content:space-between; }
+.step-annotation[data-kind=input] { --shade:var(--driver); }
+.step-annotation[data-kind=argument] { --shade:var(--complete); }
+.step-annotation dl div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:7px; padding-block:7px; border-top:1px solid var(--subtle); }
+.step-footer { justify-content:space-between; border-top:1px solid var(--subtle); }
+@keyframes trace-code { from { transform:translateY(-5px); } }
+@media(prefers-reduced-motion:no-preference) {
+  .step-player[data-playing=true] .step-annotation { animation:trace-code .25s ease-out; }
+}
+@media(max-height:430px) {
+  .shell dialog:has(.step-player) > .bar { position:sticky; top:0; z-index:11; }
+  .shell dialog:has(.step-player) { scroll-padding-top:59px; }
+}
+@media(max-width:460px) {
+  .shell dialog:has(.step-player) { max-width:calc(100% - 10px); width:calc(100% - 10px); padding:0 8px 8px; }
+  .step-player .guide-head h3 { font-size:15px; }
+  .step-controls button span { display:none; }
+  .step-controls .primary { min-width:44px; }
+  .step-controls strong { font-size:12px; }
+  .step-controls select { padding-inline:2px; }
+  .step-controls button { padding-inline:3px; }
+}
+@media(max-width:365px) {
+  .step-controls strong { display:none; }
+  .step-controls { justify-content:space-between; }
+}
+
+.step-code .actions { gap:4px; }
+.step-player .step-map-head h3 { font-size:15px; }
+.step-code .actions button[aria-expanded=true] { color:var(--ink); background:var(--selected); }
+.step-map { display:grid; gap:7px; grid-template-columns:minmax(0,1fr); background:var(--bench); border:1px solid var(--border); padding:12px; border-radius:8px; }
+.step-player:has(.step-map) { gap:5px; }
+@media (min-width:1050px) and (min-height:690px) {
+  .step-player:has(.step-map) .guide-excerpt { max-height:clamp(100px,calc(94dvh - 568px),245px); padding-block:4px; }
+  .step-player:has(.step-map) .step-code .bar { min-height:32px; }
+  .step-player:has(.step-map) .guide-keys { padding-block:3px; }
+  .step-player:has(.step-map) .step-code { gap:1px; }
+  .step-player:has(.step-map) .step-map { padding-block:8px; gap:4px; }
+}
+.step-map-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 12px; }
+.step-map-head small { color:var(--ink2); }
+.step-places { display:flex; overflow-x:auto; padding-block:4px 6px; scrollbar-width:thin; scrollbar-color:var(--control) transparent; }
+.step-places button { flex:1 0 100px; position:relative; display:flex; flex-direction:column; justify-content:center; text-wrap:balance;
+  gap:4px; font-size:12px; min-height:69px; padding:5px; line-height:1.25; background:var(--panel); border-color:color-mix(in srgb,var(--layer) 60%,var(--subtle)); }
+.step-places button span { display:flex; gap:6px; align-items:center; color:var(--layer); font:600 13px var(--mono); }
+.step-places button b { font-weight:600; max-width:100%; overflow-wrap:anywhere; }
+.step-places small { font-size:12px; color:var(--layer); }
+.step-places > span[aria-hidden] { display:flex; flex:0 0 16px; align-items:center; color:var(--layer); }
+.step-places button:is(:hover,[aria-current]) { background:color-mix(in srgb,var(--layer) 13%,var(--panel)); border-color:var(--layer); }
+.step-places [aria-current] { box-shadow:inset 0 -3px var(--layer); }
+.step-places button:focus-visible { outline-offset:-4px; }
+.step-place { display:flex; align-items:center; flex-wrap:wrap; gap:4px 18px; border-left:3px solid var(--layer); padding:3px 0 3px 12px; }
+.step-place > div:first-child { flex:1 1 480px; min-width:0; }
+.step-place small { color:var(--layer); font-size:13px; }
+.step-place h4 { margin:3px 0; font-size:15px; }
+.step-place p { margin:0; color:var(--ink2); font-size:14px; }
+.step-place .actions { gap:5px 10px; margin-left:auto; }
+.step-place .actions button { font-size:13px; }
+@media (max-width:760px) {
+  .step-map { padding:9px; gap:4px; }
+  .shell dialog:has(.step-player) > .bar > h2 { font-size:17px; }
+  .step-places button { flex-basis:98px; }
+  .step-place { padding-left:9px; }
+  .step-place .actions { justify-content:space-between; margin-left:0; }
+  .step-place .actions button { font-size:12px; padding-inline:5px; }
+}
+@media (forced-colors:active) {
+  .step-places [aria-current] { outline:3px double Highlight; outline-offset:-2px; }
+  .step-places [aria-current] b { text-decoration:underline; }
+}

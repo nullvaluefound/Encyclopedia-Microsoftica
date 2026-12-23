@@ -1,0 +1,232 @@
+[
+  {
+    "id": "example.file-open.c",
+    "kind": "language-example",
+    "order": 10,
+    "aliases": [
+      "C/C++ file-open example"
+    ],
+    "reviewState": "verified",
+    "language": "c",
+    "file": "examples/open-existing.c",
+    "claimIds": [
+      "claim.createfilew-contract",
+      "claim.open-existing",
+      "claim.shared-read",
+      "claim.completion"
+    ],
+    "license": {
+      "mode": "original",
+      "name": "Project-authored example",
+      "verified": true,
+      "usageNote": "Original minimal teaching example; not copied from Microsoft documentation."
+    },
+    "sourceIds": [
+      "source.createfilew"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "This teaching fragment models the documented argument values. It omits setup, error handling and handle cleanup."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Read-only local OPEN_EXISTING",
+      "conditions": [
+        "existing path supplied"
+      ],
+      "exclusions": [
+        "production error reporting",
+        "asynchronous I/O"
+      ]
+    },
+    "title": "C/C++",
+    "subset": "The read argument accepts GENERIC_READ, 0x80000000 or 2147483648. Set sharing to FILE_SHARE_READ, 1 or 0."
+  },
+  {
+    "id": "example.file-open.csharp",
+    "kind": "language-example",
+    "order": 20,
+    "aliases": [
+      "C# file-open example"
+    ],
+    "reviewState": "verified",
+    "language": "csharp",
+    "file": "examples/open-existing.cs",
+    "claimIds": [
+      "claim.createfilew-contract",
+      "claim.open-existing",
+      "claim.shared-read",
+      "claim.completion"
+    ],
+    "license": {
+      "mode": "original",
+      "name": "Project-authored example",
+      "verified": true,
+      "usageNote": "Original minimal teaching example; not copied from Microsoft documentation."
+    },
+    "sourceIds": [
+      "source.createfilew"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "This teaching fragment models the documented argument values. It omits setup, error handling and handle cleanup."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Read-only local OPEN_EXISTING",
+      "conditions": [
+        "existing path supplied"
+      ],
+      "exclusions": [
+        "production error reporting",
+        "asynchronous I/O"
+      ]
+    },
+    "title": "C#",
+    "subset": "Keep the P/Invoke declaration and named arguments. Use 0x80000000 or 2147483648 for access and 1 or 0 for sharing."
+  },
+  {
+    "id": "example.file-open.rust",
+    "kind": "language-example",
+    "order": 30,
+    "aliases": [
+      "Rust file-open example"
+    ],
+    "reviewState": "verified",
+    "language": "rust",
+    "file": "examples/open-existing.rs",
+    "claimIds": [
+      "claim.createfilew-contract",
+      "claim.open-existing",
+      "claim.shared-read",
+      "claim.completion"
+    ],
+    "license": {
+      "mode": "original",
+      "name": "Project-authored example",
+      "verified": true,
+      "usageNote": "Original minimal teaching example; not copied from Microsoft documentation."
+    },
+    "sourceIds": [
+      "source.createfilew"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "This teaching fragment models the documented argument values. It omits setup, error handling and handle cleanup."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Read-only local OPEN_EXISTING",
+      "conditions": [
+        "existing path supplied"
+      ],
+      "exclusions": [
+        "production error reporting",
+        "asynchronous I/O"
+      ]
+    },
+    "title": "Rust",
+    "subset": "Keep the bindings and unsafe block. Read accepts GENERIC_READ, 0x80000000 or 2147483648. Set sharing to FILE_SHARE_READ, 1 or 0."
+  },
+  {
+    "id": "example.file-open.python",
+    "kind": "language-example",
+    "order": 40,
+    "aliases": [
+      "Python file-open example"
+    ],
+    "reviewState": "verified",
+    "language": "python",
+    "file": "examples/open-existing.py",
+    "claimIds": [
+      "claim.createfilew-contract",
+      "claim.open-existing",
+      "claim.shared-read",
+      "claim.completion"
+    ],
+    "license": {
+      "mode": "original",
+      "name": "Project-authored example",
+      "verified": true,
+      "usageNote": "Original minimal teaching example; not copied from Microsoft documentation."
+    },
+    "sourceIds": [
+      "source.createfilew"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "This teaching fragment models the documented argument values. It omits setup, error handling and handle cleanup."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Read-only local OPEN_EXISTING",
+      "conditions": [
+        "existing path supplied"
+      ],
+      "exclusions": [
+        "production error reporting",
+        "asynchronous I/O"
+      ]
+    },
+    "title": "Python",
+    "subset": "Keep the ctypes declarations and display line. Use 0x80000000 or 2147483648 for access and 1 or 0 for sharing."
+  },
+  {
+    "id": "example.file-open.powershell",
+    "kind": "language-example",
+    "order": 50,
+    "aliases": [
+      "PowerShell file-open example"
+    ],
+    "reviewState": "verified",
+    "language": "powershell",
+    "file": "examples/open-existing.ps1",
+    "claimIds": [
+      "claim.createfilew-contract",
+      "claim.open-existing",
+      "claim.shared-read",
+      "claim.completion"
+    ],
+    "license": {
+      "mode": "original",
+      "name": "Project-authored example",
+      "verified": true,
+      "usageNote": "Original minimal teaching example; not copied from Microsoft documentation."
+    },
+    "sourceIds": [
+      "source.createfilew"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "This teaching fragment models the documented argument values. It omits setup, error handling and handle cleanup."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Read-only local OPEN_EXISTING",
+      "conditions": [
+        "existing path supplied"
+      ],
+      "exclusions": [
+        "production error reporting",
+        "asynchronous I/O"
+      ]
+    },
+    "title": "PowerShell",
+    "subset": "The example assumes an existing Atlas.Native interop binding. Use 2147483648 for read access and 1 or 0 for sharing."
+  }
+]

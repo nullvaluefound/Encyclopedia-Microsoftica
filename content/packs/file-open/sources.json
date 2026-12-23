@@ -1,0 +1,529 @@
+[
+  {
+    "id": "source.createfilew",
+    "kind": "source",
+    "order": 10,
+    "aliases": [
+      "CreateFileW documentation"
+    ],
+    "reviewState": "verified",
+    "publisher": "Microsoft",
+    "title": "CreateFileW function (fileapi.h)",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew",
+    "locator": "Parameters dwDesiredAccess, dwShareMode and dwCreationDisposition, return value and synchronous I/O handles",
+    "accessedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "evidenceRole": "primary-contract",
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Local existing-file open through the supported Win32 API",
+      "conditions": [
+        "GENERIC_READ",
+        "OPEN_EXISTING",
+        "FILE_FLAG_OVERLAPPED absent"
+      ],
+      "exclusions": [
+        "Creation",
+        "overwrite",
+        "remote paths",
+        "asynchronous handles"
+      ]
+    },
+    "license": {
+      "mode": "link-only",
+      "name": "Microsoft Learn Terms of Use",
+      "url": "https://learn.microsoft.com/en-us/legal/termsofuse",
+      "verified": false,
+      "usageNote": "Deep-link and paraphrase only; no Microsoft prose or imagery is copied."
+    },
+    "usageNote": "Supports the public application-facing contract and scenario flags."
+  },
+  {
+    "id": "source.ntcreatefile",
+    "kind": "source",
+    "order": 20,
+    "aliases": [
+      "NtCreateFile documentation"
+    ],
+    "reviewState": "verified",
+    "publisher": "Microsoft",
+    "title": "NtCreateFile function (ntifs.h)",
+    "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/ntifs/nf-ntifs-ntcreatefile",
+    "locator": "Function contract; IoStatusBlock; return value; requirements and remarks",
+    "accessedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "evidenceRole": "primary-contract",
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Native system service context for an existing-file open",
+      "conditions": [
+        "FILE_OPEN",
+        "synchronous completion modeled"
+      ],
+      "exclusions": [
+        "ZwCreateFile semantics",
+        "kernel-driver implementation guidance"
+      ]
+    },
+    "license": {
+      "mode": "link-only",
+      "name": "Microsoft Learn Terms of Use",
+      "url": "https://learn.microsoft.com/en-us/legal/termsofuse",
+      "verified": false,
+      "usageNote": "Deep-link and paraphrase only."
+    },
+    "usageNote": "Provides Native API parameters and completion-result context, not a recommendation for app development."
+  },
+  {
+    "id": "source.security-file-creation",
+    "kind": "source",
+    "order": 30,
+    "aliases": [
+      "Windows file creation security path"
+    ],
+    "reviewState": "verified",
+    "publisher": "Microsoft",
+    "title": "Windows Security Model for Driver Developers",
+    "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/driversecurity/windows-security-model",
+    "locator": "Windows security model scenario: Creating a file, steps 1–9",
+    "accessedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "evidenceRole": "architecture-path",
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Documented user-mode to kernel file-handle creation path",
+      "conditions": [
+        "valid Win32 file name",
+        "access checks succeed"
+      ],
+      "exclusions": [
+        "specific file-system internals",
+        "filter-specific behavior"
+      ]
+    },
+    "license": {
+      "mode": "link-only",
+      "name": "Microsoft Learn Terms of Use",
+      "url": "https://learn.microsoft.com/en-us/legal/termsofuse",
+      "verified": false,
+      "usageNote": "Original teaching sequence cites the page; its diagram is not copied."
+    },
+    "usageNote": "Primary evidence for Kernel32, Ntdll, NtCreateFile, I/O Manager, Object Manager, access checks, and IRP_MJ_CREATE."
+  },
+  {
+    "id": "source.irp-major-codes",
+    "kind": "source",
+    "order": 40,
+    "aliases": [
+      "IRP major codes"
+    ],
+    "reviewState": "verified",
+    "publisher": "Microsoft",
+    "title": "IRP major function codes",
+    "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/irp-major-function-codes",
+    "locator": "Major function code definition and IRP_MJ_CREATE listing",
+    "accessedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "evidenceRole": "driver-model",
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Driver dispatch semantics for the modeled create/open request",
+      "conditions": [
+        "kernel-mode driver stack"
+      ],
+      "exclusions": [
+        "device-specific dispatch details"
+      ]
+    },
+    "license": {
+      "mode": "link-only",
+      "name": "Microsoft Learn Terms of Use",
+      "url": "https://learn.microsoft.com/en-us/legal/termsofuse",
+      "verified": false,
+      "usageNote": "Deep-link and paraphrase only."
+    },
+    "usageNote": "Supports the meaning of IRP major function codes and the presence of IRP_MJ_CREATE."
+  },
+  {
+    "id": "source.io-stack-locations",
+    "kind": "source",
+    "order": 50,
+    "aliases": [
+      "I/O stack locations"
+    ],
+    "reviewState": "verified",
+    "publisher": "Microsoft",
+    "title": "I/O Stack Locations",
+    "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/i-o-stack-locations",
+    "locator": "Layered-driver stack locations and file-system/mass-storage example",
+    "accessedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "evidenceRole": "driver-model",
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "IRP movement through layered file-system and storage drivers",
+      "conditions": [
+        "layered driver request"
+      ],
+      "exclusions": [
+        "fixed device topology",
+        "filter-specific ordering"
+      ]
+    },
+    "license": {
+      "mode": "link-only",
+      "name": "Microsoft Learn Terms of Use",
+      "url": "https://learn.microsoft.com/en-us/legal/termsofuse",
+      "verified": false,
+      "usageNote": "Deep-link and paraphrase only; upstream imagery is not copied."
+    },
+    "usageNote": "Supports the conditional layered-driver teaching abstraction."
+  },
+  {
+    "id": "source.driver-stacks",
+    "kind": "source",
+    "order": 60,
+    "aliases": [
+      "Driver stack overview"
+    ],
+    "reviewState": "verified",
+    "publisher": "Microsoft",
+    "title": "Driver stacks",
+    "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/driver-stacks",
+    "locator": "Driver stack definition and technology driver stacks",
+    "accessedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "evidenceRole": "driver-model",
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Conditional device and storage participation",
+      "conditions": [
+        "request requires lower driver participation"
+      ],
+      "exclusions": [
+        "one universal storage topology"
+      ]
+    },
+    "license": {
+      "mode": "link-only",
+      "name": "Microsoft Learn Terms of Use",
+      "url": "https://learn.microsoft.com/en-us/legal/termsofuse",
+      "verified": false,
+      "usageNote": "Deep-link and paraphrase only."
+    },
+    "usageNote": "Supports the driver-stack abstraction without claiming one fixed hardware path."
+  },
+  {
+    "id": "source.irp-completion",
+    "kind": "source",
+    "order": 70,
+    "aliases": [
+      "IRP completion guidance"
+    ],
+    "reviewState": "verified",
+    "publisher": "Microsoft",
+    "title": "When to Complete an IRP",
+    "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/when-to-complete-an-irp",
+    "locator": "Completion conditions and IoCompleteRequest guidance",
+    "accessedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "evidenceRole": "driver-model",
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Modeled successful completion return",
+      "conditions": [
+        "request processing finishes"
+      ],
+      "exclusions": [
+        "one mandated completion routine for every driver"
+      ]
+    },
+    "license": {
+      "mode": "link-only",
+      "name": "Microsoft Learn Terms of Use",
+      "url": "https://learn.microsoft.com/en-us/legal/termsofuse",
+      "verified": false,
+      "usageNote": "Deep-link and paraphrase only."
+    },
+    "usageNote": "Supports the general completion concept; exact return choreography is pedagogical."
+  },
+  {
+    "id": "source.handles",
+    "kind": "source",
+    "order": 80,
+    "aliases": [],
+    "reviewState": "verified",
+    "publisher": "Microsoft",
+    "title": "Handles and objects",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/sysinfo/handles-and-objects",
+    "locator": "Introductory explanation of resources and handle tables",
+    "accessedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "evidenceRole": "architecture-path",
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Why a caller retains a handle to an open file",
+      "conditions": [
+        "local file-open lesson"
+      ],
+      "exclusions": [
+        "other handle types",
+        "build-specific details"
+      ]
+    },
+    "license": {
+      "mode": "link-only",
+      "name": "Microsoft Learn Terms of Use",
+      "url": "https://learn.microsoft.com/en-us/legal/termsofuse",
+      "verified": false,
+      "usageNote": "Link to the cited section and explain it in original words."
+    },
+    "usageNote": "The handle identifies a resource for further operations."
+  },
+  {
+    "id": "source.open-files",
+    "kind": "source",
+    "order": 90,
+    "aliases": [],
+    "reviewState": "verified",
+    "publisher": "Microsoft",
+    "title": "Creating and Opening Files",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/creating-and-opening-files",
+    "locator": "Opening guidance, error handling and sharing mode",
+    "accessedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "evidenceRole": "primary-contract",
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Opening a file that already exists for reading",
+      "conditions": [
+        "local file-open lesson"
+      ],
+      "exclusions": [
+        "other handle types",
+        "build-specific details"
+      ]
+    },
+    "license": {
+      "mode": "link-only",
+      "name": "Microsoft Learn Terms of Use",
+      "url": "https://learn.microsoft.com/en-us/legal/termsofuse",
+      "verified": false,
+      "usageNote": "Link to the cited section and explain it in original words."
+    },
+    "usageNote": "Describes failure values and conflicts with existing opens."
+  },
+  {
+    "id": "source.closehandle",
+    "kind": "source",
+    "order": 100,
+    "aliases": [],
+    "reviewState": "verified",
+    "publisher": "Microsoft",
+    "title": "CloseHandle function (handleapi.h)",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-closehandle",
+    "locator": "Parameters and remarks on handles to files",
+    "accessedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "evidenceRole": "primary-contract",
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Releasing a valid file handle when finished",
+      "conditions": [
+        "local file-open lesson"
+      ],
+      "exclusions": [
+        "other handle types",
+        "build-specific details"
+      ]
+    },
+    "license": {
+      "mode": "link-only",
+      "name": "Microsoft Learn Terms of Use",
+      "url": "https://learn.microsoft.com/en-us/legal/termsofuse",
+      "verified": false,
+      "usageNote": "Link to the cited section and explain it in original words."
+    },
+    "usageNote": "Explains how the example would release the handle in a real program."
+  },
+  {
+    "id": "source.readfile",
+    "kind": "source",
+    "order": 110,
+    "aliases": [],
+    "reviewState": "verified",
+    "publisher": "Microsoft",
+    "title": "ReadFile function (fileapi.h)",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-readfile",
+    "locator": "hFile, lpBuffer and return value",
+    "accessedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "evidenceRole": "primary-contract",
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Reading file data through a valid handle",
+      "conditions": [
+        "local file-open lesson"
+      ],
+      "exclusions": [
+        "other handle types",
+        "build-specific details"
+      ]
+    },
+    "license": {
+      "mode": "link-only",
+      "name": "Microsoft Learn Terms of Use",
+      "url": "https://learn.microsoft.com/en-us/legal/termsofuse",
+      "verified": false,
+      "usageNote": "Link to the cited section and explain it in original words."
+    },
+    "usageNote": "Distinguishes acquiring a handle from a subsequent read operation."
+  },
+  {
+    "id": "source.file-access",
+    "kind": "source",
+    "order": 120,
+    "aliases": [],
+    "reviewState": "verified",
+    "publisher": "Microsoft",
+    "title": "File Security and Access Rights",
+    "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/file-security-and-access-rights",
+    "locator": "File permissions, generic rights and token checks",
+    "accessedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "evidenceRole": "architecture-path",
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Ordinary access checks on a local file",
+      "conditions": [
+        "local file-open lesson"
+      ],
+      "exclusions": [
+        "other handle types",
+        "build-specific details"
+      ]
+    },
+    "license": {
+      "mode": "link-only",
+      "name": "Microsoft Learn Terms of Use",
+      "url": "https://learn.microsoft.com/en-us/legal/termsofuse",
+      "verified": false,
+      "usageNote": "Link to the cited section and explain it in original words."
+    },
+    "usageNote": "Explains how access requests relate to a file’s security descriptor."
+  },
+  {
+    "id": "source.mode",
+    "kind": "source",
+    "order": 130,
+    "aliases": [],
+    "reviewState": "verified",
+    "publisher": "Microsoft",
+    "title": "User mode and kernel mode",
+    "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode",
+    "locator": "User mode and Kernel mode sections",
+    "accessedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "evidenceRole": "architecture-path",
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "A user-mode caller reaches a kernel service",
+      "conditions": [
+        "local file-open lesson"
+      ],
+      "exclusions": [
+        "other handle types",
+        "build-specific details"
+      ]
+    },
+    "license": {
+      "mode": "link-only",
+      "name": "Microsoft Learn Terms of Use",
+      "url": "https://learn.microsoft.com/en-us/legal/termsofuse",
+      "verified": false,
+      "usageNote": "Link to the cited section and explain it in original words."
+    },
+    "usageNote": "Distinguishes process isolation from the responsibilities of kernel components."
+  },
+  {
+    "id": "source.create-irp",
+    "kind": "source",
+    "order": 140,
+    "aliases": [],
+    "reviewState": "verified",
+    "publisher": "Microsoft",
+    "title": "IRP_MJ_CREATE",
+    "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/kernel/irp-mj-create",
+    "locator": "When Sent, Input Parameters and Operation",
+    "accessedAt": "2026-12-15",
+    "reviewedAt": "2026-12-15",
+    "evidenceRole": "driver-model",
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "An open request reaches a driver",
+      "conditions": [
+        "local file-open lesson"
+      ],
+      "exclusions": [
+        "other handle types",
+        "build-specific details"
+      ]
+    },
+    "license": {
+      "mode": "link-only",
+      "name": "Microsoft Learn Terms of Use",
+      "url": "https://learn.microsoft.com/en-us/legal/termsofuse",
+      "verified": false,
+      "usageNote": "Link to the cited section and explain it in original words."
+    },
+    "usageNote": "Explains why an existing file can still involve a create request."
+  }
+]

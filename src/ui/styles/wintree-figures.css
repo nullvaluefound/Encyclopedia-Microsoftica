@@ -1,0 +1,14 @@
+.wr-tree { display:grid; gap:4px; }
+.wr-tree button { display:flex; align-items:center; justify-content:center; gap:4px; border:1px solid var(--border); background:var(--bench); padding:4px; border-radius:5px; line-height:1.25; }
+.wr-tree button small { display:block; }
+.wr-tree button b { display:grid; place-items:center; border:1px solid currentColor; border-radius:50%; font:600 11px var(--mono); width:18px; height:18px; }
+.wr-frame,.wr-find,.wr-panel { display:grid; gap:5px; border:1px solid var(--control); padding:5px; border-radius:7px; }
+.wr-frame,.wr-panel div { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.wr-panel div { display:grid; gap:5px; }
+.wr-frame { background:var(--bench); }
+.wr-owner { justify-self:center; padding:0 5px; border-left:1px dashed var(--control); font-size:12px; }
+.wr-owner[data-active=true] { border-color:currentColor; color:var(--link); }
+.wr-tree button[data-route=true] { border-color:var(--link); color:var(--link); }
+.wr-tree button[data-destination=true] { background:var(--selected); box-shadow:inset 0 -2px var(--link); }
+.wr-tree button[aria-pressed=true] { border:2px dashed currentColor; }
+.wr-tree button:hover { background:var(--selected); }

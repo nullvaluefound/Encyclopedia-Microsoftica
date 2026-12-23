@@ -1,0 +1,54 @@
+.shell dialog:has(.experiments) {
+  width:min(1120px,calc(100% - 18px)); max-width:calc(100% - 18px); max-height:96dvh;
+  padding:12px 16px; scroll-padding-block:58px 12px;
+}
+.shell dialog:has(.experiments) > .bar { position:sticky; top:-12px; z-index:3; background:var(--panel); margin-bottom:6px; box-shadow:0 6px 0 var(--panel); }
+.experiments { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; font:400 14px/1.45 var(--font); }
+.experiments :where(div,section,details,span,fieldset,label) { min-width:0; }
+.experiments :where(button,select,a,summary,label) { min-height:44px; }
+.experiments select { font:600 13px var(--font); width:auto; padding-inline:7px; }
+.experiments h4 { margin:0 0 6px; }
+.experiments :is(a,summary) { color:var(--link); text-align:left; }
+.exp-controls,.exp-header,.exp-links,.exp-example > div { display:flex; align-items:center; flex-wrap:wrap; gap:5px; }
+.exp-controls :is(button,select) { padding-inline:8px; }
+.exp-header { background:var(--bench); border:1px solid var(--border); border-radius:var(--md); padding:6px 9px; gap:5px 16px; }
+.exp-header h3 { color:var(--link); display:flex; align-items:center; gap:8px; }
+.exp-header small { margin-left:auto; }
+.exp-links { gap:4px 14px; }
+.exp-links a { justify-content:start; }
+.exp-links button.text-link { border:1px solid var(--border); padding-inline:8px; }
+.exp-settings { display:grid; gap:7px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.exp-settings label { color:var(--ink2); font-weight:600; font-size:13px; }
+.exp-settings select { width:100%; padding-inline:6px; display:block; margin-top:3px; }
+.exp-example { padding:9px 12px; border:1px solid var(--border); border-radius:var(--md); background:var(--bench); }
+.exp-example > div { column-gap:9px; }
+.exp-example strong { color:var(--link); }
+.exp-example > div .text-link { margin-left:auto; }
+.exp-example pre { margin-bottom:6px; padding-block:7px; }
+.exp-example summary { margin-block-start:4px; }
+.exp-notes { border-top:1px solid var(--border); }
+.exp-jump { display:none; }
+@media (max-width:825px){
+  .exp-jump { display:inline-flex; }
+  .exp-header small { margin-left:0; }
+  .exp-settings { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (max-width:535px) {
+  .shell dialog:has(.experiments) { width:calc(100% - 8px); max-width:calc(100% - 8px); padding:9px; }
+  .shell dialog:has(.experiments) > .bar { top:-9px; }
+  .exp-settings { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .exp-example,.exp-header { padding:6px; }
+  .exp-example strong { flex-basis:100%; }
+  .exp-example > div .text-link { margin-left:0; }
+  .exp-controls button { padding-inline:7px; }
+}
+/* A wrapped title takes more than one line on a compact screen.
+   Give the lab a real scroll area below it, including at larger text. */
+@media (max-width:850px) {
+  .shell dialog[open]:has(> .experiments) { display:flex; flex-direction:column; overflow:clip; }
+  .shell dialog[open]:has(> .experiments) > .bar { position:static; flex:none; box-shadow:none; }
+  dialog > .experiments {
+    overflow:auto; min-height:0; padding:5px; margin-inline:-5px;
+    overscroll-behavior:contain; scroll-padding-block:5px; scrollbar-width:thin;
+  }
+}

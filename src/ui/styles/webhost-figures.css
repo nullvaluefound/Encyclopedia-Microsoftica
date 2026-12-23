@@ -1,0 +1,7 @@
+.webhost-url { display:flex; flex-wrap:wrap; justify-content:center; font:13px var(--mono); }
+.webhost-url span { padding:8px 3px; border-bottom:3px dotted var(--control); }
+.webhost-url span[data-on=true] { color:var(--link); background:var(--selected); border-bottom:3px solid currentColor; }
+.webhost-queue { display:grid; gap:5px; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.webhost-queue span { padding:5px; text-align:center; font:13px var(--mono); border:1px dashed var(--control); border-radius:5px; }
+.webhost-queue [data-state=occupied] { border-style:solid; background:var(--raised); }
+.webhost-queue [data-state=added] { border:1px solid var(--link); color:var(--link); background:var(--selected); font-weight:700; }

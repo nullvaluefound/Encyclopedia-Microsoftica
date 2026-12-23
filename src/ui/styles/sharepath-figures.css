@@ -1,0 +1,9 @@
+.sm-parts { display:flex; flex-wrap:wrap; padding:7px; gap:1px; background:var(--bench); border-radius:5px; border:1px solid var(--border); font:500 13px/1.8 var(--mono); }
+.sm-parts span { padding:1px 0; overflow-wrap:anywhere; }
+.sm-parts span[data-on=true] { color:var(--link); background:var(--selected); box-shadow:inset 0 -2px currentColor; }
+.sm-line { display:flex; gap:10px; align-items:center; background:var(--bench); border:1px solid var(--border); padding:9px; border-radius:5px; }
+.sm-line b { font:600 18px var(--mono); color:var(--link); }
+.sm-line span { overflow-wrap:anywhere; }
+.sm-flags { display:grid; grid-template-columns:1fr 1fr; gap:6px; text-align:center; }
+.sm-flags span { display:grid; gap:6px; padding:9px 4px; border-radius:5px; border:1px solid var(--border); background:var(--bench); }
+.sm-flags span[data-on=true] { color:var(--link); background:var(--selected); border-color:currentColor; }

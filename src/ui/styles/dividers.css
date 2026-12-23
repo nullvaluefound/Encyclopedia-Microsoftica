@@ -1,0 +1,24 @@
+.pane-divider { display:none; }
+@media(width >= 1199.5px) {
+  .shell[data-map-full=false] .pane-divider {
+    display:grid; place-items:center; margin:0; border:0; padding:0; min-width:0; min-height:0;
+    position:relative; z-index:3; user-select:none; touch-action:none; overflow:visible;
+    background:none; color:var(--control); outline-offset:-2px;
+  }
+  .shell .pane-divider[aria-orientation=vertical] {
+    grid-area:2 / 2 / 4; width:9px; justify-self:start; left:-9px; cursor:col-resize;
+  }
+  .shell .pane-divider[aria-orientation=horizontal] {
+    grid-area:3 / 1; height:9px; align-self:start; top:-9px; cursor:row-resize;
+  }
+  .shell main:has(.workpad[data-expanded=true]) .pane-divider[aria-orientation=horizontal] { display:none; }
+  .pane-divider::before { content:""; width:44px; height:3px; background:currentColor; border-radius:5px; }
+  .pane-divider[aria-orientation=vertical]::before { width:3px; height:44px; }
+  .shell[data-map-full=false] .pane-divider:is(:hover,:focus-visible,[data-drag=true]) { color:var(--focus); background:var(--selected); }
+  .pane-divider:is(:focus-visible,[data-drag=true])::after {
+    content:attr(aria-valuetext); background:var(--panel); border:1px solid var(--link); padding:4px 7px; white-space:nowrap;
+    position:absolute; border-radius:5px; font:12px var(--mono); pointer-events:none;
+  }
+  .pane-divider[aria-orientation=vertical]::after { right:14px; }
+  .pane-divider[aria-orientation=horizontal]::after { bottom:14px; }
+}

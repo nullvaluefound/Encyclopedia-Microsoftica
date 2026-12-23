@@ -1,0 +1,31 @@
+.extended-desktop {
+  display:grid; justify-items:center; padding:6px;
+  background:radial-gradient(var(--border) 1px,transparent 1px) center/12px 12px var(--bench);
+  border-radius:8px; border:1px solid var(--panel-line);
+}
+.extended-desktop svg { width:100%; max-width:410px; min-width:0; aspect-ratio:3100/1660; overflow:visible; }
+.extended-desktop[data-editable=true] svg { cursor:crosshair; touch-action:none; user-select:none; }
+.screen-body, .screen-border, .screen-work, .screen-axes, .screen-placement, .screen-metric {
+  vector-effect:non-scaling-stroke; stroke-width:1.5; stroke:var(--control); fill:none;
+}
+.screen-border, .screen-axes { stroke-dasharray:4 3; stroke-width:1; }
+.screen-body { fill:var(--raised); }
+.extended-desktop [data-highlight=true] .screen-body { fill:var(--selected); stroke:var(--link); stroke-width:2; }
+.screen-work { stroke:var(--complete); stroke-width:1.8; stroke-dasharray:5 3; }
+.screen-placement { fill:color-mix(in srgb,var(--driver) 35%,var(--panel)); stroke:var(--driver); stroke-width:2; }
+.screen-metric { stroke:var(--driver); stroke-width:4; }
+.extended-desktop text { text-anchor:middle; font:700 190px var(--font); fill:var(--ink); stroke:var(--bench); stroke-width:33px; paint-order:stroke; }
+.extended-desktop text[data-picked=true] { fill:var(--link); }
+.screen-pin circle:first-child { fill:var(--driver); stroke:var(--bench); stroke-width:20; }
+.screen-pin circle:last-child { fill:var(--bench); }
+.screen-sliders { display:grid; gap:6px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.screen-sliders b { font:600 13px var(--mono); }
+.screen-sliders input { display:block; }
+@media(prefers-reduced-motion:no-preference){
+  .shell:not([data-reduced=true]) .screen-body { transition:fill .18s; }
+  .shell:not([data-reduced=true]) .screen-placement { animation:figure-enter .2s ease-out; }
+}
+@media(forced-colors:active){
+  .extended-desktop { forced-color-adjust:none; --bench:Canvas; --raised:Canvas; --selected:Canvas; --ink:CanvasText;
+    --driver:Highlight; --control:CanvasText; --link:LinkText; --complete:LinkText; }
+}

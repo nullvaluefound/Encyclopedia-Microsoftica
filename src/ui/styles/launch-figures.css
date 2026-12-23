@@ -1,0 +1,42 @@
+.ep-people { display:grid; grid-template-columns:1fr 1fr 1fr; text-align:center; gap:4px; }
+.ep-people > * { padding:5px 4px; align-content:center; min-width:0; }
+.ep-people > b,.ep-people > span { border:1px solid var(--border); border-radius:5px; background:var(--bench); }
+.ep-people > [data-focus=true] { border-color:var(--link); color:var(--link); }
+.ep-people > [data-same=true] { background:var(--selected); }
+.ep-bits { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; text-align:center; }
+.ep-bits div { display:grid; align-content:center; gap:3px; padding:8px 3px; border:1px solid var(--control); background:var(--bench); border-radius:6px; }
+.ep-bits div[data-chosen=true] { border-color:var(--link); background:var(--selected); box-shadow:inset 0 -2px var(--link); }
+.ep-bits div b { font:600 20px var(--mono); color:var(--link); }
+.ep-string { display:grid; gap:3px; grid-template-columns:repeat(6,minmax(0,1fr)); }
+.ep-string > div { display:grid; text-align:center; gap:2px; padding:4px 0; background:var(--bench); border:1px solid var(--border); border-radius:4px; }
+.ep-string > div > small { font-size:11px; }
+.ep-string > div > b { font:600 15px var(--mono); }
+.ep-string > div[data-focus=true] { border-color:var(--link); color:var(--link); background:var(--selected); }
+.ep-string > div[data-null=true] b { color:var(--driver); }
+.ep-string > div[data-missing=true] { border-style:dashed; border-color:var(--driver); }
+.ep-string > div[data-missing=true] b { color:var(--driver); }
+.ep-one { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); text-align:center; gap:5px; }
+.ep-one div { display:grid; gap:3px; align-content:center; border:1px solid var(--control); padding:6px 3px; border-radius:5px; }
+.ep-one div:first-child { border-color:var(--link); color:var(--link); }
+.ep-handles {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:5px;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.ep-handles > div {
+  display:grid;
+  align-content:center;
+  gap:4px;
+  padding:8px 3px;
+  border:1px solid var(--control);
+  border-radius:5px;
+  background:var(--bench);
+}
+.ep-handles b { font:600 14px var(--mono); }
+.ep-handles [data-focus=true] { color:var(--link); border-color:currentColor; box-shadow:inset 0 -2px; }
+.ep-handles [data-open=true] { background:var(--selected); }
+@media (prefers-reduced-motion:no-preference) {
+  .ep-handles > div { transition:color 140ms,background-color 140ms,border-color 140ms; }
+}

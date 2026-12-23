@@ -1,0 +1,38 @@
+@media (forced-colors:none) {
+  .shell[data-theme=light] {
+    color-scheme:light;
+    --canvas:#e5edf6;--bench:#f7fafd;--panel:#ffffff;--raised:#edf3fa;--code:#fbfdff;
+    --ink:#102038;--ink2:#374c62;--muted:#485f73;--subtle:#d0deeb;--border:#91a9c1;--control:#647e96;
+    --focus:#004372;--selected:#d8edfe;--link:#005da0;--user:#006559;--native:#005baf;
+    --boundary:#72369a;--kernel:#94246a;--driver:#864600;--hardware:#00607b;--complete:#006753;
+    --return:#647e96;--warning:#804000;--error:#a31c32;
+    --syntax-keyword:#7226b0;--syntax-literal:#874200;--syntax-call:#00517a;--syntax-type:#194a95;--syntax-string:#006537;
+  }
+  .shell[data-theme=light] .primary,.shell[data-theme=light] .primary:hover { color:#fff; background:var(--link); }
+  .shell[data-theme=light] .primary[aria-disabled=true] { color:var(--muted); background:var(--raised); }
+  .shell[data-theme=light] .code-preview:hover { background:var(--raised); }
+  .shell[data-theme=light] .timeline [aria-current=step] .num { color:white; }
+  .shell[data-theme=contrast] {
+    --canvas:#000;--bench:#010101;--panel:#030303;--raised:#090909;--code:#000;
+    --ink:#fff;--ink2:#fafafa;--muted:#eee;--subtle:#535353;--border:#a5b9c5;--control:#fff;
+    --focus:#fff889;--selected:#0c2850;--link:#85eeff;--user:#52ffe7;--native:#8ed1ff;
+    --boundary:#ebb6ff;--kernel:#ffb8f5;--driver:#ffde83;--hardware:#96ecff;--complete:#84ffd6;
+    --return:#bec7d5;--warning:#ffd85a;--error:#ff9baa;
+  }
+  .shell[data-theme=contrast] .wires [data-weight=normal] { opacity:.86; }
+  .shell[data-theme=contrast] :is(button,a)[aria-pressed=true] { text-decoration:underline; }
+}
+.shell[data-reduced=true] *, .shell[data-reduced=true] *::before,.shell[data-reduced=true] *::after { animation:none; transition:none; scroll-behavior:auto; }
+.shell[data-large=true] { font-size:17px; }
+.shell[data-large=true] :is(.dossier,.learning,.simulator,.trace,dialog) :is(p,small,dd,dt,h3,button,li,label,legend) { font-size:15px; }
+.shell[data-large=true] :is(.workpad,.dossier) .tabs button { font-size:13px; }
+.shell[data-large=true] .editor { --editor-font-size:15px; }
+.shell[data-large=true] .simulator .editor { --editor-font-size:15px; }
+.shell[data-large=true] .rail-commands :is(button,a) { font-size:14px; }
+@media(forced-colors:active) {
+  .shell .tile-icon,.shell .diagram-node,.shell .progress .ring strong,.shell button.primary { color:CanvasText; }
+  .shell .diagram-node[data-trace=true]::before { background:CanvasText; forced-color-adjust:none; }
+  .shell .wires g { opacity:1; stroke:CanvasText; }
+  .shell .wires g[data-weight=active] { stroke:Highlight; }
+  .shell .wires marker path { fill:CanvasText; }
+}

@@ -1,0 +1,347 @@
+# A first session in Encyclopedia Microsoftica
+
+Open the [portable atlas](../releases/Microsoftica-1.0.0-Portable-18322e01ed.html) directly, or [run the Windows edition](deployment.md#local-edition) to keep progress in one browser profile. Start in **Architecture Explorer**. Exercises 6–10 also work directly from search. To return there from another topic, select **Index** → **Maps** → **Windows architecture** → **Architecture Explorer** → **Open map**.
+
+![The layered Windows map above the code playground. Topic navigation is on the left and the NTDLL dossier is on the right.](../releases/Microsoftica-Atlas-1.0.0.png)
+
+The teal band contains programs and services. Blue marks interfaces. The purple boundary separates user and kernel work. The lower rows show the executive, drivers and hardware. Names, arrows and link descriptions carry the same information without relying on color. Open **Key** to read the legend. On a phone, switch among **Map**, **Dossier**, **Trace** and **Simulator**. The current step stays in the context bar.
+
+Follow [a system call](#1-follow-a-call-into-windows), [a short read](#2-predict-a-short-read), [the file cursor](#3-carry-state-between-calls), [a registry result](#4-start-with-a-return-value) or [a process handle](#5-fix-the-order-of-two-calls). Or jump to [the office](#6-follow-a-lookup-through-the-office), [a drawing](#7-make-a-drawing-from-calls), [a window](#8-send-a-key-to-a-window), [cancellation](#9-race-a-pending-read-against-cancellation) or [complete programs](#10-compare-complete-windows-programs).
+
+For a guided course, choose [Start here](../releases/Start%20here.html#course). The [field worksheets](../releases/Microsoftica-Atlas-1.0.0-Worksheets.pdf) give you space to predict a result and explain it. The questions come first, with an answer key on the last two pages.
+
+**Stay in one tab.** Use **Copy link** in the course. In the atlas, press **Ctrl+K** or focus the search box. Paste the link, read the preview and press Enter. You can also paste a fragment such as `#/investigate/windows` there. This works in both editions.
+
+[Activity preview](../releases/Microsoftica-Atlas-1.0.0-Link-preview.png) · [Phone view of activity preview](../releases/Microsoftica-Atlas-1.0.0-Phone-link-preview.png)
+
+## Watch the walkthrough
+
+For chapter navigation, open [Start here](../releases/Start%20here.html#tour). You can choose a chapter or open the transcript and select a time. The [narrated tour](../releases/Microsoftica-Atlas-1.0.0-Tour.mp4) lasts 2 minutes 33 seconds. Open the [timed transcript](../releases/Microsoftica-Atlas-1.0.0-Tour.vtt) or add it as a subtitle track in a player that supports WebVTT. The recording follows a sample session. Progress counts in your own copy reflect your work.
+
+| Start | Try it in the atlas |
+| --- | --- |
+| 0m 00s | Orient yourself on the map and inspect a component. |
+| 0m 21s | Follow a call across the system service boundary. |
+| 0m 36s | Compare two read sizes and inspect the result. |
+| 1m 11s | Build a sequence in the multi-call lab. |
+| 1m 52s | Make a choice in a Windows story. |
+| 2m 20s | Check progress and choose another topic. |
+
+## 1. Follow a call into Windows
+
+**Where does user-mode work end?**
+
+1. Select **NTDLL** in the second row. The diagram preview places it between the Win32 API and the system call boundary. The trace can still be at **Applications**. Inspecting a component and advancing time are separate actions.
+2. Choose **Graph**. Read the relationship on each arrow, then choose **Outline** to find those connections in words. Use **Matrix** to inspect the direction of a connection. The row is the starting point. The column is its destination. Hover over a cell or focus an arrow to read both names. Selecting an endpoint opens its dossier.
+3. In the NTDLL **Overview**, choose **Trace from step 3**. Step forward to the boundary and then to the I/O Manager. In an expanded **Graph** with no filters, each step centers the active component. Inspecting a node pauses playback. Choose **Text trace** to read the sequence or **Walkthrough** for the larger diagram.
+4. Inspect **Evidence** at a step and **Sources** in the dossier. Look for the situation each statement applies to. A documented API can occur in an illustrated sequence. The Windows implementation can vary.
+
+![A closer look at Win32, COM and subsystem relationships around NTDLL](../releases/Microsoftica-Atlas-1.0.0-Graph.png)
+
+![The third event shows a handoff from NTDLL to the system call boundary with the example and evidence visible](../releases/Microsoftica-Atlas-1.0.0-Trace.png)
+
+Point to the last user-mode library on this path, then to the boundary. Explain why a reference diagram alone cannot tell you whether a particular read reached a physical disk. Compare **File cache** in the index.
+
+### Play the map at full size
+
+On a desktop choose **Focus on the map**. Start playback, pause it at the boundary and change the speed. Move to the numbered row. Use Left and Right, Home or End. **Sources** identifies the evidence for the highlighted stop. Choose **Show in trace** to see that event alongside the rest of the workbench. With reduced motion, advance at your own pace.
+
+![The enlarged map follows a numbered trace with controls for speed, step evidence and return to the timeline.](../releases/Microsoftica-Atlas-1.0.0-Full-map.png)
+
+[Enlarged diagram on a laptop](../releases/Microsoftica-Atlas-1.0.0-Laptop-map.png)
+
+### Follow the same steps in an article
+
+Open **Article** and pick **Interactive path** in the section menu. Select stop 3 and choose **Play**. Watch the handoff from the blue Native API lane to the purple boundary lane. Where does the step after that land? The dots show order. Their spacing carries no timing information. Turn on reduced motion to use manual steps. **Path evidence** shows the sources for the selected step.
+
+![The article plots each stop across its architecture layer and explains the handoff to the next stop](../releases/Microsoftica-Atlas-1.0.0-Article.png)
+
+[Alongside the playground](../releases/Microsoftica-Atlas-1.0.0-Article-workbench.png) · [Article on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-article.png)
+
+### Look up a phrase as you read
+
+Select **Look up** in the article toolbar. Type `nNumberOfBytesToRead`. In the example, that field is the maximum number of bytes requested. Which field in the same call tells the application how many arrived? Choose **Call reference**, then inspect `lpNumberOfBytesRead`.
+
+![A parameter card for nNumberOfBytesToRead includes its definition and evidence beside the list of matches.](../releases/Microsoftica-Atlas-1.0.0-Lookup.png)
+
+You can also select a short phrase in a paragraph and press **F2**. Try `file cursor` in the opening article. Press **Escape** to return, or choose a different topic from the results to follow the phrase across the atlas. [Lookup on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-lookup.png)
+
+### Isolate a connection
+
+In **Layers**, open **All links** and choose **Selection**. With NTDLL selected, [four arrows](../releases/Microsoftica-Atlas-1.0.0-Links.png) meet at one library. On a phone, expand the [outbound links for a layer](../releases/Microsoftica-Atlas-1.0.0-Phone-links.png). Select a single relationship to see that arrow in isolation. Change to [Trace links](../releases/Microsoftica-Atlas-1.0.0-Trace-links.png) for the reference path or **Step links** for the arrows entering and leaving the current visit. The × beside the count restores all links that match the current filters.
+
+### From a component to the exact line of code
+
+In **Architecture Explorer**, select **NTDLL**, then **Code** in the dossier. **In trace** tells you that NTDLL participates in the path. The experiment starts at the application's `ReadFile` call. Choose **bytes requested** below the [code preview](../releases/Microsoftica-Atlas-1.0.0-Code.png) to select the value in the editor. On a phone, [the same controls](../releases/Microsoftica-Atlas-1.0.0-Phone-code.png) sit below the excerpt.
+
+Open the dossier again. Expand **Other examples with NTDLL**, type `Native` and choose `NtQuerySystemTime`. Compare the role of the same library in this topic. To return to the read example use [Other examples](../releases/Microsoftica-Atlas-1.0.0-Related-code.png) and choose **Architecture Explorer**. Drafts stay with their topics for this tab.
+
+## 2. Predict a short read
+
+**Can a successful read return fewer bytes than you requested?**
+
+1. Open **Code playground** or **Simulator**. Choose Python and the **32 bytes** preset. The illustrated call starts with 96 bytes left in a file and a 512-byte buffer.
+2. Choose **Simulate**. In **Animate result**, set B to **256 bytes**. Predict the number copied in each run before you advance to **Result**. Both runs start from the same position.
+3. Choose **Apply B and simulate**. Select Rust, PowerShell, C# or C/C++ to see the same input in another language. **Guide** explains each argument. Press **F2** on the highlighted expression or open **Inputs** to change it.
+4. Try 95, 96 and 97. **Validate** checks the supported form. **Simulate** computes a fresh result. Editing alone leaves the last run out of date.
+
+![The first request takes 32 bytes and leaves 64. The second takes the 96 available bytes.](../releases/Microsoftica-Atlas-1.0.0-Comparison.png)
+
+The first run copies 32 and leaves 64. The second copies 96 and leaves zero. It is a short read. The buffer has enough room for either request, but the file runs out first. For this synchronous example, the returned count tells you how many bytes are new. Open **Example evidence** to check the assumptions.
+
+### Match a step in code to a stop on the map
+
+In Python set **256 bytes**. Select **Step** and choose **Map the call**. The nine steps above the snippet follow the explanation of the code. The eight stops below follow an example request through Windows. At step 7, find **Call** at stop 2. At step 9, look for **Result focus** at stop 6. Choose **Open stop 6 in trace**. The map shows one possible path to return those 96 bytes. The count alone cannot tell you which parts of that path were necessary.
+
+![The ninth code step reports 96 bytes. The reference path places ReadFile at Win32 and the result at the file system.](../releases/Microsoftica-Atlas-1.0.0-Call-path.png)
+
+[Inspect the calculation](../releases/Microsoftica-Atlas-1.0.0-Step-values.png) · [Step values on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-step-values.png) · [Find a stop on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-call-path.png)
+
+If you use an input method editor, finish composing text before invoking a shortcut. Use **Undo** and **Redo** to recover a change. If a new example would replace a draft, read the preview before deciding whether to switch.
+
+### Return to a simulation from the trace
+
+Choose **256 bytes** again and **Simulate**. Choose **Follow reference trace**. The card labeled **Your simulation** keeps the request and its result together as you follow the eight numbered stops. **Call** takes you to the Win32 API. **Result focus** takes you to the file system. Open **Walkthrough** to see both controls under the animation.
+
+![The timeline shows the file system handing off to storage, with a separate result of 96 bytes for a request of 256.](../releases/Microsoftica-Atlas-1.0.0-Run-timeline.png)
+
+[Short laptop screen](../releases/Microsoftica-Atlas-1.0.0-Laptop-run.png) · [Phone trace](../releases/Microsoftica-Atlas-1.0.0-Phone-run.png) · [Phone walkthrough](../releases/Microsoftica-Atlas-1.0.0-Phone-run-timeline.png)
+
+On a short laptop screen, choose **Call** or **Focus** on the numbered strip. Select **Your simulation** to return to the result diagram. Change the request to 32. The previous result disappears until you simulate again. Compare which component each result highlights. Both runs use the same reference sequence.
+
+### Put your prediction to the test
+
+Search `investigate ReadFile`. Open the question about 256 bytes. Try **Predict the output** inside the investigation. Pick a language and answer for 256 bytes, then select **Next input**. When you miss one, read which input would produce the output you chose. Try **Retry missed input**. This unscored exercise resets when closed. The practice goal below is saved separately.
+
+[Prediction choices](../releases/Microsoftica-Atlas-1.0.0-Predict.png) · [Phone view of prediction choices](../releases/Microsoftica-Atlas-1.0.0-Phone-predict.png)
+
+[Answer and simulated buffer](../releases/Microsoftica-Atlas-1.0.0-Feedback.png) · [Phone view of answer and simulated buffer](../releases/Microsoftica-Atlas-1.0.0-Phone-feedback.png)
+
+1. Close the prediction round and predict the smallest request that would produce a short read. Choose **Open practice**, enter your prediction and use **Simulate and check**. If you tried 96, increase it by one. The same example now has fewer bytes left than you asked for.
+2. Close the exercise and use the compass beside the map title. **Input** should have a check mark. Choose **Recall steps** and try to reconstruct the path starting at Applications. If you need a clue, you can return to that connection.
+3. Follow the remaining goals in any order. The **Lab** goal opens the next exercise. The last goal takes you into file caching. Compare what a program can request with what the storage device has to do. Return using the compass even when the map has changed.
+
+![A question about a short read with five goals, a prediction and a link to a complete example.](../releases/Microsoftica-Atlas-1.0.0-Investigation.png)
+
+**Find a question** also finds related articles. Choose **Goals met** to revisit a completed investigation or **Needs review** if you missed an answer on your most recent attempt. The same question can appear in both lists. Open **Study guide** to take both topics away for reading.
+
+[See the question list](../releases/Microsoftica-Atlas-1.0.0-Investigations.png) · [Try it on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-question-plan.png) · [Check the next goal](../releases/Microsoftica-Atlas-1.0.0-Phone-investigation.png)
+
+## 3. Carry state between calls
+
+**Can you return just the last three letters and then read zero bytes?**
+
+Open **Multi-call lab** and select **The file cursor**. This exercise starts a separate example. Its twelve bytes spell `MICROSOFTICA`. Each successful read moves the cursor. Run **Simulate program**, return to the beginning with the previous-call control and use **Step** to inspect the starter. Its three reads return `MICRO`, `SOFT` and `ICA`. It still needs a read at the end of the file.
+
+![Starter program. The cursor has advanced from offset nine to twelve, and the last three bytes are highlighted.](../releases/Microsoftica-Atlas-1.0.0-Program.png)
+
+Choose **Debug**. On a phone, choose **Calls** to reach the source. Select line number **3**, then **Continue**. The next read requests six bytes and the offset is 9. Select **Bytes left** in **Watch**. Predict the count before stepping. **Step** advances to offset 12. Choose **Before the last change** to go back. Choose **Edit line 3** to close the debugger and return to that call in the editor.
+
+![The debugger stops before the third read. Two completed calls have moved the cursor from 0 to 5 and then 9](../releases/Microsoftica-Atlas-1.0.0-Debugger.png)
+
+[Phone controls](../releases/Microsoftica-Atlas-1.0.0-Phone-debugger.png) · [Values before and after the third read](../releases/Microsoftica-Atlas-1.0.0-Phone-watch.png) · [A window before ShowWindow](../releases/Microsoftica-Atlas-1.0.0-Debug-window.png)
+
+Try building the solution with **Clear**, **Call palette** and **Append call**. Choose **Preview** to inspect a change before committing it. **Starter** restores the original lines.
+
+<details>
+<summary>Show one solution and its explanation</summary>
+
+| Call | Set the input to | Observe |
+| --- | --- | --- |
+| Seek | Offset 9 | The next read starts at the second I. Offsets start at zero. |
+| Read | Bytes 3 | The cursor moves from 9 to 12. The returned bytes spell ICA. |
+| Read | Bytes 1 | The cursor is already at the end. The return count is zero. |
+
+With Python selected, you can also replace the editor contents with this supported fragment.
+
+```python
+kernel32.SetFilePointerEx(file, offsets[9], None, 0)
+kernel32.ReadFile(file, buffer, 3, byref(got), None)
+kernel32.ReadFile(file, buffer, 1, byref(got), None)
+```
+
+**Simulate program** checks the whole sequence. The tour requests three bytes on the last line. Both requests return zero because the cursor is at the end. The setup supplies the handle, buffer, offsets, bindings and count. The example models their effects locally. The code is never sent to Python or the operating system. On a phone use **Back to editor** to change the sequence.
+
+</details>
+
+### Inspect an edited sequence
+
+Return to the starter and open **Compare runs**. Change the first request to three bytes in B. Step once more. Why did the next read change from `SOFT` to `ROSO`? Close the comparison, load the worked solution and choose **Call map**. Select the line with `SetFilePointerEx` and inspect the **Other end** of a connection. Choose **Follow step** to return to your simulation. Program order and the topic's reference arrows answer different questions.
+
+[Run comparison](../releases/Microsoftica-Atlas-1.0.0-Compare-runs.png) · [Phone view of run comparison](../releases/Microsoftica-Atlas-1.0.0-Phone-compare.png)
+
+See how the same map works for `SetWindowTextW` in [Architecture by line](../releases/Microsoftica-Atlas-1.0.0-Call-map.png) · [Phone view of architecture by line](../releases/Microsoftica-Atlas-1.0.0-Phone-call-map.png)
+
+### Try the same questions with other resources
+
+Paste one of the addresses into search. Choose **Debug** and watch a value as you step forward and back. Open **Hint** if you get stuck. Each **Worked solution** can replace the starter. Use **Undo** to get your changes back.
+
+| Start with | What to watch |
+| --- | --- |
+| `#/program/caching.python` | [File sharing](../releases/Microsoftica-Atlas-1.0.0-Sharing.png) · [Phone](../releases/Microsoftica-Atlas-1.0.0-Phone-sharing.png). A viewer has the file open. Can both readers read `ATLAS`? Try an exclusive open, allow read sharing, read three bytes and ask for four more. What happens on the next read? |
+| `#/program/memory.rust` | [Page reservation](../releases/Microsoftica-Atlas-1.0.0-Reservation.png) · [Phone](../releases/Microsoftica-Atlas-1.0.0-Phone-reservation.png). Reserve a pair, commit both and query the first. Decommit the second and repeat the query. Why did the reported span fall from 8 to 4 KiB? |
+| `#/program/registry.powershell` | [Registry buffer](../releases/Microsoftica-Atlas-1.0.0-Setting.png) · [Phone](../releases/Microsoftica-Atlas-1.0.0-Phone-setting.png). Offer two bytes. Which number tells you the required size? Retry with four bytes, confirm the value 125 and close the key. |
+| `#/program/stream-reads.csharp` | [Stream queue](../releases/Microsoftica-Atlas-1.0.0-Peek.png) · [Phone](../releases/Microsoftica-Atlas-1.0.0-Phone-peek.png). Peek at two bytes. A normal three-byte receive starts with the same letters. When do you see `AS`? Finish by observing a zero count before closing. |
+
+## 4. Start with a return value
+
+**How much space should a registry query report?**
+
+1. Type `ERROR_MORE_DATA` in the main search box. Choose **Lab results**. The Registry example uses `RegGetValueW` to retrieve a four-byte value. The same symbol appears in other scenarios.
+2. Under **Registry**, choose **Compare inputs**. Open **Example assumptions**. The first caller reports room for four bytes. The second reports room for two. Which one can use the returned data?
+3. Choose **Try 2 bytes** and **Simulate**. Check the required size. Select **4 bytes**, simulate again and read the value. The exercise uses an example key. It cannot read or change your registry.
+4. Use **Compare outcomes** to open both cases again. **Sources** opens the evidence for this example. **Reference** shows the call in all five languages. **Map** locates the component associated with the outcome.
+
+![Two registry queries side by side. The four-byte buffer succeeds and the smaller buffer reports the required size.](../releases/Microsoftica-Atlas-1.0.0-Results.png)
+
+If you already changed this lab, preview the proposed replacement. Choose **Open my draft** to keep the previous work, **Replace with** to load the example, or **Cancel** to keep browsing. Choose **Back to results** in the comparison to return to your filtered list.
+
+## 5. Fix the order of two calls
+
+**Why does a process ID remain useful after the handle is gone?**
+
+1. Press **Ctrl+K** and search for `GetProcessId in C++`. Choose **Multi-call lab · C/C++ · GetProcessId**. If you have an earlier draft in this lab, keep a copy before restoring **Starter**. The three starter lines request access to a helper, request access to the viewer and close the viewer handle.
+2. The **Call palette** should show **Read the ID**. Choose **Append call**. Before you choose **Simulate program**, which line do you expect to stop the program? Read the explanation for line 4.
+3. On a phone, choose **Back to editor**. Select **Line 4** below the editor and choose **Move line up** once. Simulate again. Step through the four calls. Which one failed as expected? Which one must still succeed for the program to meet its goal?
+4. Inspect the value returned on line 3 and the ownership after line 4. Then try **Compare calls** to see how another language expresses the same operations.
+
+<details>
+<summary>Show the corrected sequence and the reason it works</summary>
+
+```cpp
+h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pids[2]);
+h = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pids[0]);
+viewerId = GetProcessId(h);
+CloseHandle(h);
+```
+
+In this example the helper refuses the first request. The viewer permits the second, so the caller acquires handle `0x40`. The query can read ID `2400` while that handle is open. Closing it leaves the viewer running and the previously read number available. The handle itself is no longer usable. The exercise supplies the process table and records errors. The four lines are teaching fragments with fixed inputs.
+
+![The query now precedes the close. The viewer ID is still visible and no handle is owned.](../releases/Microsoftica-Atlas-1.0.0-Handles.png)
+
+</details>
+
+To study the first call on its own, close the lab and search for `OpenProcess`. Open the API lab. Choose **Helper · 7600**, **Simulate**, then **Animate result**. Inspect **Cleanup**. Why would trying to close a handle here be a mistake? Compare the **Idle · 0** and **Viewer · 2400** presets.
+
+![The helper refuses the request. The diagram shows an empty table entry and error 5.](../releases/Microsoftica-Atlas-1.0.0-Handle-response.png)
+
+[See the same result on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-handles.png).
+
+The **Wait for a child to finish** lab tracks the lifetime of a handle while a program waits. Compare the handle and process state before and after the wait.
+
+[Process wait](../releases/Microsoftica-Atlas-1.0.0-Process-wait.png) · [Phone view of process wait](../releases/Microsoftica-Atlas-1.0.0-Phone-process-wait.png)
+
+## 6. Follow a lookup through the office
+
+**Did this PC contact the DNS server?**
+
+1. Open **System** → **Infrastructure** (**Office** on smaller screens). Choose **Resolve a name**, then **Server needed**. The PC asks for the address of a fictional library. Step through the lookup. Select the DNS machine again to move between its two stops.
+2. Choose **Cache hit**. Which steps disappeared? Choose **Compare** and inspect the last step on each side. Both return two candidates. The list length alone cannot tell you which route supplied the records.
+3. Select **Reach the configured server** and **Related code**. Choose a language and **Open in editor**. In this separate `GetAddrInfoW` exercise, compare the available address families. It filters a prepared list. It sends no queries.
+4. For a different kind of result, search for `HTTP 503` and select **Office network · Queue full**. Try **Room to wait**. In which case could a worker actually serve the page?
+
+![An arrow from the PC to the office DNS server beside the sample GetAddrInfoW call](../releases/Microsoftica-Atlas-1.0.0-Infrastructure-code.png)
+
+[Compare both paths](../releases/Microsoftica-Atlas-1.0.0-Infrastructure-compare.png) · [Inspect the IIS queue on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-infrastructure.png)
+
+[Inspect the network machines](../releases/Microsoftica-Atlas-1.0.0-Infrastructure.png) · [Follow the web request into the IIS queue](../releases/Microsoftica-Atlas-1.0.0-Infrastructure-IIS.png)
+
+## 7. Make a drawing from calls
+
+**What changes when you lift the pen?**
+
+1. Search `drawing board` and choose **GDI drawing**. Choose **Blank**. The board and **The GDI pen** lab share one draft. Copy any text you want to keep outside this session before replacing a drawing.
+2. Use **Move** at (1, 7). Use **Line** at (4, 1), (7, 7) and (1, 7). On a keyboard, move the grid cursor with the arrows and press Enter. You can also set **X** and **Y** and choose **Place**. Increasing Y moves down.
+3. Choose **Read position**. Predict the last point before choosing **Check goal**. Does closing the triangle lift the pen? Follow the three `LineTo` calls in the editor. Switch languages to see how each binding passes the coordinates.
+4. Try **House**. Step through the roof and the door. Watch where `MoveToEx` changes position without drawing a line. Try **Star**, select a line, then choose **Replace step** and pick another point. **Undo** returns to your previous draft.
+
+![The house drawing beside the editable Rust calls. A new position starts the door without connecting it to the roof.](../releases/Microsoftica-Atlas-1.0.0-Drawing.png)
+
+[Change a coordinate](../releases/Microsoftica-Atlas-1.0.0-Drawing-edit.png) · [Use the phone grid](../releases/Microsoftica-Atlas-1.0.0-Phone-drawing.png) · [Inspect the selected line on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-drawing-code.png)
+
+## 8. Send a key to a window
+
+**Can the queue hold a character while the loop still holds a key?**
+
+1. Search `window message lab`. Click a point in the sample window or use the arrows and Enter. Step until **App data** changes. Check whether **Display** has caught up, then choose **Finish event**.
+2. Leave **Translate keys** on. Choose **Key A**. Step to **Queue “a”**. Look at the queued message and the current `MSG`. Which one represents the key press? Which represents a character?
+3. Finish the event, clear **Translate keys** and send **Key A** again. Follow the loop. In this sample the translation step posts `WM_CHAR` while the loop is still processing `WM_KEYDOWN`. Without translation this key produces no character.
+4. Try leaving **Request repaint after input** off. Move the marker, finish the event and choose **Repaint**. Compare the stored position with the pixels. Neither input nor repainting affects other applications.
+
+![The queue contains WM_CHAR while the loop still holds WM_KEYDOWN](../releases/Microsoftica-Atlas-1.0.0-Window-key.png)
+
+[Before painting](../releases/Microsoftica-Atlas-1.0.0-Window-paint.png) · [After painting](../releases/Microsoftica-Atlas-1.0.0-Window-drawn.png) · [Phone view of the key event](../releases/Microsoftica-Atlas-1.0.0-Phone-key.png)
+
+[Window controls](../releases/Microsoftica-Atlas-1.0.0-Window.png) · [Phone view of window controls](../releases/Microsoftica-Atlas-1.0.0-Phone-window.png) · [Phone after repainting](../releases/Microsoftica-Atlas-1.0.0-Phone-window-drawn.png)
+
+## 9. Race a pending read against cancellation
+
+**Does accepting cancellation guarantee the read will be canceled?**
+
+1. Search `read race` or open **Guided labs** → **Interactive experiments** → **Overlapped I/O**. Choose **Read wins**. The viewer requests eight bytes from offset 24 in a 32-byte file. The first wait ends at 8 ms. Has the read finished?
+2. Select **Cancel** on the timeline. At 10 ms, `CancelIoEx` accepts the request. Check the read count and storage. How would you know when it is safe to release the buffer?
+3. Step through **Signal**, **Result** and **Retire**. The read succeeds at 18 ms. The cancellation would take effect at 22 ms in this example. Compare **Cancel wins**. Explain why both examples need a completion check.
+4. Try **Short read** and change the offset. In **Related code**, choose `ReadFile` and **Open in editor**. Compare your range with the result of an independent read that always gets to finish. Read **Setup, timing rules and evidence** for the assumptions behind the clock.
+
+![The cancellation request is accepted while the read count remains unknown](../releases/Microsoftica-Atlas-1.0.0-Overlapped-read.png)
+
+[Inspect the completion at 18 ms](../releases/Microsoftica-Atlas-1.0.0-Read-complete.png) · [Step on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-overlapped-read.png)
+
+## 10. Compare complete Windows programs
+
+**Which parts of a call does a teaching fragment leave out?**
+
+1. Search `complete ReadFile example in Rust` or open **Guided labs** → **Complete examples**. Read how the program supplies a message through a pipe. Each request gets a fresh copy of 96 bytes.
+2. Choose **Compare languages**. Try C++ beside Python. Select **Read and close**. Use **Find call** to locate `ReadFile`, then **Full programs** for the rest of each file. Find the declaration of the result count and the cleanup on each side.
+3. Inspect **Windows output**, then choose **Try 256 bytes** and **Simulate**. The observed and modeled counts agree. The program and the teaching scenario use different sources for those 96 bytes. The reader never executes the listing.
+4. Find `PathIsSameRootW` in **Complete examples** and inspect **Bare first**. Try that input. This time the model predicts `FALSE` from the [documented first-path rule](https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-pathissamerootw#return-value). All five fixed examples recorded `TRUE` on the tested x64 Windows build. Open **How this example was verified**. Which evidence tells you about this specific machine, and which statement can you cite as documentation?
+
+![The same read and close in C++ and Python, with requested and recorded byte counts](../releases/Microsoftica-Atlas-1.0.0-Languages.png)
+
+[Program reader](../releases/Microsoftica-Atlas-1.0.0-Example.png) · [A result that differed](../releases/Microsoftica-Atlas-1.0.0-Example-evidence.png) · [Phone view of the evidence](../releases/Microsoftica-Atlas-1.0.0-Phone-example-evidence.png) · [Fixed programs and tool notes](../releases/Microsoftica-Examples-1.0.0-Windows.zip)
+
+For another view of a call, search `ReadFile` and choose **Files**. Open `fileapi.h`. Which file declares the function? How does that differ from a library that supplies the entry point when the program runs?
+
+[Files for a call](../releases/Microsoftica-Atlas-1.0.0-Build-files.png) · [Phone view of files for a call](../releases/Microsoftica-Atlas-1.0.0-Phone-files.png)
+
+[Read the example on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-example.png) · [Switch languages on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-languages.png)
+
+## Where to go next
+
+In [System](../releases/Microsoftica-Atlas-1.0.0-System.png), explore a labeled area or choose [Follow a task](../releases/Microsoftica-Atlas-1.0.0-System-task.png) to watch the machine respond. In [Stories](../releases/Microsoftica-Atlas-1.0.0-Stories.png), open **Open a document**. Step to the choice and try **On this PC**. Open **Step evidence** and inspect the map or the article. Reopen Stories in the same tab to return to the scene. Compare **On a mapped drive** and use **Try the question** at the end of either path. When **Try** names an input beside a call, it offers that preset for the scene. Loading a different example asks before replacing your edits.
+
+[Explore the machine on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-system.png) · [Follow a task on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-task.png) · [Inspect a story step](../releases/Microsoftica-Atlas-1.0.0-Story-detail.png)
+
+[Practice from a scene](../releases/Microsoftica-Atlas-1.0.0-Story-launch.png) · [Phone view of practice from a scene](../releases/Microsoftica-Atlas-1.0.0-Phone-story-launch.png)
+
+Search `User mode vs kernel mode`. Review the proposed matches in the [search comparison](../releases/Microsoftica-Atlas-1.0.0-Question.png) · [Phone view of search comparison](../releases/Microsoftica-Atlas-1.0.0-Phone-question.png)
+
+| Layered map | Choose a location | Inspect a step | Read the result |
+| --- | --- | --- | --- |
+| ![Map with ordered layers](../releases/Microsoftica-Atlas-1.0.0-Phone.png) | ![Story at its path choice](../releases/Microsoftica-Atlas-1.0.0-Story.png) | ![Trace with manual controls](../releases/Microsoftica-Atlas-1.0.0-Phone-trace.png) | ![Lab result with a return to the editor](../releases/Microsoftica-Atlas-1.0.0-Phone-program.png) |
+
+Use the [index](../releases/Microsoftica-Atlas-1.0.0-Index.png) to find a component, file or API and compare its appearances across maps. Open **Connect** to follow relationships. The [matrix](../releases/Microsoftica-Atlas-1.0.0-Matrix.png) helps you compare directions. The [timeline](../releases/Microsoftica-Atlas-1.0.0-Timeline.png) shows the order in one example. Switch [theme](../releases/Microsoftica-Atlas-1.0.0-Daylight.png) in the header or open the profile menu to adjust text, motion and editor settings.
+
+### Connect distant topics
+
+Open **Index** → **Atlas**. Use the search buttons to find `WinUsb_QueryPipe` for **Start** and `GetClusterGroupState` for **Destination**. Choose **USB pipes** and **Failover clusters**. Follow the three connections through **USB interfaces** and **Audio & WASAPI**. Try a different **Shared component**, then open **Route guide** to review all four articles. What makes each pair worth reading together? Shared components connect the articles. They do not establish a runtime dependency between USB and a cluster.
+
+[Route finder](../releases/Microsoftica-Atlas-1.0.0-Find-route.png) · [Phone view of route finder](../releases/Microsoftica-Atlas-1.0.0-Phone-find-route.png)
+
+### Change a schedule or a memory range
+
+For a scheduling puzzle, search `CPU lab`. Pin a [schedule](../releases/Microsoftica-Atlas-1.0.0-CPU.png), change the number of processors, then find the first changed assignment. Try `memory lab` and change the length in **Boundary** from two bytes to one. How many [pages](../releases/Microsoftica-Atlas-1.0.0-Memory.png) does each range touch?
+
+[Scheduling on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-CPU.png) · [Memory on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-memory.png)
+
+Use **Alt+J** anywhere in the workbench to jump between panes. Press **3** for the current code, **4** for the active trace step, **6** for the result or **7** for the article. Outside an editor, press **?** for [Help](../releases/Microsoftica-Atlas-1.0.0-Phone-help.png) or **Ctrl+K** for search. For more controls, see [keyboard commands and recovery](workbench.md#views-and-controls).
+
+## Keep your place
+
+To keep a link to a published activity, choose the chain icon beside **Close**. [Copy address](../releases/Microsoftica-Atlas-1.0.0-Activity.png) in the local edition captures the stop you chose. In the portable edition, append the fragment after `.html` in your copy’s address. Links leave out your notes, answers, draft text and test results. [On a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-activity.png), the entire address is selected for copying.
+
+Write down your prediction with **Add note**. Use [Bookmark step](../releases/Microsoftica-Atlas-1.0.0-Story-note.png) to save an exact story scene. In **Connect** you can choose **Save route** to keep a path you found or built. Open [Bookmarks](../releases/Microsoftica-Atlas-1.0.0-Saved.png), filter to **Study routes**, [replay the route](../releases/Microsoftica-Atlas-1.0.0-Saved-route.png) and choose [Route guide](../releases/Microsoftica-Atlas-1.0.0-Route-guide.png) to take it with you. [Learning progress](../releases/Microsoftica-Atlas-1.0.0-Progress.png) shows completed checks and separate practice goals. Draft code and simulation history last only in the current tab.
+
+[Saved work on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-saved.png) · [Replay a route on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-route.png) · [Check progress on a phone](../releases/Microsoftica-Atlas-1.0.0-Phone-progress.png)
+
+In the portable edition choose **Save / load** or **Export changes**, then **Export JSON**. Confirm that you can find the downloaded file before choosing **I saved this backup**. Use **Import local JSON** on the next visit. The local server edition saves in the current browser profile when storage is available. Back up your work before changing profiles or replacing saved state. [What a backup contains](workbench.md#private-state-and-recovery) explains what stays private and how to recover changes.

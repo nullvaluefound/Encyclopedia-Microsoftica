@@ -1,0 +1,8 @@
+.service-units,.service-mask { display:flex; gap:2px; flex-wrap:wrap; }
+.service-units span { display:grid; place-items:center; flex:1 0 13px; padding-block:9px; border:1px solid var(--border); border-radius:4px; font:600 13px var(--mono); background:var(--bench); }
+.service-units span[data-end=true] { color:var(--warning); border-color:currentColor; }
+.service-mask { gap:6px; }
+.service-mask > div { flex:1; border:1px solid var(--control); text-align:center; padding:5px; border-radius:7px; background:var(--bench); }
+.service-mask > div[data-set=true] { background:var(--selected); color:var(--link); }
+.service-mask > div[data-pick=true] { border-color:var(--complete); box-shadow:inset 0 -3px var(--complete); }
+.service-mask b { font:600 18px var(--mono); }

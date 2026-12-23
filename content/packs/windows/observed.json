@@ -1,0 +1,1213 @@
+{
+  "platform": "Windows x64",
+  "build": "10.0.26300",
+  "tools": {
+    "c": "MSVC x64 14.50.35717 · C++17 · Windows SDK 10.0.26100.0 · /permissive- /EHsc /W4 /WX",
+    "csharp": ".NET SDK 10.0.201 · Roslyn csc · reference assemblies and runtime 10.0.5 · warnings as errors",
+    "rust": "rustc 1.95.0 · x86_64-pc-windows-msvc · edition 2024 · -D warnings",
+    "python": "CPython 3.10.6 · -I -B",
+    "powershell": "PowerShell 7.7.0 · -NoProfile -NonInteractive"
+  },
+  "checks": {
+    "windows": {
+      "output": "32 -> 32\n96 -> 96\n256 -> 96",
+      "runs": {
+        "c": {
+          "sha256": "71d0ddedc9e9d637defd9ca0cf45e0f984d0b905df8089327195abab2625936d",
+          "testedAt": "2026-12-21T17:19:54.716Z"
+        },
+        "csharp": {
+          "sha256": "2974e6e28761251111dfab2b372e82426ed38ba92b509d211359b18d69ff4386",
+          "testedAt": "2026-12-21T17:22:14.060Z"
+        },
+        "rust": {
+          "sha256": "3d4d751528a74dbe3263403f86b535536171a71a2fe07104e8299a7609c76530",
+          "testedAt": "2026-12-21T17:24:44.311Z"
+        },
+        "python": {
+          "sha256": "f4f81f37afe360dd6497dd22ff07ef63d9ab3c5943fa0ea3e11d56d6e27b004a",
+          "testedAt": "2026-12-21T17:21:03.895Z"
+        },
+        "powershell": {
+          "sha256": "c4d56d8947976b3a6eef571060019730bdcce7c6e08d72bb10ffb549d4dfd7e2",
+          "testedAt": "2026-12-21T17:23:24.074Z"
+        }
+      }
+    },
+    "file-open": {
+      "output": "opened and closed NUL",
+      "runs": {
+        "c": {
+          "sha256": "118e56234eaec7a6898b9f35d860e4dead94a5dfd71d3c323dac806c2cec912c",
+          "testedAt": "2026-12-21T17:19:54.716Z"
+        },
+        "csharp": {
+          "sha256": "7649311371d21a38a36d56e3086c613fb84b2c19a49bb62808b8d73287a29b75",
+          "testedAt": "2026-12-21T17:22:14.060Z"
+        },
+        "rust": {
+          "sha256": "dc395bd99bb0f20448a8790c989c43180742584cab7783ffc2b6ddefa094d925",
+          "testedAt": "2026-12-21T17:24:44.311Z"
+        },
+        "python": {
+          "sha256": "7ea4786fcac54227e6286cef1d08ae260c82991204feefdd379a88ca36deef94",
+          "testedAt": "2026-12-21T17:21:03.895Z"
+        },
+        "powershell": {
+          "sha256": "a4b7c371c13b105370607ff89f16b1eeef9a3f6274552e2c38b68ba6805026bd",
+          "testedAt": "2026-12-21T17:23:24.074Z"
+        }
+      }
+    },
+    "unicode": {
+      "output": "4 -> 2\n1 -> 1\n-1 -> 3",
+      "runs": {
+        "c": {
+          "sha256": "5a3e2b224c69d387200ba786e048e9eab737e0bb12140444284bab33e74817e4",
+          "testedAt": "2026-12-21T17:19:54.716Z"
+        },
+        "csharp": {
+          "sha256": "706836dd0bca9dc5744cad76d33dedb08ee18c2a325b242cab941e8d96ecc681",
+          "testedAt": "2026-12-21T17:22:14.060Z"
+        },
+        "rust": {
+          "sha256": "c0dbf388225781beec26b1d24ea7413593a38720e3cd2dc4d52e5735d9952e5d",
+          "testedAt": "2026-12-21T17:24:44.311Z"
+        },
+        "python": {
+          "sha256": "954e83881b93b3eac0565a6c6c93f430d554a776192a97e8d665e73a1ac38e1f",
+          "testedAt": "2026-12-21T17:21:03.895Z"
+        },
+        "powershell": {
+          "sha256": "821845cbf7c27a5ae241363dbdf7f23dbc774a1c6cd23123aa9ab0f58d316c90",
+          "testedAt": "2026-12-21T17:23:24.074Z"
+        }
+      }
+    },
+    "ordinal": {
+      "output": "0 -> 1\n1 -> 2\n2 -> 3",
+      "runs": {
+        "c": {
+          "sha256": "1270d385d0e499185d1475ed8d79cafdfcb12793f3fd87d83b68bdcb055f35e1",
+          "testedAt": "2026-12-21T17:19:54.716Z"
+        },
+        "csharp": {
+          "sha256": "32e2195db531c7764af2f9664f3ae54c1160a88d58e46e2e60b052b7fe82f5a4",
+          "testedAt": "2026-12-21T17:22:14.060Z"
+        },
+        "rust": {
+          "sha256": "09931d638eb0ac58aab81239f8e3f6936307bdb8b29b4634a8223936ffc49bb8",
+          "testedAt": "2026-12-21T17:24:44.311Z"
+        },
+        "python": {
+          "sha256": "1e9cbc34632d1eb9d0aa1fa2f7e7e1aa427462a8ff74a55ca2884d7c92729329",
+          "testedAt": "2026-12-21T17:21:03.895Z"
+        },
+        "powershell": {
+          "sha256": "e4bac5a3378e157806db452d77ddca6b6d3a007b59b118440f0ed3bc97e52011",
+          "testedAt": "2026-12-21T17:23:24.074Z"
+        }
+      }
+    },
+    "semaphores": {
+      "output": "1 -> 2\n3 -> 4\n4 -> rejected",
+      "runs": {
+        "c": {
+          "sha256": "fa73d821f41dd35b30d00a12fe1dfd253f6ddf08ce0ee5c7e7961367fa69ae42",
+          "testedAt": "2026-12-21T17:19:54.716Z"
+        },
+        "csharp": {
+          "sha256": "d5b4224f34447fc52cb29336ce31aec54a1e3de4c153782f7fe09d018a1cd608",
+          "testedAt": "2026-12-21T17:22:14.060Z"
+        },
+        "rust": {
+          "sha256": "6df04dd011d1f014b8706390dfea0e87b6936573f9b74ac967cb13a2be5c1f46",
+          "testedAt": "2026-12-21T17:24:44.311Z"
+        },
+        "python": {
+          "sha256": "8750486e29315c4eefe53b309aebec0a1166bb731dea223b6685f685eb9ff4b1",
+          "testedAt": "2026-12-21T17:21:03.895Z"
+        },
+        "powershell": {
+          "sha256": "b3e896c913272b73eb0963955e1366bf0cf12bf9e437023e17f42b6b20d3c600",
+          "testedAt": "2026-12-21T17:23:24.074Z"
+        }
+      }
+    },
+    "command-arguments": {
+      "output": "0 -> 3\n1 -> 2\n2 -> 1",
+      "runs": {
+        "c": {
+          "sha256": "3d7806d5c61cf68530fe5c6d5504e562087f9e476c773e46ab7673b7892e3f02",
+          "testedAt": "2026-12-21T17:19:54.716Z"
+        },
+        "csharp": {
+          "sha256": "a60efab13c9447bc01b419449ab95f983b2ad2dc43782a071204672ea1bb2f20",
+          "testedAt": "2026-12-21T17:22:14.060Z"
+        },
+        "rust": {
+          "sha256": "ea9dc08312543bdb6fc7faf14466c872de525fbfbe6be4daa8159fd395e567d5",
+          "testedAt": "2026-12-21T17:24:44.311Z"
+        },
+        "python": {
+          "sha256": "0f42e360571e2f82a90a5bb3c7802fe8c05ea3ab1ae6d315f5e872e31a979198",
+          "testedAt": "2026-12-21T17:21:03.895Z"
+        },
+        "powershell": {
+          "sha256": "0aad6c7a1bee25de6661e729bbcc52c89909efd41a5d19f2c0da94a3c3cce883",
+          "testedAt": "2026-12-21T17:23:24.074Z"
+        }
+      }
+    },
+    "network-order": {
+      "output": "443 -> 1 187\n80 -> 0 80\n8080 -> 31 144\n257 -> 1 1",
+      "runs": {
+        "c": {
+          "sha256": "31f41ea49e2afb1fb2afb8447d3866ad021e5025781bea6313adb3a1a0b00a07",
+          "testedAt": "2026-12-21T17:19:54.716Z"
+        },
+        "csharp": {
+          "sha256": "c7f8a0e9af6c8414bd81392acbf44279c09ac08830143bffe616ef04db8273a1",
+          "testedAt": "2026-12-21T17:22:14.060Z"
+        },
+        "rust": {
+          "sha256": "ef9e8733bda33911730521096811aa73d0656d52d2f98cb462ccb16aff10ec27",
+          "testedAt": "2026-12-21T17:24:44.311Z"
+        },
+        "python": {
+          "sha256": "da9e241c6f36fda4603858dac0f7ee648eabfee913486c66322cb9a53e08f0c4",
+          "testedAt": "2026-12-21T17:21:03.895Z"
+        },
+        "powershell": {
+          "sha256": "11ec88235f3b962a1cb80560462a1d933eb5be632dcfde17500af2d388a2514b",
+          "testedAt": "2026-12-21T17:23:24.074Z"
+        }
+      }
+    },
+    "time": {
+      "output": "0 -> 2025-01-01 00:00:00\n3661 -> 2025-01-01 01:01:01\n86400 -> 2025-01-02 00:00:00",
+      "runs": {
+        "c": {
+          "sha256": "ac78891d715ac1f93043416d35fc661b87edfdf5e2f5f1a46f2e387700eccc29",
+          "testedAt": "2026-12-21T17:19:54.716Z"
+        },
+        "csharp": {
+          "sha256": "eda0de311c1d1359bdfa1b1abf7742247078ad527cbfd28ac501bacfea2caa3a",
+          "testedAt": "2026-12-21T17:22:14.060Z"
+        },
+        "rust": {
+          "sha256": "e37c75e2f874002720a3cdbc0ec8852d28918884ea44f2380c101b9ae6d89105",
+          "testedAt": "2026-12-21T17:24:44.311Z"
+        },
+        "python": {
+          "sha256": "7b81aaef33f330fc8c2e18adc5f26195dc42ff5736c800f0ada5bf55fb7a167e",
+          "testedAt": "2026-12-21T17:21:03.895Z"
+        },
+        "powershell": {
+          "sha256": "654f211cb1cc0f3f9d42ce29e5feaf70b9b46a073fde25d2472f7b830aedeccb",
+          "testedAt": "2026-12-21T17:23:24.074Z"
+        }
+      }
+    },
+    "bstr": {
+      "output": "1 -> 1\n2 -> 2\n3 -> 3",
+      "runs": {
+        "c": {
+          "sha256": "0ac90d4247392126b2e482bdf8d32dae57a2768bdbfd283c2a3927d9958d96d8",
+          "testedAt": "2026-12-21T17:19:54.716Z"
+        },
+        "csharp": {
+          "sha256": "4422a776b3c9b5dc5155bbc68a0534b6a33d97a3a4ab7b58ff2340393b3a2e21",
+          "testedAt": "2026-12-21T17:22:14.060Z"
+        },
+        "rust": {
+          "sha256": "3db4fc5b79111c908419b3b1d8d18d012b3df7e8ea5255fa3bb46a4450c09028",
+          "testedAt": "2026-12-21T17:24:44.311Z"
+        },
+        "python": {
+          "sha256": "6ae862954c25084f8f51569e54145d985a787f449a4d11de0785c27c9fd8ebdc",
+          "testedAt": "2026-12-21T17:21:03.895Z"
+        },
+        "powershell": {
+          "sha256": "dd97388a27e66bda5613e73a0c126a079071192b0de48b615c559c053c1b5f7a",
+          "testedAt": "2026-12-21T17:23:24.074Z"
+        }
+      }
+    },
+    "gdi-point": {
+      "output": "5 -> 0\n3 -> 1\n9 -> 1",
+      "runs": {
+        "c": {
+          "sha256": "3f055f77713edec7c89781433fafa2faa918d0f33a0c7a1a5d7070928f9ee793",
+          "testedAt": "2026-12-21T17:19:54.716Z"
+        },
+        "csharp": {
+          "sha256": "d3e7c228c1872d5014c6903326836e034975b43db33ff4fb42eec3a73754a059",
+          "testedAt": "2026-12-21T17:22:14.060Z"
+        },
+        "rust": {
+          "sha256": "f490fcc68dfb571fa3e0751a0917d20ef3b93b881d3c25fc610bdbfacc106b0c",
+          "testedAt": "2026-12-21T17:24:44.311Z"
+        },
+        "python": {
+          "sha256": "1a15364b843cdcb8bdd06ab8a07907b24d389fedbc55655dc3c64a6f8802f7c4",
+          "testedAt": "2026-12-21T17:21:03.895Z"
+        },
+        "powershell": {
+          "sha256": "341c598ce334119596a718f521fe28f0e3c934d05ab1e3bedc90106c6a1ef31c",
+          "testedAt": "2026-12-21T17:23:24.074Z"
+        }
+      }
+    },
+    "ipc": {
+      "output": "2 -> PL 2 6\n4 -> PLAN 4 6\n8 -> PLANET 6 6",
+      "runs": {
+        "c": {
+          "sha256": "f628ed84e7326e6c11190675e128ab65562821d05543cdfa0265101b2f8519e0",
+          "testedAt": "2026-12-21T19:41:01.861Z"
+        },
+        "csharp": {
+          "sha256": "789e829bfeeaa14301982d7016770d2b6ca4f1e79faa3d88b22e252746a24e8f",
+          "testedAt": "2026-12-21T19:41:13.595Z"
+        },
+        "rust": {
+          "sha256": "7c74b440f62e73e8b7d84f9565a24149baddb756c00e8e4944b683f291755967",
+          "testedAt": "2026-12-21T19:41:28.540Z"
+        },
+        "python": {
+          "sha256": "fe3465b965a2eaa6fe8ae5c3e51cf4ee8ab3079f0ae148edb45864e532b09612",
+          "testedAt": "2026-12-21T19:41:40.329Z"
+        },
+        "powershell": {
+          "sha256": "01e341c34cf5bbf64346083dfea1ead4f34fab99df462bf73ca8bdd8d0df7722",
+          "testedAt": "2026-12-21T19:41:50.116Z"
+        }
+      }
+    },
+    "addressing": {
+      "output": "0 -> C0 00 02 11\n1 -> Invalid IPv4 string\n2 -> C6 33 64 08",
+      "runs": {
+        "c": {
+          "sha256": "ad7d7d614f62b5adae52abeff8e8f03d5fc29397cf7feeb675b763fb00fa307f",
+          "testedAt": "2026-12-21T19:41:01.861Z"
+        },
+        "csharp": {
+          "sha256": "27a74c8a52c5c45da1de3eda734bea4c541f4f1bcab3db453e6c4ea2de50059f",
+          "testedAt": "2026-12-21T19:41:13.595Z"
+        },
+        "rust": {
+          "sha256": "70f938e60384525f3a217535e1ca4f08ee73208d064189b98b497471fec98853",
+          "testedAt": "2026-12-21T19:41:28.540Z"
+        },
+        "python": {
+          "sha256": "720bf9b34ce9a2810fa27d9becd51e8a854b65ec4767e10aef7bd9770a862562",
+          "testedAt": "2026-12-21T19:41:40.329Z"
+        },
+        "powershell": {
+          "sha256": "e25d5542c2a1ea547466b03fe8dd2317608ee9579ff93d80d4debe16ce5079fb",
+          "testedAt": "2026-12-21T19:41:50.116Z"
+        }
+      }
+    },
+    "format-address": {
+      "output": "0 -> 192.0.2.7\n1 -> 2001:db8::7\n2 -> 198.51.100.42",
+      "runs": {
+        "c": {
+          "sha256": "ba79c4f32c0d63aed485478b1edec91b179cef3b810cddea8a427ca953a6025d",
+          "testedAt": "2026-12-21T19:41:01.861Z"
+        },
+        "csharp": {
+          "sha256": "c0a7a78bfc997b3a95a04d85e7bcd2e0ce936ba538e61c7fb452cc9b459dbf75",
+          "testedAt": "2026-12-21T19:41:13.595Z"
+        },
+        "rust": {
+          "sha256": "ac8919eb018ca93ba2c2b5999538428d9d580c569fe6085654599069bc69c32d",
+          "testedAt": "2026-12-21T19:41:28.540Z"
+        },
+        "python": {
+          "sha256": "7c1e5b1a230136043e5c30727e2687cac91c17b6b52f7bde409b9a2b772ec2cc",
+          "testedAt": "2026-12-21T19:41:40.329Z"
+        },
+        "powershell": {
+          "sha256": "8fc464055bb221eb07c98853110d1d1ab8617dad494ba2ab114aeb87aa9f5bde",
+          "testedAt": "2026-12-21T19:41:50.116Z"
+        }
+      }
+    },
+    "winsock-version": {
+      "output": "0 -> 2.0 2.2\n1 -> 2.1 2.2\n2 -> 2.2 2.2",
+      "runs": {
+        "c": {
+          "sha256": "a76908bc18aadf096d6eca5b57cc9e78a33b986bbe0ca289dba977221952f128",
+          "testedAt": "2026-12-21T19:41:01.861Z"
+        },
+        "csharp": {
+          "sha256": "d2126906ed7dbccc6e15e8238400a0c2f3d2d3ed4440d6f474a5af1b0e7d5e47",
+          "testedAt": "2026-12-21T19:41:13.595Z"
+        },
+        "rust": {
+          "sha256": "647459760414cf1963484f07e27991eece292464e194549e1c3577291b9b749c",
+          "testedAt": "2026-12-21T19:41:28.540Z"
+        },
+        "python": {
+          "sha256": "9bff6ca5db0e07ddf32d62c8a7ca0993108e635ab89f0ec3b8938abe3b97de01",
+          "testedAt": "2026-12-21T19:41:40.329Z"
+        },
+        "powershell": {
+          "sha256": "8b89631904aa8b54ebe7a4a86ab50d8a84376f28bceaa5a92bf69c434f9aa5c7",
+          "testedAt": "2026-12-21T19:41:50.116Z"
+        }
+      }
+    },
+    "wait-array": {
+      "output": "0 -> 1\n1 -> 0\n2 -> timeout",
+      "runs": {
+        "c": {
+          "sha256": "74152898fb4795c9810087dd47c2fd10a525a9d241ed9522bbe045d331505404",
+          "testedAt": "2026-12-21T19:41:01.861Z"
+        },
+        "csharp": {
+          "sha256": "249cdecfa772206e492563bf0c8223bf8cf9db75218f95d44892a75d8ba1f89d",
+          "testedAt": "2026-12-21T19:41:13.595Z"
+        },
+        "rust": {
+          "sha256": "642ca5b958709211abb4147e5227df5fdc35b95f3e45eb6bd5c432f6cefcd150",
+          "testedAt": "2026-12-21T19:41:28.540Z"
+        },
+        "python": {
+          "sha256": "f9b40efa2e0990612f03a7379649463fcbf6db9e45d037b0422a9c3434f2855f",
+          "testedAt": "2026-12-21T19:41:40.329Z"
+        },
+        "powershell": {
+          "sha256": "83036d24d24e3f02bef323a156073ad7a4dd146966d7d07642627eb3651d8a62",
+          "testedAt": "2026-12-21T19:41:50.116Z"
+        }
+      }
+    },
+    "point-hit": {
+      "output": "0 -> 1 0\n1 -> 0 1\n2 -> 0 0",
+      "runs": {
+        "c": {
+          "sha256": "c465c79f16dd36aae434922654c87f0ca074d0d50ff38816fc8115d37db35236",
+          "testedAt": "2026-12-21T19:44:23.118Z"
+        },
+        "csharp": {
+          "sha256": "354be8a6b741e38f85793579df8cbcfb993cda40eb378d355e90f262338a7800",
+          "testedAt": "2026-12-21T19:44:34.966Z"
+        },
+        "rust": {
+          "sha256": "4bb2c5f12abda995f04ff680f91d5e589d7a66baf3b8bea278751af8e6ebc370",
+          "testedAt": "2026-12-21T19:44:51.784Z"
+        },
+        "python": {
+          "sha256": "51b165f2c289aed32ed29eab666c10480abe6e31fac8fe07e287b011b00001d2",
+          "testedAt": "2026-12-21T19:45:08.196Z"
+        },
+        "powershell": {
+          "sha256": "26e0b6dc2e0917650727b1cf1904f6ec1e6e3f5b73a26afc612f99df489f4a38",
+          "testedAt": "2026-12-21T19:45:21.440Z"
+        }
+      }
+    },
+    "sid-storage": {
+      "output": "2 -> 16\n1 -> 12\n5 -> 28",
+      "runs": {
+        "c": {
+          "sha256": "5d60bec4b34f7da303d2c19168d536b5fa0e1dfe2dd0e9779d96572f736a3cb9",
+          "testedAt": "2026-12-21T19:44:23.118Z"
+        },
+        "csharp": {
+          "sha256": "377d65493eaf20e8e98734f35f5c803a26cea1cfd8ff2be59a84c65c5315e7fb",
+          "testedAt": "2026-12-21T19:44:34.966Z"
+        },
+        "rust": {
+          "sha256": "a2aa6eabe885dc0d2f1edbf6a47e662a3982c8fd39294218e3ed3659001251aa",
+          "testedAt": "2026-12-21T19:44:51.784Z"
+        },
+        "python": {
+          "sha256": "f9461e573fd37539ba3b20e59c8c38f6aada61e562cd9287dab551c86f0ecc97",
+          "testedAt": "2026-12-21T19:45:08.196Z"
+        },
+        "powershell": {
+          "sha256": "01afc61eaaff84ecc46d18eeef2a1916081903f2e9f9696d58b8c3709ab05c31",
+          "testedAt": "2026-12-21T19:45:21.440Z"
+        }
+      }
+    },
+    "calendar-fields": {
+      "output": "0 -> 133536384000000000\n1 -> rejected\n2 -> 133537248000000000",
+      "runs": {
+        "c": {
+          "sha256": "983b71c0360cf1e178c173dd16ca8b24acc1e1cf9637c1d782503e23deeb0a79",
+          "testedAt": "2026-12-21T19:44:23.118Z"
+        },
+        "csharp": {
+          "sha256": "3c9b3cf4bdfa4f3b7d62fd83eef4b9d931c44e4a15a0bb74b0e0abe27c452b39",
+          "testedAt": "2026-12-21T19:44:34.966Z"
+        },
+        "rust": {
+          "sha256": "02c605499d4abb738c278d151d0b4a2d15ad4d45430bb0e3b51d63d45adbdccb",
+          "testedAt": "2026-12-21T19:44:51.784Z"
+        },
+        "python": {
+          "sha256": "b912b52d0d2eaa833b765e6a0be93be21c1c60b266d5ea688ed7a73d2a23f98c",
+          "testedAt": "2026-12-21T19:45:08.196Z"
+        },
+        "powershell": {
+          "sha256": "0d606720d7bb4462f6c407e121ae1aedad4173d2cd6066b6a6033bf43ae814e3",
+          "testedAt": "2026-12-21T19:45:21.440Z"
+        }
+      }
+    },
+    "file-times": {
+      "output": "0 -> -1\n1 -> 0\n2 -> 1",
+      "runs": {
+        "c": {
+          "sha256": "ee3e3475e86092c1b8ea08d834d9623dba68f7ba29146075fbf30ffb71acb5bb",
+          "testedAt": "2026-12-21T19:44:23.118Z"
+        },
+        "csharp": {
+          "sha256": "c63d64ae4dc1d16e2e6dfb02c48f89b1eb437f9c1f6d581135fa688136d4dd3b",
+          "testedAt": "2026-12-21T19:44:34.966Z"
+        },
+        "rust": {
+          "sha256": "ad0a69d47374d16a5ce5012404899595628d972bfff27bf04f3e3196204d54ae",
+          "testedAt": "2026-12-21T19:44:51.784Z"
+        },
+        "python": {
+          "sha256": "e3d0b7ce8674fd49faae299d059b75a6c6ce15397e78d5ff1d78c545962f572b",
+          "testedAt": "2026-12-21T19:45:08.196Z"
+        },
+        "powershell": {
+          "sha256": "eb1e74193929040cd31328ec189bd06b75bcb714efa38bc2acd8a93ce41fe6c9",
+          "testedAt": "2026-12-21T19:45:21.440Z"
+        }
+      }
+    },
+    "find-extension": {
+      "output": "0 -> 6 .txt\n1 -> 3 .png\n2 -> 6 (none)",
+      "runs": {
+        "c": {
+          "sha256": "a3bd04c05b26c74960186d5917015eae61fdbb8de0ae7c992fa7b38b51fd2784",
+          "testedAt": "2026-12-21T19:44:23.118Z"
+        },
+        "csharp": {
+          "sha256": "7cfde0c173fc8c7f5726d8fe5ced3846cc67dea505b35e74cf4216c1b8f9a82e",
+          "testedAt": "2026-12-21T19:44:34.966Z"
+        },
+        "rust": {
+          "sha256": "cf0d155be5997b66cfc0d62c1009fb1e4a733daa42a75d9b367121d5bb92886b",
+          "testedAt": "2026-12-21T19:44:51.784Z"
+        },
+        "python": {
+          "sha256": "35cbdc49e7fbc9a3585d4d69316ee54866e7966e69cfc376d7d64f5576fe501c",
+          "testedAt": "2026-12-21T19:45:08.196Z"
+        },
+        "powershell": {
+          "sha256": "09c4d044ddeba015632921bbe4cc709b9fe8ad0764329c6a0c25e90672a3b523",
+          "testedAt": "2026-12-21T19:45:21.440Z"
+        }
+      }
+    },
+    "combine-path": {
+      "output": "0 -> C:\\Lab\\Maps\\Tiles\\a.png\n1 -> C:\\Art\\a.png\n2 -> D:\\Art\\a.png",
+      "runs": {
+        "c": {
+          "sha256": "90dff4c8893432eed71cb139c43e1b16e4c449a3cca26ded320c4d0a1379837e",
+          "testedAt": "2026-12-21T19:47:48.719Z"
+        },
+        "csharp": {
+          "sha256": "5a99ed6823ef721f291588487b8d8a483f38e1cc905f408c72591d39b1d543a7",
+          "testedAt": "2026-12-21T19:47:59.998Z"
+        },
+        "rust": {
+          "sha256": "a1a037d6072c35c1ea4f0da89efec51bba67151752739824e6b9f4cd20fc9d6d",
+          "testedAt": "2026-12-21T19:48:14.958Z"
+        },
+        "python": {
+          "sha256": "4ad4ad61c3b78b6c3319c7262a6333df86f7f23f85388567ff83256e530e4bda",
+          "testedAt": "2026-12-21T19:48:26.255Z"
+        },
+        "powershell": {
+          "sha256": "c2c430051b043c13f963d9ecb760127d747c247a6b942ab17addb70baf3b93e5",
+          "testedAt": "2026-12-21T19:48:36.915Z"
+        }
+      }
+    },
+    "unc-share": {
+      "output": "0 -> FALSE\n1 -> TRUE\n2 -> FALSE",
+      "runs": {
+        "c": {
+          "sha256": "13fa7e6a1aa91a6f12b4a42fdc1dc667def8d67e6ba9ceb3f3d1cec440432927",
+          "testedAt": "2026-12-21T19:47:48.719Z"
+        },
+        "csharp": {
+          "sha256": "8fdd7586de819430bcb2fb2083dee5e555a82f65614fa1359e17838c55c52040",
+          "testedAt": "2026-12-21T19:47:59.998Z"
+        },
+        "rust": {
+          "sha256": "09f93dbddc6a0724ea10235281e824b638c9a62d2b73847851a446f741a4e3b6",
+          "testedAt": "2026-12-21T19:48:14.958Z"
+        },
+        "python": {
+          "sha256": "3e304421c9ad8790fc077c7d9309b559695ce661aed3696d4a3846d0ad1d3ee1",
+          "testedAt": "2026-12-21T19:48:26.255Z"
+        },
+        "powershell": {
+          "sha256": "2a5946b7a1f8b12785987f82c4b673f7f20aba82d739942f59bea097f6a05358",
+          "testedAt": "2026-12-21T19:48:36.915Z"
+        }
+      }
+    },
+    "normalization": {
+      "output": "0 -> U+00C4\n1 -> U+0041 U+0308",
+      "runs": {
+        "c": {
+          "sha256": "43ec4274195a34a70a16fb0407313a1de2df64e16c461954714560d031138ccd",
+          "testedAt": "2026-12-21T19:47:48.719Z"
+        },
+        "csharp": {
+          "sha256": "12c780d75e8b2dc9ef0a695a6a613545055721ebc07dcbaa36c7012b293e58e9",
+          "testedAt": "2026-12-21T19:47:59.998Z"
+        },
+        "rust": {
+          "sha256": "5b8dac628b0adabbfa0f5805656f7e5b8d1f16fe62e22da7d7f1947ad6c11cbd",
+          "testedAt": "2026-12-21T19:48:14.958Z"
+        },
+        "python": {
+          "sha256": "c73dac86680a08e1b808943d6f1c9a4dadd3171efde234049b01237b9b745ea7",
+          "testedAt": "2026-12-21T19:48:26.255Z"
+        },
+        "powershell": {
+          "sha256": "8575f9ff7a7d0cc63dd68a5664e5dabbe3a7e1b60fbb3db5d5e9df6bc68a8a24",
+          "testedAt": "2026-12-21T19:48:36.915Z"
+        }
+      }
+    },
+    "rpc-binding": {
+      "output": "0 -> ncalrpc:[AtlasPalette]\n1 -> ncalrpc:[AtlasLayout]",
+      "runs": {
+        "c": {
+          "sha256": "983f0307fe2c2c5a020fe08af95176759de0df78bc822ff27032e45c35bfc721",
+          "testedAt": "2026-12-21T19:47:48.719Z"
+        },
+        "csharp": {
+          "sha256": "823c01859bbb631d633ff84b96bf7c5698183b9e9cd0851bce05d4bfecbddfd3",
+          "testedAt": "2026-12-21T19:47:59.998Z"
+        },
+        "rust": {
+          "sha256": "a34bb8591ab73a116b15318bd15577083d7c417129f98b25929569f114c9aa9d",
+          "testedAt": "2026-12-21T19:48:14.958Z"
+        },
+        "python": {
+          "sha256": "8bc0f31bbdae634ff889007271edd333a686ef42d56a7b2f7a23941dd146f777",
+          "testedAt": "2026-12-21T19:48:26.255Z"
+        },
+        "powershell": {
+          "sha256": "c802df186f53d41bd882998ccc7944f3ecb25b1a3e26fa15d476dd59fa2b7901",
+          "testedAt": "2026-12-21T19:48:36.915Z"
+        }
+      }
+    },
+    "arrays": {
+      "output": "5 -> 12\n6 -> 24\n7 -> 36\n0 -> outside",
+      "runs": {
+        "c": {
+          "sha256": "4df73e1d520ee35a4a58442a8ddfb84ce5565e086cc317ffaa159d26fde2310f",
+          "testedAt": "2026-12-21T19:47:48.719Z"
+        },
+        "csharp": {
+          "sha256": "e7ee13e6bddf9a14347151ec5062e2c2a2e3520c8c801ef44fad06e314c10440",
+          "testedAt": "2026-12-21T19:47:59.998Z"
+        },
+        "rust": {
+          "sha256": "887f9e16fea873a37c167d80eddfa6cf4794af80b963aab497ab350697e51521",
+          "testedAt": "2026-12-21T19:48:14.958Z"
+        },
+        "python": {
+          "sha256": "890f9a55024aa33ecfbc7157b698d1e366df877d3385a08b3cecf673b371cddf",
+          "testedAt": "2026-12-21T19:48:26.255Z"
+        },
+        "powershell": {
+          "sha256": "8293c2e901a18379d4943bed19f86ea31aee592debf91f22d1da4f4fab2397a1",
+          "testedAt": "2026-12-21T19:48:36.915Z"
+        }
+      }
+    },
+    "gdi-box": {
+      "output": "0 -> 12 8 16\n1 -> 4 4 0\n2 -> 12 8 32",
+      "runs": {
+        "c": {
+          "sha256": "aa3c8cc5e48ef1fc68f22694fdffeef7170a41bfad65b988e2868938447005b4",
+          "testedAt": "2026-12-21T19:52:14.032Z"
+        },
+        "csharp": {
+          "sha256": "b7759d4517ca4c2d8f1772147c7964f1ef94ecd8eeab68d3afe81fc4fbc66330",
+          "testedAt": "2026-12-21T19:52:25.229Z"
+        },
+        "rust": {
+          "sha256": "1da98420e31339d7c71ba63369125c21e6bd624bdebfc4894342f25c5f8770fb",
+          "testedAt": "2026-12-21T19:52:40.273Z"
+        },
+        "python": {
+          "sha256": "1b18254ce9761896292dad64825000bfc0200633f7637125396736ee39586487",
+          "testedAt": "2026-12-21T19:52:51.238Z"
+        },
+        "powershell": {
+          "sha256": "a1df6402f16223800a189baf98d3de8cdf4dc0c31b927ad17ab4caa0a85ccd44",
+          "testedAt": "2026-12-21T19:53:01.853Z"
+        }
+      }
+    },
+    "gdi-combine": {
+      "output": "0 -> 80 3\n1 -> 16 2\n2 -> 64 3",
+      "runs": {
+        "c": {
+          "sha256": "4b92b04d403d779745d193049018c3d8fd18963949725eb00c99109ceaa0474d",
+          "testedAt": "2026-12-21T19:52:14.032Z"
+        },
+        "csharp": {
+          "sha256": "a2abf6bfb9bb4ac23fc5164adc37b53e93c666f51e05f0a0ac8a3efb98a420b8",
+          "testedAt": "2026-12-21T19:52:25.229Z"
+        },
+        "rust": {
+          "sha256": "4c81b5e1400ed67d6fe7d47dcab41b3bed31965a52083a2bf76c1c9f7e050cf8",
+          "testedAt": "2026-12-21T19:52:40.273Z"
+        },
+        "python": {
+          "sha256": "f49176e519bc3f9242122e131cfb39d6ba52e945dceb9548e5f206a1d8596544",
+          "testedAt": "2026-12-21T19:52:51.238Z"
+        },
+        "powershell": {
+          "sha256": "aa59b75db58c3d911ec524202351e28e0a418adbac77e4c7f3093b99c108b266",
+          "testedAt": "2026-12-21T19:53:01.853Z"
+        }
+      }
+    },
+    "url-parts": {
+      "output": "0 -> example.test 8443 /guide ?part=2\n1 -> example.test 8443 /guide (none)\n2 -> docs.test 8080 /index ?page=4",
+      "runs": {
+        "c": {
+          "sha256": "0be95526b2e3ac503a85ba06673a8d886a6f69d7f21b8e667c48dfc0d539153e",
+          "testedAt": "2026-12-21T19:52:14.032Z"
+        },
+        "csharp": {
+          "sha256": "cf451edaf8e33df344877bd68156f821a003adfc54006bc8db3508cb3a4eaa75",
+          "testedAt": "2026-12-21T19:52:25.229Z"
+        },
+        "rust": {
+          "sha256": "87e8f94d108eb9b19d85f020db18567faad4686fae9b9a3f4a5be73584b0ef6f",
+          "testedAt": "2026-12-21T19:52:40.273Z"
+        },
+        "python": {
+          "sha256": "6d0f9b7dd7f55f5a98b6209ee4f0097d81fb6c08a0c8044263a75c3ee52acea6",
+          "testedAt": "2026-12-21T19:52:51.238Z"
+        },
+        "powershell": {
+          "sha256": "933ada63f5f7a0e1b1851bdb8a6fac9b506052e13eeb5b8d583ba4bd36b8d433",
+          "testedAt": "2026-12-21T19:53:01.853Z"
+        }
+      }
+    },
+    "generic-rights": {
+      "output": "0 -> 00120089\n1 -> 00120116\n2 -> 001200A0",
+      "runs": {
+        "c": {
+          "sha256": "8b43f0c47b4012e8300c490791cbe79e282294e753345035aeb85559ecf79723",
+          "testedAt": "2026-12-21T19:52:14.032Z"
+        },
+        "csharp": {
+          "sha256": "ac521fdd2e92d5752369863de6b868d86d9df1dd166c6556e44176f241fb0939",
+          "testedAt": "2026-12-21T19:52:25.229Z"
+        },
+        "rust": {
+          "sha256": "14c809ec266328ad2647f4fba79d2e5a5403a55b71165267f2dd4daf390122e7",
+          "testedAt": "2026-12-21T19:52:40.273Z"
+        },
+        "python": {
+          "sha256": "46ae9ffd4487edb808db691f39fbeea069fedac028123db5d3f9c52577b964b8",
+          "testedAt": "2026-12-21T19:52:51.238Z"
+        },
+        "powershell": {
+          "sha256": "a42cbe3efc2d798ab76b4d758b69cc6b59aef50f097bde65579ee340bc293c3b",
+          "testedAt": "2026-12-21T19:53:01.853Z"
+        }
+      }
+    },
+    "memory": {
+      "output": "0x2000 -> 2 0\n0x3000 -> 2 2",
+      "runs": {
+        "c": {
+          "sha256": "d2f468aea17c62b63499bd116f173f39009b8663a8425afbd4ca3de416f71e62",
+          "testedAt": "2026-12-21T19:52:14.032Z"
+        },
+        "csharp": {
+          "sha256": "e0d17f18aacce92a2562ad216163401a0137edbc26fbbd3e9300866c8bf31c6f",
+          "testedAt": "2026-12-21T19:52:25.229Z"
+        },
+        "rust": {
+          "sha256": "96fe888d5c1b687c6c5f80fb01c1dfa54c8ce87a1a5bfaf89e2c7b9a3e39a788",
+          "testedAt": "2026-12-21T19:52:40.273Z"
+        },
+        "python": {
+          "sha256": "c867247a5c8c379e17e9c7f85e69ff7ec27d79c298b57b2c7bf80cb6004576fd",
+          "testedAt": "2026-12-21T19:52:51.238Z"
+        },
+        "powershell": {
+          "sha256": "a3f51fa24f65ffc421629f4939e21c08aef7e2ba8780b1a82ccfab29bbf242a4",
+          "testedAt": "2026-12-21T19:53:01.853Z"
+        }
+      }
+    },
+    "counted-text": {
+      "output": "0 -> 2\n1 -> 4\n2 -> 4",
+      "runs": {
+        "c": {
+          "sha256": "90972bd3e038ba81169823a54dc9df5638fc2b56dc1f1f5f940af083ef39c946",
+          "testedAt": "2026-12-21T23:22:21.257Z"
+        },
+        "csharp": {
+          "sha256": "2a0c047bc4f1837e5c8831e8a5292e151f392e5d01feb389ddf3bf59a4da8930",
+          "testedAt": "2026-12-21T23:22:25.899Z"
+        },
+        "rust": {
+          "sha256": "c124f9cd6357f2990c1ef7352fcef8bb95f774534f148ace7919a56484b03441",
+          "testedAt": "2026-12-21T23:22:32.767Z"
+        },
+        "python": {
+          "sha256": "2f704c0e96f1d993ac5b4327443659d91291da5df8c1301e3d4b3640d9459105",
+          "testedAt": "2026-12-21T23:22:38.149Z"
+        },
+        "powershell": {
+          "sha256": "77f69d57273928c0c87192e2b7fb695632455de4522c5d20894c9082fd6eecf9",
+          "testedAt": "2026-12-21T23:22:41.628Z"
+        }
+      }
+    },
+    "native-conversion": {
+      "output": "0 -> NT caller\n1 -> NT allocated",
+      "runs": {
+        "c": {
+          "sha256": "12d766c12656fcce8b933c3658d6650e2778fc101c5448c303eed42d74443bb3",
+          "testedAt": "2026-12-21T23:22:21.257Z"
+        },
+        "csharp": {
+          "sha256": "f682c2022951a03b50aeb1d6b1f0bf0d93a42d240daaf6265a21c3dcc674dfcb",
+          "testedAt": "2026-12-21T23:22:25.899Z"
+        },
+        "rust": {
+          "sha256": "14ab6478fe8ceb5e7583182b81ad26b737fc1c2c5cb33fe0eb2e67070ceaff0b",
+          "testedAt": "2026-12-21T23:22:32.767Z"
+        },
+        "python": {
+          "sha256": "e5af3d8527d0dae4cfc303e5ff1f49787da58ec9e63c7d128e6000b18a5345ee",
+          "testedAt": "2026-12-21T23:22:38.149Z"
+        },
+        "powershell": {
+          "sha256": "b07656738f80b73d614e88525f9f77026c9fab36a59510da29122692ef8a00ab",
+          "testedAt": "2026-12-21T23:22:41.628Z"
+        }
+      }
+    },
+    "native-severity": {
+      "output": "0 -> 01 TRUE\n1 -> 10 FALSE\n2 -> 11 FALSE",
+      "runs": {
+        "c": {
+          "sha256": "e55ad6d2e5afd2fbd3ee9a8de7ebea6eb2c5952a4eb81bf2fc28f2d270f41c01",
+          "testedAt": "2026-12-21T23:19:15.919Z"
+        },
+        "csharp": {
+          "sha256": "42d6f84e596d25ca6d284509341e76a3aebc5d9548ef269e99bd8b3c92a44f3e",
+          "testedAt": "2026-12-21T23:18:41.696Z"
+        },
+        "rust": {
+          "sha256": "1b4e6849263e3050f333513759b0b4809dd2736b4fc9f2f28a979bc6db546409",
+          "testedAt": "2026-12-21T23:18:48.472Z"
+        },
+        "python": {
+          "sha256": "2712cd04aed882914cd0b8fbfdda5e7441299ce894f5b7d8affd7cb9d36a6393",
+          "testedAt": "2026-12-21T23:18:54.858Z"
+        },
+        "powershell": {
+          "sha256": "10a72cdfb55a76c47eb1e91f0700eecf8ada0592c5585e84ac8d4861019a21d0",
+          "testedAt": "2026-12-21T23:18:57.636Z"
+        }
+      }
+    },
+    "io-buffers": {
+      "output": "16 -> 1\n17 -> 2\n4112 -> 2\n4113 -> 3",
+      "runs": {
+        "c": {
+          "sha256": "cc6c86064b6b13aeccfb962882bdb167fecb25fadbb88ab8e41420eb8d355d85",
+          "testedAt": "2026-12-21T23:19:15.919Z"
+        },
+        "csharp": {
+          "sha256": "1975a31ce50b1c66a26e34376fdb7160f22106cc7fc39124d9a384487cd1d5b5",
+          "testedAt": "2026-12-21T23:18:41.696Z"
+        },
+        "rust": {
+          "sha256": "fa7de04075401466184c1907bd07a1a4f05ea61b7419cad1bf7a59c22fdb6a28",
+          "testedAt": "2026-12-21T23:18:48.472Z"
+        },
+        "python": {
+          "sha256": "de1ad881eff7cfdb0c080b87a04c642b173361d9172c12feb4802195033c8207",
+          "testedAt": "2026-12-21T23:18:54.858Z"
+        },
+        "powershell": {
+          "sha256": "bfe241946ff84c5efa26ee6654305b810d4d474ccf9eb6b13b22721f59713387",
+          "testedAt": "2026-12-21T23:18:57.636Z"
+        }
+      }
+    },
+    "etw-payload": {
+      "output": "1 -> 1 4\n0 -> 0 1\n2 -> 5 8",
+      "runs": {
+        "c": {
+          "sha256": "e15e46bb4c19446883b3446510e009eb189761f025708e02098e583fab202259",
+          "testedAt": "2026-12-21T23:19:15.919Z"
+        },
+        "csharp": {
+          "sha256": "5718f829068b6075122d73e1ce70401dfabb6ae39129d2baaebab4f76ff75a48",
+          "testedAt": "2026-12-21T23:18:41.696Z"
+        },
+        "rust": {
+          "sha256": "37e95008759da1be4c175ed70abcb433d9cffa4b6f9f667e681f6a285822e451",
+          "testedAt": "2026-12-21T23:18:48.472Z"
+        },
+        "python": {
+          "sha256": "70464fa6a0831729ffdcc5718b880b37182085ed88a85105b0377a49ef3c1ad0",
+          "testedAt": "2026-12-21T23:18:54.858Z"
+        },
+        "powershell": {
+          "sha256": "1432ff8ee90b298e73c716329208b07c57e4458315749b9b48e9cba528b8594c",
+          "testedAt": "2026-12-21T23:18:57.636Z"
+        }
+      }
+    },
+    "settings-text": {
+      "output": "0 -> Books: Maps\n1 -> Books: Atlas\n2 -> %UNKNOWN%: Maps",
+      "runs": {
+        "c": {
+          "sha256": "0373c794b13a1563f9b65a6ae5b55cc0cc2c8a6c24eb6c54981b92ac2b02bf8e",
+          "testedAt": "2026-12-21T23:26:11.678Z"
+        },
+        "csharp": {
+          "sha256": "4c7668f7873df33e45c0b313d64e7cdea03748735c76e62d3c980d8fcd5e2a18",
+          "testedAt": "2026-12-21T23:26:15.925Z"
+        },
+        "rust": {
+          "sha256": "a7c4428a5c3dfb53ffc1cd7f07112fc3ac05167f16fd3eb88cc960b1c8b71ef7",
+          "testedAt": "2026-12-21T23:26:25.631Z"
+        },
+        "python": {
+          "sha256": "4359b3e6df59b39fd0fc8f943edcc172bb90e33dac37563f9b53e36d9786c0f2",
+          "testedAt": "2026-12-21T23:26:30.269Z"
+        },
+        "powershell": {
+          "sha256": "60f4900cc2879b786a63537d1b52a44f21678bb36cf7ab98e70910c721d0cf19",
+          "testedAt": "2026-12-21T23:26:33.413Z"
+        }
+      }
+    },
+    "heaps": {
+      "output": "1 -> 24\n5 -> 120\n256 -> 6144",
+      "runs": {
+        "c": {
+          "sha256": "4f669102b6dadef096b8e56d592868405184a7d5d69e6a22de607c79f0b29f50",
+          "testedAt": "2026-12-21T23:26:11.678Z"
+        },
+        "csharp": {
+          "sha256": "7081bf113b972a35954419bc722b5644dad538cf5df6a1120fb5361ab89b28e1",
+          "testedAt": "2026-12-21T23:26:15.925Z"
+        },
+        "rust": {
+          "sha256": "2e5b162b88a145ef144103131da724820aacef188b89fae32d55cb3b8b0c3d14",
+          "testedAt": "2026-12-21T23:26:25.631Z"
+        },
+        "python": {
+          "sha256": "8f6ce24c1402b5b791bdc6178b24447d68e2ebecbd08f548a9da8d7ca91482de",
+          "testedAt": "2026-12-21T23:26:30.269Z"
+        },
+        "powershell": {
+          "sha256": "ee9a13f646ca899b08fab6212183512404ad051a4f1b44bf2dc4082bc5a1acae",
+          "testedAt": "2026-12-21T23:26:33.413Z"
+        }
+      }
+    },
+    "win32": {
+      "output": "1 -> 4096\n3 -> 12288\n16 -> 65536",
+      "runs": {
+        "c": {
+          "sha256": "80402495a8dc3cccfccabd9639805cd99d1a6ce08e059dfc4f0ebf0b0b939a74",
+          "testedAt": "2026-12-21T23:22:21.257Z"
+        },
+        "csharp": {
+          "sha256": "3b543a8e080072728e4a2d682185cf097cecfd05e44d92f96792140665027762",
+          "testedAt": "2026-12-21T23:22:25.899Z"
+        },
+        "rust": {
+          "sha256": "913cb42fe4b3c37605d7d22d4dead7abc34d15c926251a7fc6b54dd7568f6242",
+          "testedAt": "2026-12-21T23:22:32.767Z"
+        },
+        "python": {
+          "sha256": "e60136cdeb59a4cf6b4eb8d1a4190a653055688eb43caf80aa6738210f66499c",
+          "testedAt": "2026-12-21T23:22:38.149Z"
+        },
+        "powershell": {
+          "sha256": "2507cb5df41c2d28afba9dca983517af1f1a8bc50b275d45cdfee9bb3dbf5f01",
+          "testedAt": "2026-12-21T23:22:41.628Z"
+        }
+      }
+    },
+    "handles": {
+      "output": "0 -> 0\n1 -> 1\n2 -> 2",
+      "runs": {
+        "c": {
+          "sha256": "c3541e9ddfa9cc2656f62c167ec7e04604627d354a5392e1a2e7e7f00c1e8267",
+          "testedAt": "2026-12-21T23:29:29.453Z"
+        },
+        "csharp": {
+          "sha256": "0ba293a5daad54c63d5f9da2a0dc00d919245f86ecebb52c17467f9a364457fa",
+          "testedAt": "2026-12-21T23:28:59.533Z"
+        },
+        "rust": {
+          "sha256": "e9ad6ee85af6b3ea15a0882278a831618bc8ad8844fc0f76981f6be5e38ae2ba",
+          "testedAt": "2026-12-21T23:29:33.053Z"
+        },
+        "python": {
+          "sha256": "70107ea2cab5c8e52088c9934581261ac11b6a3d3feeceee01102056d4c44b74",
+          "testedAt": "2026-12-21T23:29:10.339Z"
+        },
+        "powershell": {
+          "sha256": "b64f7efceaeca1fa65a9d829e58b2303123b0be018a4de20ec35045dd597cd2d",
+          "testedAt": "2026-12-21T23:29:13.868Z"
+        }
+      }
+    },
+    "handle-identity": {
+      "output": "0 -> TRUE\n1 -> FALSE\n2 -> FALSE",
+      "runs": {
+        "c": {
+          "sha256": "9a8b52cc292b2094ff911dc63264c9b6df3f1ee54b642a29a8a33554ed49004b",
+          "testedAt": "2026-12-21T23:29:29.453Z"
+        },
+        "csharp": {
+          "sha256": "b9c05d099c70912424de1a865c49697e39ddd66aa41d4e6ea216ca22b4e289e4",
+          "testedAt": "2026-12-21T23:28:59.533Z"
+        },
+        "rust": {
+          "sha256": "d326813d4863e9f95eb5f4132f055d32383a236593ea4715f6ad67b43ae1aa9c",
+          "testedAt": "2026-12-21T23:29:33.053Z"
+        },
+        "python": {
+          "sha256": "6bded8ca256808e8d8a448c0b2aeaa7b4719edef6135c1953209637d8cb71b49",
+          "testedAt": "2026-12-21T23:29:10.339Z"
+        },
+        "powershell": {
+          "sha256": "9a238853d917d74b5df0f46406dbeceba26e8196520f88a3970e51dcd1928dc6",
+          "testedAt": "2026-12-21T23:29:13.868Z"
+        }
+      }
+    },
+    "graphics": {
+      "output": "0 -> 1 1\n1 -> 1 0",
+      "runs": {
+        "c": {
+          "sha256": "034e8c467e1156157ce8875460b6b217f98a38a2b80283ec47c8431ef2e1c3b0",
+          "testedAt": "2026-12-21T23:32:36.877Z"
+        },
+        "csharp": {
+          "sha256": "9a7711423be5499e37785ba5f7873c5aa7fdb6aeee9593a08c5cf6e07a98dff8",
+          "testedAt": "2026-12-21T23:32:43.436Z"
+        },
+        "rust": {
+          "sha256": "ff47b597219d959975ef05160853acd31059b7e07094580bcd134482ee84f08f",
+          "testedAt": "2026-12-21T23:32:50.552Z"
+        },
+        "python": {
+          "sha256": "350f2e963c3d3b236a3e8326be55f67b1db23a32f0cbcfb45fb76c1b71835605",
+          "testedAt": "2026-12-21T23:32:55.930Z"
+        },
+        "powershell": {
+          "sha256": "0228aa99793262ce2c9ebe245fe53170935a3f9278b10f49265df2c0ee6a106a",
+          "testedAt": "2026-12-21T23:33:00.994Z"
+        }
+      }
+    },
+    "window-parent": {
+      "output": "0 -> Panel\n1 -> Frame\n2 -> NULL",
+      "runs": {
+        "c": {
+          "sha256": "b981b546aee9929d095256d732454e8c111ff7c3e317cb768922a17bb3153068",
+          "testedAt": "2026-12-21T23:32:36.877Z"
+        },
+        "csharp": {
+          "sha256": "45937cf230c62782db74952b7697046943280fb4f731b285cee473a74d068c5d",
+          "testedAt": "2026-12-21T23:32:43.436Z"
+        },
+        "rust": {
+          "sha256": "3025663622a3b901fb501c0b46e096e5cc46f5b0ce119dd9a85aba7327e5ac55",
+          "testedAt": "2026-12-21T23:32:50.552Z"
+        },
+        "python": {
+          "sha256": "043c8b619284b44b04e5f7e7d08043a229b68ef52b714713c6ba6d83f4e6f3b5",
+          "testedAt": "2026-12-21T23:32:55.930Z"
+        },
+        "powershell": {
+          "sha256": "4a22b150c2415c663a97e7b82164713bc2dd7212877f50501506747d9f141270",
+          "testedAt": "2026-12-21T23:33:00.994Z"
+        }
+      }
+    },
+    "window-controls": {
+      "output": "101 -> Term\n102 -> Go\n999 -> NULL",
+      "runs": {
+        "c": {
+          "sha256": "ff6e5eeb5dcc711dce2956c8c99b972a3d47ce49ff5bbd351334281acac19105",
+          "testedAt": "2026-12-21T23:32:36.877Z"
+        },
+        "csharp": {
+          "sha256": "0a78bed69047c18647a017e2b3f655a72a0ca96b272355b8799cc10d1d49832f",
+          "testedAt": "2026-12-21T23:32:43.436Z"
+        },
+        "rust": {
+          "sha256": "a1fdcac488602d9695d5400e3d85106b14cb610ef2d238f74e18275418392d01",
+          "testedAt": "2026-12-21T23:32:50.552Z"
+        },
+        "python": {
+          "sha256": "aae33341b581906a281222964057e709664149de084177bc3b17d825788cd1bc",
+          "testedAt": "2026-12-21T23:32:55.930Z"
+        },
+        "powershell": {
+          "sha256": "c0a46289db13a5cd7ec15992caaf08d60ca251e55730facd371f17a7622546c8",
+          "testedAt": "2026-12-21T23:33:00.994Z"
+        }
+      }
+    },
+    "window-ancestors": {
+      "output": "1 -> Panel\n2 -> Find\n3 -> Frame",
+      "runs": {
+        "c": {
+          "sha256": "e0b336c5a3bbb2878b6421960e975f6da07c2bde9d3cce57c2f5447c8ea66ad3",
+          "testedAt": "2026-12-21T23:32:36.877Z"
+        },
+        "csharp": {
+          "sha256": "c8fb9517853e9a25340f2bf484d5a45aca14b419f554ddef0ddbc77cd1a5c8c5",
+          "testedAt": "2026-12-21T23:32:43.436Z"
+        },
+        "rust": {
+          "sha256": "d0bcde1e00ead90b4f734ca0dba9b0cdf1b4601b4b5df6db93dda73765628ff4",
+          "testedAt": "2026-12-21T23:32:50.552Z"
+        },
+        "python": {
+          "sha256": "5ab8a100c36af396aec91932d13b8a02dd65209511bf4fb2553c0158fff08736",
+          "testedAt": "2026-12-21T23:32:55.930Z"
+        },
+        "powershell": {
+          "sha256": "37d5e7d69e1557c765691375f22320da7caa023dfe25833ec72698463ded44e5",
+          "testedAt": "2026-12-21T23:33:00.994Z"
+        }
+      }
+    },
+    "date-patterns": {
+      "output": "0 -> 2024-03-05 11\n1 -> 03/05/24 9\n2 -> 5 March 2024 13",
+      "runs": {
+        "c": {
+          "sha256": "ea0c401500791a4f5a136c18be585e5328660b084ed9c0005618efb2a2006d4b",
+          "testedAt": "2026-12-21T23:22:21.257Z"
+        },
+        "csharp": {
+          "sha256": "d48efe854665706e9f61d0f880eeb31464b70dfcd63a81db6712fb798560d419",
+          "testedAt": "2026-12-21T23:22:25.899Z"
+        },
+        "rust": {
+          "sha256": "8b87a49a3b0af67f68db428669ec3b671f3c466563c20439983da01dc1dafdaa",
+          "testedAt": "2026-12-21T23:22:32.767Z"
+        },
+        "python": {
+          "sha256": "9f4f6df5529a06220e69ab32e020c6b08c610cb689a73fff6bb099a326fb2a2c",
+          "testedAt": "2026-12-21T23:22:38.149Z"
+        },
+        "powershell": {
+          "sha256": "b831cbe97b5b569fcc906ad15fd1d00fbc36fd2bb607612f30104de4213808e5",
+          "testedAt": "2026-12-21T23:22:41.628Z"
+        }
+      }
+    },
+    "unc-compare": {
+      "output": "0 -> TRUE\n1 -> FALSE\n2 -> TRUE",
+      "runs": {
+        "c": {
+          "sha256": "729445ec8f8149574d0cb0784813e7a7329311bcf26089ce61100cf240eee8e3",
+          "testedAt": "2026-12-21T23:26:11.678Z"
+        },
+        "csharp": {
+          "sha256": "3973126f505b1d16eac2090ea5bc44982f9d5e3e19aad197e43008eba5c86336",
+          "testedAt": "2026-12-21T23:26:15.925Z"
+        },
+        "rust": {
+          "sha256": "861f07ca1d749659ce838c521aa3a141b06d79d5d18248c8e4f0e87c1c8851eb",
+          "testedAt": "2026-12-21T23:26:25.631Z"
+        },
+        "python": {
+          "sha256": "5eaa922e9ac378771acc147826d5757a921f0866b28c9c46b37ea63b9a553337",
+          "testedAt": "2026-12-21T23:26:30.269Z"
+        },
+        "powershell": {
+          "sha256": "81ae31c897402b0ca7af73b6c5506da6cad1fdf7561e59d089af9487ff8ae4ed",
+          "testedAt": "2026-12-21T23:26:33.413Z"
+        }
+      }
+    },
+    "find-order": {
+      "output": "0 -> 1\n1 -> -1\n2 -> 0",
+      "runs": {
+        "c": {
+          "sha256": "1c18d934c98946ce433b6936ffc457ab787b60e026e3c04f9dad8bd8896cbd44",
+          "testedAt": "2026-12-21T23:26:11.678Z"
+        },
+        "csharp": {
+          "sha256": "2e16c5442eb5acca37a40070a63890a3486090656b6154be9177693ceb09287f",
+          "testedAt": "2026-12-21T23:26:15.925Z"
+        },
+        "rust": {
+          "sha256": "ea5cbe5c77570786804cb6576816422e16791d219c7df43ddaf976619545cc96",
+          "testedAt": "2026-12-21T23:26:25.631Z"
+        },
+        "python": {
+          "sha256": "2a88874f1728ceca33122a849fca1f972520d254adf66413ad678f3a04cfcd8c",
+          "testedAt": "2026-12-21T23:26:30.269Z"
+        },
+        "powershell": {
+          "sha256": "877b07f4e56ed9201e241e8eaec057f59213512e1ea371e02ef5f80a6c5706b2",
+          "testedAt": "2026-12-21T23:26:33.413Z"
+        }
+      }
+    },
+    "tls": {
+      "output": "0 -> scratch\n1 -> NULL 0\n2 -> formatter",
+      "runs": {
+        "c": {
+          "sha256": "2d40e861e5c53f4cde1650bcfc8e905c68a4cc6dcbc2016f4ab140a6586c8177",
+          "testedAt": "2026-12-21T23:29:29.453Z"
+        },
+        "csharp": {
+          "sha256": "fbea1ad55e180a7899db769dff3cb2fe12fa07bca479abdd79eebe478e6f3ab0",
+          "testedAt": "2026-12-21T23:28:59.533Z"
+        },
+        "rust": {
+          "sha256": "a4701891a11570f702a69fc20267fe368994b320eb520448d590c7d977511210",
+          "testedAt": "2026-12-21T23:29:33.053Z"
+        },
+        "python": {
+          "sha256": "edba19dde6930b36d0afda5e8eaa78227f2c8acd38c4b48a791a37eca61889e9",
+          "testedAt": "2026-12-21T23:29:10.339Z"
+        },
+        "powershell": {
+          "sha256": "e5effd25e96fe88296eb17fd7030fde5c480224dffb5103c1258d3dacd9f1cd7",
+          "testedAt": "2026-12-21T23:29:13.868Z"
+        }
+      }
+    }
+  }
+}

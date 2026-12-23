@@ -1,0 +1,23 @@
+.brand > span:has(small) {
+  display: inline-block;
+  line-height: 1.06;
+}
+.brand > span > small {
+  display: block;
+  padding-inline-start: .14em;
+  font-size: .44em;
+  font-weight: 650;
+  line-height: 1.28;
+  letter-spacing: .21em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6em 1.3em;
+}
+.project-links a {
+  color: var(--link);
+  text-underline-offset: .2em;
+}

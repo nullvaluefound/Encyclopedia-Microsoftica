@@ -1,0 +1,22 @@
+.net-bits { display:flex; gap:2px; font:600 13px var(--mono); }
+.net-bits span { flex:1; text-align:center; background:var(--bench); border:1px solid var(--subtle); border-radius:3px; padding-block:6px; }
+.net-bits span:nth-child(4n+5) { margin-left:5px; }
+.net-bits [data-set=true] { color:var(--complete); background:var(--selected); }
+.net-bits [data-mark=true] { border-color:var(--link); box-shadow:inset 0 -3px var(--link); }
+.net-list { display:grid; gap:3px; }
+.net-list > div { display:flex; align-items:center; justify-content:space-between; gap:9px; padding:8px;
+  border:1px solid var(--subtle); border-radius:6px; background:var(--bench); }
+.net-list b { flex:1; min-width:0; }
+.net-list span { font-size:12px; }
+.net-list [data-active=true] { background:var(--selected); color:var(--link); border-color:currentColor; }
+.net-plan { position:relative; display:flex; height:22px; margin:4px 20% 4px 0; background:var(--bench); outline:1px solid var(--control); }
+.net-plan::after { content:""; position:absolute; right:0; top:-4px; bottom:-4px; border-right:2px dotted var(--ink); }
+.net-plan > * { flex-shrink:0; }
+.net-plan span { background:var(--link); }
+.net-plan i { background:var(--complete); }
+.net-plan b { background:repeating-linear-gradient(-45deg,var(--warning) 0 3px,transparent 3px 7px); }
+@media(forced-colors:active) {
+  .net-bits [data-mark=true],.net-list [data-active=true] { outline:2px solid Highlight; }
+  .net-plan span { border:4px solid CanvasText; }
+  .net-plan i { border:4px dashed Highlight; }
+}

@@ -1,0 +1,610 @@
+[
+  {
+    "id": "glossary.open-existing",
+    "kind": "glossary-term",
+    "order": 10,
+    "aliases": [
+      "OPEN_EXISTING"
+    ],
+    "reviewState": "verified",
+    "term": "OPEN_EXISTING",
+    "definition": "A CreateFileW disposition that opens the target only when it already exists and otherwise reports failure.",
+    "sourceIds": [
+      "source.createfilew"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The disposition table defines this behavior."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Existing target",
+      "conditions": [
+        "dwCreationDisposition=OPEN_EXISTING"
+      ],
+      "exclusions": [
+        "creation dispositions"
+      ]
+    },
+    "claimId": "claim.open-existing"
+  },
+  {
+    "id": "glossary.native-api",
+    "kind": "glossary-term",
+    "order": 20,
+    "aliases": [
+      "Native API"
+    ],
+    "reviewState": "verified",
+    "term": "Native API context",
+    "definition": "The lower-level system-service interface shown here for architectural understanding beneath the supported Win32 contract.",
+    "sourceIds": [
+      "source.ntcreatefile",
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "NtCreateFile and the handoff are documented; this learner-facing definition preserves the support distinction."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "File-open architecture",
+      "conditions": [
+        "NtCreateFile examined"
+      ],
+      "exclusions": [
+        "app compatibility promise"
+      ]
+    },
+    "claimId": "claim.native-contract"
+  },
+  {
+    "id": "glossary.irp",
+    "kind": "glossary-term",
+    "order": 30,
+    "aliases": [
+      "I/O request packet"
+    ],
+    "reviewState": "verified",
+    "term": "IRP",
+    "definition": "A kernel I/O request packet whose driver-specific stack locations identify the major operation and associated request data.",
+    "sourceIds": [
+      "source.irp-major-codes",
+      "source.io-stack-locations"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Microsoft defines the packet and stack-location roles."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Kernel driver request",
+      "conditions": [
+        "IRP-based path"
+      ],
+      "exclusions": [
+        "all kernel messaging"
+      ]
+    },
+    "claimId": "claim.irp-create"
+  },
+  {
+    "id": "glossary.driver-stack",
+    "kind": "glossary-term",
+    "order": 40,
+    "aliases": [
+      "request driver stack"
+    ],
+    "reviewState": "verified",
+    "term": "Driver stack for a request",
+    "definition": "The sequence of drivers that participate in processing a particular I/O request, which may vary with target and configuration.",
+    "sourceIds": [
+      "source.driver-stacks"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The source directly defines the term and its variability."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Layered I/O",
+      "conditions": [
+        "drivers participate"
+      ],
+      "exclusions": [
+        "device stack synonym"
+      ]
+    },
+    "claimId": "claim.driver-stack-conditional"
+  },
+  {
+    "id": "glossary.file-handle",
+    "kind": "glossary-term",
+    "order": 50,
+    "aliases": [
+      "HANDLE",
+      "handle table"
+    ],
+    "reviewState": "verified",
+    "term": "File handle",
+    "definition": "A value the program uses to refer to an open file. The path names the target during the open. Later calls can use the handle.",
+    "sourceIds": [
+      "source.handles",
+      "source.open-files"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Microsoft describes how handles refer to objects and how a file handle is used."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Receiving a valid file handle",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    },
+    "claimId": "claim.file-handle"
+  },
+  {
+    "id": "glossary.read-data",
+    "kind": "glossary-term",
+    "order": 60,
+    "aliases": [
+      "reading data",
+      "file contents"
+    ],
+    "reviewState": "verified",
+    "term": "ReadFile",
+    "definition": "A Windows function that takes a readable handle and a destination buffer. It represents a separate operation after the open.",
+    "sourceIds": [
+      "source.readfile",
+      "source.createfilew"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The two documented APIs have distinct parameters and results."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Reading after a successful open",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    },
+    "claimId": "claim.read-data"
+  },
+  {
+    "id": "glossary.share-conflict",
+    "kind": "glossary-term",
+    "order": 70,
+    "aliases": [
+      "ERROR_SHARING_VIOLATION",
+      "exclusive sharing",
+      "dwShareMode"
+    ],
+    "reviewState": "verified",
+    "term": "Sharing violation",
+    "definition": "Windows can return ERROR_SHARING_VIOLATION when a new open conflicts with the access or sharing mode of an existing open.",
+    "sourceIds": [
+      "source.createfilew",
+      "source.open-files"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The sharing rules apply to both existing and requested access modes."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Two read-only opens with all other checks passing",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    },
+    "claimId": "claim.share-conflict"
+  },
+  {
+    "id": "glossary.open-failed",
+    "kind": "glossary-term",
+    "order": 80,
+    "aliases": [
+      "GetLastError",
+      "ERROR_FILE_NOT_FOUND"
+    ],
+    "reviewState": "verified",
+    "term": "INVALID_HANDLE_VALUE",
+    "definition": "The failure result for CreateFileW. Check it before using the handle and get the specific error promptly.",
+    "sourceIds": [
+      "source.createfilew",
+      "source.open-files"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The Win32 documentation specifies both the failure value and the follow-up function."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Failure comparison outside the successful trace",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    },
+    "claimId": "claim.open-failed"
+  },
+  {
+    "id": "glossary.user-kernel",
+    "kind": "glossary-term",
+    "order": 90,
+    "aliases": [
+      "user space",
+      "process isolation"
+    ],
+    "reviewState": "verified",
+    "term": "User mode",
+    "definition": "The processor mode in which an ordinary application runs. Its process has a private address space and handle table.",
+    "sourceIds": [
+      "source.mode",
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The mode overview and file-creation walkthrough explain the roles on each side."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "User-mode application requesting a local file",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    },
+    "claimId": "claim.user-kernel"
+  },
+  {
+    "id": "glossary.kernel-mode",
+    "kind": "glossary-term",
+    "order": 100,
+    "aliases": [
+      "kernel space"
+    ],
+    "reviewState": "verified",
+    "term": "Kernel mode",
+    "definition": "The processor mode used by core Windows components. It gives the operating system access to protected resources.",
+    "sourceIds": [
+      "source.mode",
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The documented scenario identifies the I/O Manager and the mode overview describes driver placement."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "The kernel side of the file-open request",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    },
+    "claimId": "claim.kernel-mode"
+  },
+  {
+    "id": "glossary.native-status",
+    "kind": "glossary-term",
+    "order": 110,
+    "aliases": [
+      "STATUS_SUCCESS",
+      "FileHandle"
+    ],
+    "reviewState": "verified",
+    "term": "NTSTATUS",
+    "definition": "The status type returned by NtCreateFile. With a successful open, the handle is delivered through a separate output parameter.",
+    "sourceIds": [
+      "source.ntcreatefile",
+      "source.createfilew"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The two function signatures and return-value sections specify different results."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Comparing the public and native interfaces",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    },
+    "claimId": "claim.native-status"
+  },
+  {
+    "id": "glossary.native-disposition",
+    "kind": "glossary-term",
+    "order": 120,
+    "aliases": [
+      "CreateDisposition",
+      "dwCreationDisposition"
+    ],
+    "reviewState": "verified",
+    "term": "FILE_OPEN",
+    "definition": "The native disposition that requires the file to exist. Compare its behavior with OPEN_EXISTING on the Win32 side.",
+    "sourceIds": [
+      "source.ntcreatefile",
+      "source.createfilew"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Both API tables specify the existing and missing target outcomes."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Existing file, no create or overwrite",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    },
+    "claimId": "claim.native-disposition"
+  },
+  {
+    "id": "glossary.access-token",
+    "kind": "glossary-term",
+    "order": 130,
+    "aliases": [
+      "security descriptor",
+      "authorization",
+      "GENERIC_READ",
+      "dwDesiredAccess"
+    ],
+    "reviewState": "verified",
+    "term": "Access token",
+    "definition": "Describes the security context Windows uses when comparing a caller’s requested rights against a resource’s access controls.",
+    "sourceIds": [
+      "source.file-access",
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "File access rights and the driver security model distinguish authorization from a caller’s sharing choice."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Normal local file authorization",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    },
+    "claimId": "claim.access-token"
+  },
+  {
+    "id": "glossary.create-means-open",
+    "kind": "glossary-term",
+    "order": 140,
+    "aliases": [
+      "major function code",
+      "dispatch create"
+    ],
+    "reviewState": "verified",
+    "term": "IRP_MJ_CREATE",
+    "definition": "A major function code a Windows driver receives for an open or create request. The name alone cannot tell you whether a new file is created.",
+    "sourceIds": [
+      "source.create-irp",
+      "source.irp-major-codes"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Driver documentation explicitly includes opening a handle in this request type."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Existing-file open reaching the driver",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    },
+    "claimId": "claim.create-means-open"
+  },
+  {
+    "id": "glossary.stack-location",
+    "kind": "glossary-term",
+    "order": 150,
+    "aliases": [
+      "IO_STACK_LOCATION"
+    ],
+    "reviewState": "verified",
+    "term": "I/O stack location",
+    "definition": "The part of an I/O request packet that a driver uses to find its operation and parameters.",
+    "sourceIds": [
+      "source.io-stack-locations",
+      "source.driver-stacks"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The driver overview and the IRP stack location reference describe the two related structures."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Layered request requiring driver work",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    },
+    "claimId": "claim.stack-location"
+  },
+  {
+    "id": "glossary.close-file",
+    "kind": "glossary-term",
+    "order": 160,
+    "aliases": [
+      "closing a file",
+      "handle lifetime"
+    ],
+    "reviewState": "verified",
+    "term": "CloseHandle",
+    "definition": "A Windows call that releases this file handle once the program is done with it.",
+    "sourceIds": [
+      "source.closehandle",
+      "source.createfilew"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Microsoft describes handle release and invalidation for files."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "After the successful open",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    },
+    "claimId": "claim.close-file"
+  },
+  {
+    "id": "glossary.sync",
+    "kind": "glossary-term",
+    "order": 170,
+    "aliases": [
+      "FILE_FLAG_OVERLAPPED",
+      "synchronous open"
+    ],
+    "reviewState": "verified",
+    "term": "Synchronous I/O",
+    "definition": "A call can wait until the requested work completes. This lesson uses the synchronous file-handle case.",
+    "sourceIds": [
+      "source.createfilew",
+      "source.readfile"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The flag table and read contract define the synchronous case."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Opening without the overlapped flag",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    },
+    "claimId": "claim.sync"
+  }
+]

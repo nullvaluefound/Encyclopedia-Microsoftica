@@ -1,0 +1,42 @@
+[
+  {
+    "id": "workflow.file-open",
+    "kind": "workflow",
+    "order": 10,
+    "aliases": ["canonical file-open path"],
+    "reviewState": "verified",
+    "title": "Read-only synchronous local file open",
+    "rootEventId": "trace.file-open.01-application",
+    "eventIds": [
+      "trace.file-open.01-application",
+      "trace.file-open.02-createfilew",
+      "trace.file-open.03-kernel32",
+      "trace.file-open.04-ntdll",
+      "trace.file-open.05-ntcreatefile",
+      "trace.file-open.06-service-boundary",
+      "trace.file-open.07-io-manager",
+      "trace.file-open.08-object-manager",
+      "trace.file-open.09-access-checks",
+      "trace.file-open.09b-dispatch",
+      "trace.file-open.10-irp-create",
+      "trace.file-open.11-file-system",
+      "trace.file-open.12-device-stack",
+      "trace.file-open.13-completion",
+      "trace.file-open.14-return"
+    ],
+    "exclusions": [
+      { "id": "exclusion.reparse", "label": "Reparse processing", "rationale": "Reparse points can redirect name resolution and require a separate conditional trace." },
+      { "id": "exclusion.network", "label": "Redirector and network paths", "rationale": "Remote file systems introduce protocols, caches, and trust boundaries outside this local path." },
+      { "id": "exclusion.cache", "label": "Cache-specific behavior", "rationale": "Cache participation varies and is not necessary to explain the handle-opening contract." },
+      { "id": "exclusion.filters", "label": "Filter-specific behavior", "rationale": "Installed filters and minifilters can alter the request path and are not universally present." },
+      { "id": "exclusion.virtualization", "label": "Virtualization branches", "rationale": "Namespace and storage virtualization require product-specific conditions beyond this baseline." },
+      { "id": "exclusion.async", "label": "Asynchronous open and completion", "rationale": "The teaching fixture omits FILE_FLAG_OVERLAPPED and models one synchronous result." },
+      { "id": "exclusion.create-overwrite", "label": "Create and overwrite dispositions", "rationale": "Only OPEN_EXISTING is in scope; creation and replacement have different effects and checks." },
+      { "id": "exclusion.build-specific", "label": "Build-specific internals", "rationale": "Undocumented implementation details may change and are not part of the evidence-backed contract." }
+    ],
+    "sourceIds": ["source.createfilew", "source.ntcreatefile", "source.security-file-creation", "source.irp-major-codes", "source.io-stack-locations", "source.driver-stacks", "source.irp-completion"],
+    "epistemicLabel": "pedagogical",
+    "confidence": { "level": "medium", "rationale": "Every major stage is sourced, while the single linear teaching sequence intentionally compresses conditional implementation detail." },
+    "applicability": { "windowsFamilies": ["Windows 10", "Windows 11", "Windows Server"], "scenario": "Read-only synchronous local OPEN_EXISTING", "conditions": ["target exists", "access succeeds", "the illustrated file system needs lower driver work"], "exclusions": ["reparse", "network", "cache", "filters", "virtualization", "asynchronous", "create", "overwrite", "build-specific internals"] }
+  }
+]

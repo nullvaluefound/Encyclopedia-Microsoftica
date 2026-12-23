@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="$POLICY">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070e18">
+<title>Start here · Encyclopedia Microsoftica</title>
+<link rel="icon" href="$ICON">
+<style>/*$STYLES*/</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<div class="wrap">
+<div class="brand"><img src="$ICON" width="34" height="34" alt=""><span><b>Micro</b>softica</span></div>
+<nav aria-label="Guide"><a href="#try">Try it</a><a href="#course">Course</a><a href="#questions">Questions</a><a href="#tour">Tour</a><a href="$BASE-Manual.html">Manual</a><a href="#downloads">Editions</a></nav>
+</div>
+</header>
+<main id="main">
+<section id="home">
+<div class="intro">
+<div class="eyebrow">Windows atlas · $VERSION</div>
+<h1>Explore Windows from the inside.</h1>
+<p>Follow a request from an app into Windows. Step through a diagram, change a line of code and see why the result changes.</p>
+<div class="actions"><a class="btn primary" href="$PORTABLE" target="_blank" rel="noopener">Open the atlas <span aria-hidden="true">↗</span></a><a class="btn" href="#tour"><span aria-hidden="true">▷</span> Watch 2m 33s</a></div>
+<small>Opens in a new tab. Use <strong>Export JSON</strong> before closing or reloading it. For automatic saves, choose the Windows edition below.</small>
+</div>
+<a id="cover" href="$PORTABLE#/timeline/windows.ntdll.handoff" target="_blank" rel="noopener">
+<img src="$BASE.png" alt="Architecture Explorer shows NTDLL between the Win32 API and the system call boundary, with a ReadFile example in Python." width="1680" height="945">
+<span><b>Architecture Explorer</b> Follow a system call ↗</span>
+</a>
+</section>
+<section id="try">
+<div class="top"><div><div class="eyebrow">Try it</div><h2>Start with an experiment</h2></div>
+<p>Each opens in a fresh tab. The atlas simulates supported code in Python, C/C++, C#, Rust and PowerShell. Your edits stay in the tab and never run on your machine.</p></div>
+<div class="preview">
+<a class="tile" href="$PORTABLE#/program/windows.python" target="_blank" rel="noopener">
+<span class="image"><img src="$BASE-Debugger.png" alt="" width="1680" height="945"></span>
+<div><span class="meta">01 / File I/O</span><h3>Where did the bytes go?</h3><p>Select <strong>Debug</strong> and stop at line 3. Can a request for six bytes succeed when only three are left?</p><b>Trace the file cursor ↗</b></div></a>
+<a class="tile" href="$PORTABLE#/experiment/pen" target="_blank" rel="noopener">
+<span class="image"><img src="$BASE-Drawing.png" alt="" width="1680" height="945"></span>
+<div><span class="meta">02 / Graphics</span><h3>What moves the pen?</h3><p>Draw a shape on the grid. Look at the calls, edit a coordinate and replay the drawing.</p><b>Open the drawing board ↗</b></div></a>
+<a class="tile" href="$PORTABLE#/office/lookup.a.dns-zone" target="_blank" rel="noopener">
+<span class="image"><img src="$BASE-Infrastructure.png" alt="" width="1680" height="945"></span>
+<div><span class="meta">03 / Networking</span><h3>Who answers a lookup?</h3><p>Compare the two DNS cases. See why one request reaches a server and another can stop at the PC.</p><b>Explore the network ↗</b></div></a>
+</div>
+</section>
+<section id="course">
+<div class="top"><div><div class="eyebrow">Windows field course</div><h2>Ten questions, ten systems</h2></div>
+<p>Predict a result, follow its path and try a related task in the atlas. Each lesson stands on its own. This page remembers your answers until you reload or close it.</p></div>
+<div id="course-tools" hidden>
+<div><b id="tally" role="status">0 of 10 correct</b><progress value="0" max="10" aria-label="Correct predictions"></progress></div>
+<div class="actions"><button id="course-review" type="button" disabled>Next unanswered</button><button id="print-course" type="button">Print worksheets &amp; key</button><a class="btn" id="get-pdf" download href="$BASE-Worksheets.pdf">Get PDF</a></div>
+</div>
+<div class="field">
+<div id="choose-lesson" hidden>
+<fieldset class="list" aria-label="Choose a lesson">$STEPS</fieldset>
+<label>Choose a lesson<select id="which">$UNITS</select></label>
+</div>
+<div class="course-body">$LESSONS</div>
+</div>
+<p class="legend">Activity links open new portable tabs. To continue in your current atlas, select <strong>Copy link</strong> and paste it into atlas search with <kbd>Ctrl</kbd> + <kbd>K</kbd>. This also works between the portable and Windows editions.</p>
+</section>
+<section id="questions">
+<div class="top"><div><div class="eyebrow">Question directory</div><h2>Pick a question to investigate</h2></div>
+<p>Choose from $TOTAL questions. Follow a diagram, practice a call, recall the steps and apply the idea to another case. Reopen the plan with the compass beside the map title.</p></div>
+<search aria-label="Questions"><form id="topics" hidden>
+<label>Topic, question or API<input type="search" id="find" maxlength="120" placeholder="Try ReadFile, threads or USB" autocomplete="off" spellcheck="false"></label>
+<label>Subject<select id="subject"><option value="">All subjects</option>$OPTIONS</select></label>
+<button id="reset" type="button">Clear</button>
+<div class="actions"><span role="status" id="count"></span><div class="open-activity"><a id="first-match" hidden target="_blank" rel="noopener" href="$PORTABLE">Open first result</a><button type="button" hidden class="address">Copy link</button></div></div>
+</form></search>
+<p class="how-to">Open a question in a new tab, or use <strong>Copy link</strong> and paste it into the search box in an open atlas.</p>
+<div id="directory">$DIRECTORY</div>
+</section>
+<section id="tour">
+<div class="top"><div><div class="eyebrow">Guided tour · 2m 33s</div><h2>Follow a file read</h2></div>
+<p>Play the full tour or jump to any chapter. English captions appear below the player. Try the <a href="$PORTABLE#/investigate/windows" target="_blank" rel="noopener">short read investigation ↗</a> as you watch.</p></div>
+<div class="theater">
+<video controls preload="metadata" playsinline poster="$BASE.png" src="$BASE-Tour.mp4" aria-label="From a Windows file read to the end of the file" aria-describedby="watch-help"><track kind="captions" srclang="en" label="English" src="$VTT"></video>
+<fieldset id="chapters" aria-label="Play from chapter">$CHAPTERS</fieldset>
+</div>
+<p id="now" aria-label="Current caption" role="note"></p>
+<p hidden id="video-note" role="status">Choose Play in the video or open the MP4 in your media player.</p>
+<details><summary>Read the transcript</summary><ol id="transcript">$TRANSCRIPT</ol></details>
+<div class="top" id="watch-help"><a href="$BASE-Tour.mp4">Open video file</a><a href="$BASE-Tour.vtt" download>Save English captions</a></div>
+</section>
+<section id="downloads">
+<div class="top"><div><div class="eyebrow">Offline library</div><h2>Keep your work</h2></div>
+<p>Both editions include the entire catalog and run offline. Microsoft Learn links open online. Notes in a JSON export are readable, so keep your backups private.</p></div>
+<div class="downloads">
+<div class="panel">
+<span class="meta">One HTML file</span><h3>Portable atlas</h3>
+<p>Copy the portable HTML file anywhere. Use a browser with JavaScript enabled. Choose <strong>Save / load</strong> or <strong>Export changes</strong>, then <strong>Export JSON</strong>. Import the backup to resume.</p>
+<a class="btn" href="$PORTABLE" download>Save portable HTML</a>
+</div>
+<div class="panel" id="local">
+<span class="meta">Windows · ZIP</span><h3>Local edition</h3>
+<p>With Node.js 24.11.1 installed, extract the whole ZIP. Run <strong>Open Microsoftica.cmd</strong>. Keep its window open. Progress saves in that browser profile when storage is available.</p>
+<a class="btn" href="$BASE-Windows.zip" download>Get the Windows edition</a>
+</div>
+<div class="panel">
+<span class="meta">Source files · ZIP</span><h3>Windows examples</h3>
+<p>Compare $EXAMPLES complete programs in five languages, with setup instructions and recorded Windows results. These fixed examples are separate from the simulator.</p>
+<a class="btn" href="Microsoftica-Examples-$VERSION-Windows.zip" download>Get the examples</a>
+</div>
+</div>
+</section>
+</main>
+$ADDRESS
+<div id="worksheets">
+$SHEETS
+</div>
+<footer><div class="wrap"><p>Encyclopedia Microsoftica · $VERSION<br>An independent teaching project unaffiliated with Microsoft. The atlas covers selected Windows systems and configurations. Learning backups exclude code drafts and results.</p><a href="#main">Back to top ↑</a></div></footer>
+<noscript><p><a href="$BASE-Worksheets.pdf">Download the field course worksheets and key (PDF)</a>. Enable JavaScript to use atlas links, question search, interactive exercises and chapter controls. The transcript and downloads are available without it.</p></noscript>
+<script>$SCRIPT</script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+[
+  {
+    "id": "trace.file-open.01-application",
+    "kind": "trace-event",
+    "order": 10,
+    "aliases": [
+      "begin file open"
+    ],
+    "reviewState": "verified",
+    "title": "Application prepares the request",
+    "componentId": "component.application",
+    "relationshipId": "relationship.application-createfilew",
+    "nextEventIds": [
+      "trace.file-open.02-createfilew"
+    ],
+    "summary": "The user-mode application requests read access to a known local path and chooses OPEN_EXISTING.",
+    "sourceIds": [
+      "source.createfilew"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The CreateFileW contract defines these inputs."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Read-only local OPEN_EXISTING",
+      "conditions": [
+        "target exists"
+      ],
+      "exclusions": [
+        "creation",
+        "remote"
+      ]
+    }
+  },
+  {
+    "id": "trace.file-open.02-createfilew",
+    "kind": "trace-event",
+    "order": 20,
+    "aliases": [
+      "supported API entry"
+    ],
+    "reviewState": "verified",
+    "title": "CreateFileW receives the call",
+    "componentId": "component.createfilew",
+    "relationshipId": "relationship.createfilew-kernel32",
+    "nextEventIds": [
+      "trace.file-open.03-kernel32"
+    ],
+    "summary": "The supported Win32 API contract begins the request that will yield a handle or a documented failure.",
+    "sourceIds": [
+      "source.createfilew"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The API page directly defines entry and return behavior."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Read-only local OPEN_EXISTING",
+      "conditions": [
+        "CreateFileW called"
+      ],
+      "exclusions": [
+        "other creation dispositions"
+      ]
+    }
+  },
+  {
+    "id": "trace.file-open.03-kernel32",
+    "kind": "trace-event",
+    "order": 30,
+    "aliases": [
+      "Kernel32 handoff"
+    ],
+    "reviewState": "verified",
+    "title": "Kernel32 carries the request",
+    "componentId": "component.kernel32",
+    "relationshipId": "relationship.kernel32-ntdll",
+    "nextEventIds": [
+      "trace.file-open.04-ntdll"
+    ],
+    "summary": "The documented user-mode path passes from Kernel32.dll toward Ntdll.dll without exposing build-specific forwarding detail.",
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The security scenario names this handoff explicitly."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Valid Win32 path",
+      "conditions": [
+        "user-mode request"
+      ],
+      "exclusions": [
+        "forwarder implementation"
+      ]
+    }
+  },
+  {
+    "id": "trace.file-open.04-ntdll",
+    "kind": "trace-event",
+    "order": 40,
+    "aliases": [
+      "Ntdll name preparation"
+    ],
+    "reviewState": "verified",
+    "title": "Ntdll prepares Native API context",
+    "componentId": "component.ntdll",
+    "relationshipId": "relationship.ntdll-ntcreatefile",
+    "nextEventIds": [
+      "trace.file-open.05-ntcreatefile"
+    ],
+    "summary": "Ntdll prepares the NT-form name described by the source and invokes NtCreateFile in user-mode context.",
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Both actions are explicit in the security scenario."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Win32 name conversion",
+      "conditions": [
+        "valid name"
+      ],
+      "exclusions": [
+        "reparse behavior"
+      ]
+    }
+  },
+  {
+    "id": "trace.file-open.05-ntcreatefile",
+    "kind": "trace-event",
+    "order": 50,
+    "aliases": [
+      "Native file service"
+    ],
+    "reviewState": "verified",
+    "title": "NtCreateFile expresses the native request",
+    "componentId": "component.ntcreatefile",
+    "relationshipId": "relationship.ntcreatefile-service-boundary",
+    "nextEventIds": [
+      "trace.file-open.06-service-boundary"
+    ],
+    "summary": "The lower-level contract carries file name, access, sharing, disposition, options, and completion-state parameters.",
+    "sourceIds": [
+      "source.ntcreatefile"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The function reference defines these parameter families."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "FILE_OPEN native context",
+      "conditions": [
+        "NtCreateFile name in user mode"
+      ],
+      "exclusions": [
+        "ZwCreateFile differences"
+      ]
+    }
+  },
+  {
+    "id": "trace.file-open.06-service-boundary",
+    "kind": "trace-event",
+    "order": 60,
+    "aliases": [
+      "kernel transition"
+    ],
+    "reviewState": "verified",
+    "title": "The request crosses the service boundary",
+    "componentId": "component.system-service-boundary",
+    "relationshipId": "relationship.service-boundary-io-manager",
+    "nextEventIds": [
+      "trace.file-open.07-io-manager"
+    ],
+    "summary": "The teaching model marks the transition from user-mode Native API context to kernel I/O handling.",
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "inferred",
+    "confidence": {
+      "level": "medium",
+      "rationale": "The user-to-kernel change is sourced, while dispatch mechanics are deliberately omitted."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Native system service",
+      "conditions": [
+        "service invoked"
+      ],
+      "exclusions": [
+        "CPU-specific mechanics"
+      ]
+    }
+  },
+  {
+    "id": "trace.file-open.07-io-manager",
+    "kind": "trace-event",
+    "order": 70,
+    "aliases": [
+      "I/O Manager begins handling"
+    ],
+    "reviewState": "verified",
+    "title": "I/O Manager handles NtCreateFile",
+    "componentId": "component.io-manager",
+    "relationshipId": "relationship.io-manager-object-manager",
+    "nextEventIds": [
+      "trace.file-open.08-object-manager"
+    ],
+    "summary": "Within the kernel, the I/O Manager owns file and device object handling and asks the Object Manager to resolve the path.",
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The security scenario directly describes this collaboration."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "File object open",
+      "conditions": [
+        "NtCreateFile handled"
+      ],
+      "exclusions": [
+        "other I/O operations"
+      ]
+    }
+  },
+  {
+    "id": "trace.file-open.08-object-manager",
+    "kind": "trace-event",
+    "order": 80,
+    "aliases": [
+      "object path resolution"
+    ],
+    "reviewState": "verified",
+    "title": "Object Manager resolves the path",
+    "componentId": "component.object-manager",
+    "relationshipId": "relationship.object-manager-access-checks",
+    "nextEventIds": [
+      "trace.file-open.09-access-checks"
+    ],
+    "summary": "Object resolution and path traversal checks identify the owner responsible for the requested file or device object.",
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The source assigns these responsibilities explicitly."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Object-path resolution",
+      "conditions": [
+        "path supplied"
+      ],
+      "exclusions": [
+        "reparse branch"
+      ]
+    }
+  },
+  {
+    "id": "trace.file-open.09-access-checks",
+    "kind": "trace-event",
+    "order": 90,
+    "aliases": [
+      "access is validated"
+    ],
+    "reviewState": "verified",
+    "title": "Access checks have different owners",
+    "componentId": "component.access-checks",
+    "relationshipId": "relationship.access-checks-io-manager",
+    "nextEventIds": [
+      "trace.file-open.09b-dispatch"
+    ],
+    "summary": "Path traversal and access to the device are separate checks. A driver can still check its own namespace after dispatch.",
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "high",
+      "rationale": "The checks are documented separately; their visual grouping is pedagogical."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Successful requested access",
+      "conditions": [
+        "rights granted"
+      ],
+      "exclusions": [
+        "denied branch"
+      ]
+    }
+  },
+  {
+    "id": "trace.file-open.09b-dispatch",
+    "kind": "trace-event",
+    "order": 95,
+    "aliases": [
+      "file request dispatch"
+    ],
+    "reviewState": "verified",
+    "title": "The I/O Manager prepares the open",
+    "componentId": "component.io-manager",
+    "relationshipId": "relationship.io-manager-irp-create",
+    "nextEventIds": [
+      "trace.file-open.10-irp-create"
+    ],
+    "summary": "The I/O Manager checks the caller’s rights on the device. Here the check succeeds, so the request can proceed to the driver.",
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The security scenario identifies the device check and dispatch in steps seven and eight."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Access granted on the device",
+      "conditions": [
+        "device access permitted"
+      ],
+      "exclusions": [
+        "denied branch"
+      ]
+    }
+  },
+  {
+    "id": "trace.file-open.10-irp-create",
+    "kind": "trace-event",
+    "order": 100,
+    "aliases": [
+      "create IRP dispatch"
+    ],
+    "reviewState": "verified",
+    "title": "I/O Manager sends IRP_MJ_CREATE",
+    "componentId": "component.irp-mj-create",
+    "relationshipId": "relationship.irp-create-file-system",
+    "nextEventIds": [
+      "trace.file-open.11-file-system"
+    ],
+    "summary": "After access succeeds, an IRP_MJ_CREATE request carries the open operation toward the responsible file-system driver.",
+    "sourceIds": [
+      "source.security-file-creation",
+      "source.irp-major-codes"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The dispatch and the major-code meaning are both primary-source documented."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Successful existing-file open",
+      "conditions": [
+        "access granted"
+      ],
+      "exclusions": [
+        "other major codes"
+      ]
+    }
+  },
+  {
+    "id": "trace.file-open.11-file-system",
+    "kind": "trace-event",
+    "order": 110,
+    "aliases": [
+      "file system processes open"
+    ],
+    "reviewState": "verified",
+    "title": "File-system driver processes its layer",
+    "componentId": "component.file-system-driver",
+    "relationshipId": "relationship.file-system-device-stack",
+    "nextEventIds": [
+      "trace.file-open.12-device-stack"
+    ],
+    "summary": "The responsible file-system driver handles its portion and may involve lower drivers according to the actual target stack.",
+    "sourceIds": [
+      "source.security-file-creation",
+      "source.io-stack-locations"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "medium",
+      "rationale": "File-system participation is sourced; exact behavior remains file-system specific."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Local file-system target",
+      "conditions": [
+        "file-system owns namespace"
+      ],
+      "exclusions": [
+        "filter-specific behavior"
+      ]
+    }
+  },
+  {
+    "id": "trace.file-open.12-device-stack",
+    "kind": "trace-event",
+    "order": 120,
+    "aliases": [
+      "conditional lower stack"
+    ],
+    "reviewState": "verified",
+    "title": "Lower stack participates conditionally",
+    "componentId": "component.device-stack",
+    "relationshipId": "relationship.device-stack-completion",
+    "nextEventIds": [
+      "trace.file-open.13-completion"
+    ],
+    "summary": "A bounded storage-stack node represents lower participation without asserting one universal device or filter topology.",
+    "sourceIds": [
+      "source.io-stack-locations",
+      "source.driver-stacks"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "Layering is documented, but the compressed node is intentionally conditional."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Storage-backed local file",
+      "conditions": [
+        "lower work required"
+      ],
+      "exclusions": [
+        "fixed topology",
+        "filter ordering"
+      ]
+    }
+  },
+  {
+    "id": "trace.file-open.13-completion",
+    "kind": "trace-event",
+    "order": 130,
+    "aliases": [
+      "request completes"
+    ],
+    "reviewState": "verified",
+    "title": "The request completes",
+    "componentId": "component.completion",
+    "relationshipId": "relationship.completion-application",
+    "nextEventIds": [
+      "trace.file-open.14-return"
+    ],
+    "summary": "The successful synchronous teaching branch completes and begins returning the result toward the original caller.",
+    "sourceIds": [
+      "source.irp-completion",
+      "source.ntcreatefile"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "Completion is documented; the single return stage compresses variable driver choreography."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Successful synchronous completion",
+      "conditions": [
+        "request succeeds"
+      ],
+      "exclusions": [
+        "pending state",
+        "failure unwinding"
+      ]
+    }
+  },
+  {
+    "id": "trace.file-open.14-return",
+    "kind": "trace-event",
+    "order": 140,
+    "aliases": [
+      "handle returned"
+    ],
+    "reviewState": "verified",
+    "title": "The application receives a handle",
+    "componentId": "component.application",
+    "nextEventIds": [],
+    "summary": "The application gets a handle it can use for later requests. It should call CloseHandle when finished. Opening the file has not returned any file contents.",
+    "sourceIds": [
+      "source.createfilew",
+      "source.closehandle",
+      "source.readfile"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The function contracts define the successful open, separate read and eventual release."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Successful OPEN_EXISTING",
+      "conditions": [
+        "operation succeeds"
+      ],
+      "exclusions": [
+        "INVALID_HANDLE_VALUE"
+      ]
+    }
+  }
+]

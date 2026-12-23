@@ -1,0 +1,11 @@
+.call-outcome[data-tone] {
+  display:flex; gap:6px; align-items:flex-start; color:var(--ink);
+  overflow-wrap:anywhere; line-height:1.5;
+}
+.call-outcome[data-tone] > svg { flex:none; margin-top:2px; color:currentColor; }
+.call-outcome[data-tone="complete"] { color:var(--complete); }
+.call-outcome[data-tone="refused"] { color:var(--error); }
+.call-outcome[data-tone="attention"] { color:var(--warning); }
+.call-outcome[data-tone="value"] > svg { color:var(--signal); }
+.practice-check[data-outcome] b { color:var(--ink); }
+.sim-status .call-outcome { font:600 12px/1.6 var(--mono); }

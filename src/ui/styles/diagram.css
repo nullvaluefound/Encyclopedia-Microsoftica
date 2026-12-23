@@ -1,0 +1,69 @@
+.architecture { background: var(--bench); }
+.surface .tools { background: var(--panel); padding: 3px 10px; border-bottom: 1px solid var(--subtle); }
+.actions.button-tabs { gap: 2px; }
+.button-tabs button { border-color: transparent; background: transparent; }
+.button-tabs button[aria-pressed="true"] { background: var(--selected); border-color: transparent; border-bottom-color: var(--link); }
+.legend { display: flex; align-items: center; flex-wrap: wrap; gap: 0 16px; padding: 0 12px; font-size: 12px; color: var(--ink2); }
+.legend b { color: var(--focus); margin-right: 3px; }
+.legend svg { display: inline; vertical-align: -2px; color: var(--focus); stroke-width: 2.5px; }
+.legend button { margin-left: auto; border: none; background: transparent; color: var(--link); font-size: 12px; }
+.key { display: flex; gap: 12px; flex-wrap: wrap; }
+.key span { display: inline-flex; align-items: center; gap: 6px; color: var(--layer); font-size: 13px; }
+.layer-scroll, .graph-scroll { overflow-x: auto; scrollbar-width: thin; }
+.layer-map { position: relative; }
+.band { position: absolute; left: 0; width: 100%; color: var(--layer); border-top: 1px solid var(--subtle); background: color-mix(in srgb,var(--layer) 4%,transparent); }
+.band[data-layer="trust-boundary"] { border-block: 1px dashed var(--boundary); background-color: #b575ff12; }
+.band > span { display: grid; gap: 4px; width: 80px; height: 100%; place-content: center; justify-items: center; font-weight: 600; font-size: 12px; }
+.connectors { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.connector, .react-flow__edge-path.connector { fill: none; stroke: var(--return); stroke-width: 1.5; stroke-linejoin: round; }
+.connector.conditional { stroke-dasharray: 7 5; }
+.connector.return { stroke-dasharray: 2 4; }
+.connector[data-trace="true"], .connector[data-selected="true"], .connector.highlighted { stroke: var(--focus); stroke-width: 3; }
+.layer-map button.map-node, .graph-node.map-node {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px;
+  position: absolute; padding: 2px 4px; border: 1px solid var(--layer); background: color-mix(in srgb,var(--layer) 7%,var(--panel));
+  color: var(--ink); font-size: 13px; line-height: 1.15;
+}
+.map-node small { color: var(--layer); font-size: 11px; line-height: 1.1; }
+.layer-map .map-node[data-layer="native-api"] { border-top: 3px double var(--native); }
+.layer-map .map-node[data-layer="kernel-services"] { border-top-left-radius: 16px; }
+.layer-map .map-node[data-layer="io-stack"] { box-shadow: 0 3px 0 -1px var(--panel), 0 4px 0 -1px var(--driver); }
+.layer-map .map-node[data-layer="completion"] { border-right-width: 5px; }
+.layer-map .map-node[data-layer="trust-boundary"] { border-style: dashed; }
+.layer-map .map-node[aria-pressed="true"], .graph-node.map-node[aria-pressed="true"] { background: var(--selected); box-shadow: 0 0 0 2px var(--focus); }
+.layer-map .map-node[data-trace="true"], .graph-node.map-node[data-trace="true"] { border-left-width: 5px; }
+.layer-map .map-node:focus-visible { outline-offset: 4px; }
+.layer-map .map-edge {
+  position: absolute; padding: 0; width: 44px; height: 44px; background: transparent;
+  display: inline-grid; place-items: center; border: 0; border-radius: 50%; color: var(--ink2);
+}
+.map-edge span { font-size: 16px; width: 15px; height: 15px; line-height: 13px; border-radius: 100%; background: var(--panel); border: 1px solid var(--return); }
+.map-edge[aria-pressed="true"] span, .map-edge[data-trace="true"] span { border: 2px solid var(--focus); background: var(--selected); color: var(--focus); }
+.boundary-name { position: absolute; right: 11%; font-size: 13px; font-weight: 600; color: var(--boundary); }
+.boundary-name span { margin: 0 7px; }
+.outline { padding: 8px 12px 14px; }
+.outline ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(250px,100%),1fr)); gap: 6px; padding: 8px 0; margin-bottom: 12px; }
+.outline li button { text-align: left; width: 100%; height: 100%; justify-content: start; padding: 10px 12px; gap: 12px; }
+.outline svg { color: var(--layer); }
+.outline button[data-trace="true"] { border-left: 5px solid var(--focus); }
+.outline button b { color: var(--ink); }
+.outline small { margin-top: 4px; }
+.graph-tools, .pan { padding: 3px 12px; }
+.graph-tools { background: var(--raised); font-size: 13px; }
+.graph-scroll { background: radial-gradient(var(--subtle) 1px, transparent 1px); background-size: 18px 18px; }
+.react-flow .react-flow__node-block { background: transparent; padding: 0; border: 0; }
+.graph-node.map-node { width: 100%; height: 64px; left: 0; top: 0; pointer-events: auto; }
+.react-flow .graph-node:focus-visible,.react-flow .graph-edge:focus-visible { outline:3px solid var(--focus); outline-offset:1px; }
+.react-flow .react-flow__handle { visibility: hidden; }
+.react-flow .react-flow__attribution { font-size: 12px; background-color: var(--bench); }
+.react-flow .react-flow__attribution a { color: var(--ink2); }
+.react-flow .graph-edge { position: absolute; pointer-events: all; padding: 3px; font-size: 11px; max-width: 73px; }
+.react-flow .graph-edge[data-trace="true"] { border: 2px solid var(--focus); }
+@media (max-width:700px) {
+  .surface .tools { gap: 1px; padding-inline: 4px; }
+  .surface .tools button { font-size: 12px; padding-inline: 5px; gap: 4px; }
+  .surface .tools button svg { width: 14px; }
+  .legend { gap: 0 9px; padding-inline: 9px; }
+  .legend button { padding-inline: 0; }
+}
+@media (prefers-reduced-motion:reduce) { .traveler { display: none; } }

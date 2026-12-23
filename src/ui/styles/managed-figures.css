@@ -1,0 +1,32 @@
+.clr-figure { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; color:var(--ink2); font-size:13px; text-align:left; overflow-wrap:anywhere; }
+.clr-figure .chip-readout { display:grid; gap:5px; line-height:1.5; }
+.clr-figure button { min-width:44px; min-height:44px; }
+.clr-versions { display:grid; gap:5px; grid-template-columns:repeat(auto-fit,minmax(min(68px,100%),1fr)); }
+.clr-versions button { display:grid; justify-items:center; padding:6px 3px; }
+.clr-versions b { font:600 19px var(--mono); color:var(--link); }
+.clr-modules,.clr-tree,.clr-visits,.clr-levels { display:grid; gap:5px; text-align:center; }
+.clr-tree { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.clr-tree span { border-top:2px solid var(--link); padding-top:6px; }
+.clr-tree span:only-of-type { grid-column:1/-1; color:var(--complete); }
+.clr-modules div,.clr-levels span,.clr-reference > :is(b,span),.clr-batches span,.clr-visits span {
+  background:var(--bench); border:1px solid var(--border); border-radius:5px; padding:8px 4px; }
+.clr-modules div { display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between; padding-inline:9px; }
+.clr-visits { grid-template-columns:repeat(5,1fr); }
+.clr-visits [data-seen=true] { border-style:dashed; }
+.clr-levels { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.clr-levels :is(span,button) { display:grid; gap:4px; justify-items:center; align-content:center; padding-inline:2px; }
+.clr-levels b { font:600 14px var(--mono); }
+.clr-reference { display:grid; grid-template-columns:1fr minmax(36px,.65fr) 1fr; text-align:center; align-items:center; }
+.clr-reference i { display:flex; align-items:center; justify-content:space-between; }
+.clr-reference i::before { content:""; border-top:1px dashed currentColor; flex:auto; }
+.clr-reference[data-live=true] i { color:var(--complete); }
+.clr-reference[data-live=true] i::before { border-top-style:solid; }
+.clr-batches { display:flex; text-align:center; gap:3px; }
+.clr-batches span { min-width:3em; }
+.clr-figure :is([aria-pressed=true],[data-current=true],[data-active=true],[data-on=true]) {
+  background:var(--selected); border:1px solid var(--link); color:var(--link); }
+.clr-figure .clr-levels [data-active=true] small { color:inherit; }
+@media(prefers-reduced-motion:no-preference) {
+  .shell:not([data-reduced=true]) .clr-levels b { animation:clr-count .25s ease-out; }
+}
+@keyframes clr-count { from { transform:translateY(-5px); } }

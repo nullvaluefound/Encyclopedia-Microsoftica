@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "packId": "pack.file-open",
+  "version": "1.2.0",
+  "title": "Windows local file-open path",
+  "appVersion": "0.1.0",
+  "scenario": {
+    "operation": "file.open",
+    "access": "read",
+    "disposition": "OPEN_EXISTING",
+    "locality": "local",
+    "completion": "synchronous"
+  },
+  "entryWorkflowId": "workflow.file-open",
+  "entryLearningStepId": "learning.file-open.start"
+}

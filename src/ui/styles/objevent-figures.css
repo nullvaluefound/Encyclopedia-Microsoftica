@@ -1,0 +1,26 @@
+.ob-key,.ob-array button { display:grid; gap:6px; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; text-align:center; }
+.ob-key > :is(span,b),.ob-address > span { display:block; background:var(--bench); border:1px solid var(--control); border-radius:6px; padding:8px; }
+.ob-key > b,.ob-address > span { border-color:var(--link); color:var(--link); }
+.ob-address > div,.ob-identity > div { display:flex; gap:6px; text-align:center; justify-content:center; }
+.ob-address > div > div,.ob-identity > div > div { display:grid; gap:4px; background:var(--bench); padding:7px 4px; border:1px solid var(--border); border-radius:6px; flex:1; }
+.ob-address > div { margin-top:8px; }
+.ob-address [data-hit=true] { border-color:var(--link); color:var(--link); box-shadow:inset 0 -2px currentColor; }
+.ob-identity > div > b { flex:1; color:var(--link); background:var(--bench); border:1px solid var(--control); border-radius:6px; padding:5px; }
+.ob-identity svg { display:block; width:100%; height:36px; fill:none; stroke:var(--link); }
+.ob-identity path { vector-effect:non-scaling-stroke; stroke-width:1.7; }
+.ob-identity [data-active=true] { color:var(--link); text-decoration:underline; text-underline-offset:3px; }
+.ob-array { display:grid; gap:4px; }
+.ob-array button { grid-template-columns:18px 1fr 1fr 18px; font-size:13px; width:100%; min-width:0; gap:3px; }
+.ob-array button span:first-child { font-family:var(--mono); }
+.ob-array button[data-hit=true] { box-shadow:inset 3px 0 var(--complete); }
+.ob-array button[data-hit=true] svg { color:var(--complete); }
+.ob-array button[aria-pressed=true] { background-color:var(--selected); border-color:var(--link); color:var(--link); }
+.ob-close > span { display:flex; align-items:center; justify-content:space-evenly; font:600 15px var(--mono); }
+.ob-close s { color:var(--muted); text-decoration:line-through 2px var(--warning); }
+.ob-refs > div { display:flex; justify-content:space-between; gap:10px; padding:5px 9px; }
+.ob-refs b { font-family:var(--mono); text-align:right; }
+.ob-refs > div:last-child { border-top:1px solid var(--control); color:var(--link); }
+@media(prefers-reduced-motion:no-preference){
+  .shell:not([data-reduced=true]) .ob-identity path { stroke-dasharray:150; animation:ob-route .46s ease-out; }
+}
+@keyframes ob-route { from { stroke-dashoffset:150; } }

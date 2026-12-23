@@ -1,0 +1,19 @@
+.term-line { background:var(--code); color:var(--complete); border:1px solid var(--border); border-radius:6px; padding:12px; font:14px/1.5 var(--mono); }
+.term-block, .term-queue > div { display:flex; flex-wrap:wrap; gap:4px; }
+.term-block { padding:10px; border:1px dashed var(--control); border-radius:6px; }
+.term-block span { flex-basis:100%; }
+.term-block small { display:inline; font-size:11px; }
+.term-queue { display:grid; gap:6px; }
+.term-queue legend { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+.term-queue > div, .term-grid { min-width:0; }
+.term-grid { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:3px; padding:4px; }
+.term-grid b,.term-queue b,.term-block b { flex:auto; background:var(--panel); text-align:center; padding:8px 2px; border:1px solid var(--border);
+  border-radius:5px; font:13px var(--mono); }
+.term-grid [data-on=true],.term-queue [data-on=true],.term-block [data-on=true] {
+  color:var(--link); background:var(--selected); border-color:var(--link); border-bottom-width:3px; }
+.term-grid [data-probe=true] { outline:2px solid var(--driver); outline-offset:1px; }
+@media(prefers-reduced-motion:no-preference){
+  .shell:not([data-reduced=true]) .term-queue b,.shell:not([data-reduced=true]) .term-grid [data-on=true] { animation:figure-enter .28s ease-out; }
+  .shell:not([data-reduced=true]) .term-grid [data-on=true]:nth-child(n+9) { animation-delay:.1s; }
+  .shell:not([data-reduced=true]) .term-grid [data-on=true]:nth-child(n+17) { animation-delay:.2s; }
+}

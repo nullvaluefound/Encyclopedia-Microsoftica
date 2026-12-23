@@ -1,0 +1,79 @@
+.shell .saved-result:hover { border-color:var(--focus); }
+.saved-result svg { flex:none; }
+.saved-result b { display:block; color:var(--ink); font-family:var(--mono); }
+.saved-result svg:last-child { margin-left:auto; }
+.run-landmarks { margin-block:7px; min-width:0; }
+.run-landmarks .saved-result {
+  width:100%; justify-content:start; text-align:left; padding:6px 9px; line-height:1.4;
+  background:var(--selected); color:var(--focus); font-size:13px; overflow-wrap:anywhere;
+}
+.run-landmarks fieldset { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+.run-landmarks fieldset button {
+  flex:1 1 140px; gap:6px; justify-content:start; padding:4px 8px;
+  text-align:left; color:var(--ink2); font-size:12px; overflow-wrap:anywhere;
+}
+.run-landmarks fieldset button > span:first-child {
+  display:grid; place-items:center; flex:none; height:22px; min-width:22px;
+  font:600 12px var(--mono); border-radius:50%; border:1px solid var(--border); color:var(--link);
+}
+.run-landmarks fieldset button[aria-current=step] { color:var(--focus); border-color:var(--focus); }
+.run-landmarks fieldset button[aria-current=step] > span:first-child {
+  background:var(--focus); color:var(--bench); border-color:transparent;
+}
+@media (min-width:860px) {
+  .walkthrough .run-landmarks { display:flex; gap:8px; }
+  .walkthrough .run-landmarks .saved-result { flex:1 1 54%; }
+  .walkthrough .run-landmarks fieldset { flex:1 1 46%; margin-top:0; }
+}
+@media (forced-colors:active) {
+  .run-landmarks fieldset button[aria-current=step] { outline:2px solid Highlight; outline-offset:-4px; }
+}
+.run-cue { display:none; }
+@media (width >= 1199.5px) {
+  .trace .run-landmarks { display:flex; gap:6px; margin:2px -6px 4px; }
+  .trace .run-landmarks .saved-result { flex:1 1 52%; padding-block:3px; }
+  .trace .run-landmarks fieldset { flex:1 1 48%; margin-top:0; }
+  .trace .run-landmarks fieldset button { flex-basis:108px; padding:3px 5px; }
+  .trace:has(.run-landmarks) .trace-context:not(:has(.view-on-map)) .code-preview { display:flex; align-items:stretch; justify-content:start; flex-direction:column; }
+}
+@media (width < 1199.5px) {
+  .trace .run-landmarks { margin-block:10px; }
+}
+@media (width >= 1199.5px) and (height < 868px) {
+  /* Use the numbered stops as shortcuts. Keep eight 44px stops in view. */
+  .workpad[data-expanded=false] .trace-group:has(.timeline:not(.ordered) + .run-landmarks) {
+    display:grid; grid-template-columns:minmax(0,1fr) min(44%,calc(100% - 358px)); align-items:center; gap:6px; margin:2px -6px;
+  }
+  .workpad[data-expanded=false] .timeline:not(.ordered):has(+ .run-landmarks) {
+    display:flex; flex-wrap:nowrap; min-width:0; overflow-x:auto; scrollbar-width:thin;
+  }
+  .workpad[data-expanded=false] .timeline:not(.ordered) + .run-landmarks { margin:0; }
+  .workpad[data-expanded=false] .timeline:not(.ordered) + .run-landmarks fieldset { display:none; }
+  .workpad[data-expanded=false] .timeline:not(.ordered) + .run-landmarks .saved-result {
+    min-height:48px; padding-inline:6px; font-size:12px; gap:4px;
+  }
+  .workpad[data-expanded=false] .timeline:not(.ordered) + .run-landmarks .saved-result b {
+    font-family:inherit; font-size:12px;
+  }
+  .workpad[data-expanded=false] .timeline:not(.ordered):has(+ .run-landmarks) li { min-width:44px; }
+  .workpad[data-expanded=false] .timeline:not(.ordered):has(+ .run-landmarks) li::before { top:15px; }
+  .workpad[data-expanded=false] .timeline:not(.ordered):has(+ .run-landmarks) button {
+    display:flex; flex-direction:column; justify-content:start; gap:1px; padding-top:3px; outline-offset:-3px;
+  }
+  .workpad[data-expanded=false] .timeline:not(.ordered) .run-cue {
+    display:block; color:var(--link); font-size:11px; font-weight:600; line-height:1.4;
+  }
+  @container workpad (width < 724px) {
+    .workpad[data-expanded=false] .timeline:not(.ordered) + .run-landmarks .saved-result svg:first-child { display:none; }
+    .workpad[data-expanded=false] .timeline:not(.ordered) + .run-landmarks .saved-result {
+      padding-inline:5px; line-height:1.3; min-height:44px;
+    }
+    .workpad[data-expanded=false] .trace:has(.run-landmarks) .trace-story {
+      grid-template-columns:minmax(0, .91fr) minmax(0, 1.09fr);
+    }
+    .workpad[data-expanded=false] .trace:has(.run-landmarks) .narration { padding:4px 8px 0; }
+    .workpad[data-expanded=false] .trace:has(.run-landmarks) .preview-title { gap:2px; }
+    .workpad[data-expanded=false] .trace:has(.run-landmarks) .preview-title > svg { display:none; }
+    .workpad[data-expanded=false] .trace:has(.run-landmarks) .narration p { line-height:1.32; }
+  }
+}

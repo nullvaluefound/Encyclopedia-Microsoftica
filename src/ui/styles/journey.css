@@ -1,0 +1,22 @@
+.shell .journey-map .diagram-node { gap:4px; padding:4px 6px; }
+.shell .journey-map .diagram-node .journey-index { font:600 11px/1.25 var(--mono); letter-spacing:.015em; }
+.shell .journey-map .diagram-node small { text-transform:capitalize; margin:0; }
+.shell .journey-map .diagram-node[data-size=tall] {
+  background-image:linear-gradient(to bottom,color-mix(in srgb,var(--layer) 10%,var(--code)),var(--bench));
+  font-size:15px; gap:5px;
+}
+.shell .journey-map .diagram-node[data-size=tall] .journey-index { font-size:12px; }
+.shell .journey-map .diagram-node[data-size=tall] small { font-size:12px; }
+.shell .journey-map .diagram-node[data-size=tall] svg { filter:drop-shadow(0 0 6px color-mix(in srgb,var(--layer) 26%,transparent)); }
+.shell .journey-map .diagram-node:is([data-size=condensed],[data-size=slim]) { gap:2px; font-size:12.5px; padding:2px 3px; }
+.shell .journey-map .diagram-node:is([data-size=condensed],[data-size=slim]) .journey-index { font-size:10.5px; letter-spacing:0; }
+.shell .journey-map .diagram-node[aria-pressed=true],.shell .journey-map .diagram-node:hover {
+  background:linear-gradient(180deg,color-mix(in srgb,var(--layer) 24%,var(--bench)),color-mix(in srgb,var(--layer) 10%,var(--bench)));
+}
+@media(min-width:2000px) and (min-height:1100px){
+  .shell .journey-map .diagram-node[data-size=tall] { font-size:17px; }
+  .shell .journey-map .diagram-node[data-size=tall] .journey-index { font-size:13px; }
+}
+@media(forced-colors:active){
+  .shell .journey-map .diagram-node[data-size] { background:none; }
+}

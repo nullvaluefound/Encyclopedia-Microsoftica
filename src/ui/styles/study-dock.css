@@ -1,0 +1,41 @@
+.study-dock { grid-area:dock; display:grid; margin:0 9px 7px; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+.shortcut { --accent:var(--native); gap:12px; flex:1; text-align:left; justify-content:start; padding:6px 14px;
+  border-color:var(--panel-line); border-radius:9px; color:var(--ink); font-size:13px;
+  background:linear-gradient(128deg,color-mix(in srgb,var(--accent) 4%,var(--panel)),var(--bench)); }
+.shortcut-play { --accent:var(--boundary); }
+.shortcut-lab { --accent:var(--link); }
+.shortcut-note { --accent:var(--driver); }
+.shortcut-bookmark { --accent:var(--error); }
+.shortcut-chart { --accent:var(--complete); }
+.shortcut small { color:var(--ink2); margin-top:4px; }
+.tile-icon { color:var(--accent); background:color-mix(in srgb,var(--accent) 10%,var(--panel));
+  display:grid; flex:none; place-items:center; border-radius:9px; width:44px; height:44px; }
+.shell .shortcut:hover { color:var(--accent); border-color:var(--accent); }
+.shortcut .tile-icon svg { display:block; }
+.shortcut.shortcut-chart .tile-icon { border-radius:50%; color:var(--complete); background:none; }
+.shell .shortcut.shortcut-chart svg { width:100%; height:auto; }
+@media(forced-colors:none) {
+  .shell[data-theme=dark] .shortcut:not(:hover) {
+    border-color:color-mix(in srgb,var(--accent) 12%,var(--subtle));
+    background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 7%,var(--bench)) 0%,var(--panel) 66%,var(--bench) 100%);
+  }
+  .shell[data-theme=dark] .shortcut .tile-icon svg { filter:drop-shadow(0 0 4px color-mix(in srgb,var(--accent) 28%,transparent)); }
+}
+.shortcut-play { position:relative; }
+.shortcut-time { position:absolute; display:flex; gap:2px; left:12px; width:44px; bottom:5px; }
+.shortcut-time i { flex:1; height:2px; background:var(--control); border-radius:3px; }
+.shortcut-time [data-past=true] { background:var(--accent); }
+@media(max-width:1359px),(max-height:865px) {
+  .shortcut-time { display:none; }
+}
+@media(min-width:1360px) and (min-height:866px) {
+  .shell .shortcut { padding-inline:12px; gap:10px; }
+  .shell .shortcut small { color:var(--accent); }
+}
+@media(min-width:1490px) and (min-height:915px) {
+  .shell .shortcut-detail { display:block; margin-block:3px; font-size:12px; color:var(--ink2); line-height:1.3; }
+  .shell .shortcut small { margin:0; }
+}
+@media(min-width:1940px) and (min-height:1100px) {
+  .shortcut-time { left:20px; }
+}

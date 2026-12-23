@@ -1,0 +1,2258 @@
+{
+  "file-open": {
+    "answer": "none",
+    "goal": "Open the sample for reading and keep a second reader out until the handle closes.",
+    "hint": "Read access describes what the caller wants. Sharing describes what another caller may request.",
+    "why": "Exclusive sharing leaves no compatible read share for the second caller. The first handle still has read access."
+  },
+  "windows": {
+    "answer": "97",
+    "goal": "Request the smallest number of bytes that produces a short read.",
+    "hint": "Only 96 bytes remain. An exact fit is still a full read.",
+    "why": "A request for 97 bytes exceeds the remaining data by one. The call can succeed with a count of 96."
+  },
+  "native": {
+    "answer": "10",
+    "goal": "Express the 500,000-tick difference as 50,000 whole microseconds.",
+    "hint": "A microsecond contains ten intervals of 100 nanoseconds. The adjustable divisor comes after the call.",
+    "why": "Dividing 500,000 by 10 gives 50,000 microseconds. The timestamps stay the same."
+  },
+  "win32": {
+    "answer": "12",
+    "goal": "Use the reported page size to account for exactly 48 KiB.",
+    "hint": "Convert one page from 4,096 bytes to KiB before dividing the target by the page size.",
+    "why": "Twelve pages at 4 KiB each cover 48 KiB. Allocation granularity does not enter this calculation."
+  },
+  "com": {
+    "answer": "0",
+    "goal": "Choose the apartment flag that conflicts with the existing single-threaded apartment.",
+    "hint": "The current apartment uses flag 2. Try a different concurrency model.",
+    "why": "Flag 0 requests the multithreaded model. The conflicting call fails and adds no initialization to balance."
+  },
+  "ipc": {
+    "answer": "5",
+    "goal": "Preview exactly PLANE, leaving the final T outside the preview.",
+    "hint": "The pipe starts with PLANET. Ask for one byte fewer than the message length.",
+    "why": "Five bytes copy PLANE. Peeking leaves all six bytes available in the pipe."
+  },
+  "security": {
+    "answer": "3",
+    "goal": "Ask for both rights in one check and show why a partial match fails.",
+    "hint": "The fictional helper uses a mask. Combine the view bit 1 and annotate bit 2.",
+    "why": "Mask 3 asks for both rights. A grant of 1 covers only the first bit, so the complete request fails."
+  },
+  "directory": {
+    "answer": "2",
+    "goal": "Find the depth that contains only Color.",
+    "hint": "Count the links from Studio to Art, then from Art to Color. Start at zero.",
+    "why": "Color is two links below Studio. The helper reports entries at exactly that depth."
+  },
+  "network": {
+    "answer": "2",
+    "goal": "Create the modeled endpoint that keeps separate message boundaries.",
+    "hint": "A byte stream has no record boundaries. Choose the datagram type.",
+    "why": "With the selected family and default provider, type 2 selects a UDP datagram endpoint."
+  },
+  "storage": {
+    "answer": "2",
+    "goal": "Locate the sample root that reports optical media.",
+    "hint": "The array begins at zero and lists C, R and D in that order. The sample uses D for the optical drive.",
+    "why": "Index 2 selects the D root. The simulated type code is 5. Drive letters alone do not determine device type."
+  },
+  "drivers": {
+    "answer": "1",
+    "goal": "Read the snapshot in which the device has its started flag set.",
+    "hint": "Use the sample taken after device start. Leave the reserved flags argument at zero.",
+    "why": "Sample 1 reports a started device. The status flags describe this snapshot of the device instance."
+  },
+  "graphics": {
+    "answer": "1",
+    "goal": "Copy the available message and leave the modeled queue empty.",
+    "hint": "A peek can retain a message. Choose the flag that also removes it.",
+    "why": "The removal flag copies the ordinary message and consumes that entry. Zero queued messages remain."
+  },
+  "memory": {
+    "answer": "0x3000",
+    "goal": "Reserve both pages and commit them in the same request.",
+    "hint": "Combine the reserve flag 0x2000 with the commit flag 0x1000.",
+    "why": "The combined flags request reservation and commitment for all 8,192 bytes. Commitment is distinct from touching the pages."
+  },
+  "threads": {
+    "answer": "2",
+    "goal": "Select the worker whose base priority is one above 8.",
+    "hint": "All three workers share one priority class. Compare their relative settings.",
+    "why": "The above-normal worker at index 2 has base priority 9 in this sample. The query reads its relative setting."
+  },
+  "events": {
+    "answer": "29",
+    "goal": "Find the longest whole-millisecond wait that still times out.",
+    "hint": "The signal arrives at 30 ms. In this model a tie gives the signal priority.",
+    "why": "A 29 ms deadline falls immediately before the signal. At 30 ms this exercise would report a signaled event."
+  },
+  "registry": {
+    "answer": "3",
+    "goal": "Report a buffer one byte too small for the four-byte value.",
+    "hint": "Change the advertised size only. The backing variable still has space for four bytes.",
+    "why": "A capacity of 3 is insufficient. The required size is 4, and the caller must retry before using the data."
+  },
+  "services": {
+    "answer": "1",
+    "goal": "Choose the snapshot in which the sample PID of 216 is valid.",
+    "hint": "Compare the running state with the transition into it and the stopped state.",
+    "why": "Snapshot 1 is running. A successful status query alone does not establish that the returned PID is valid."
+  },
+  "boot": {
+    "answer": "1",
+    "goal": "Make the comparison false while the firmware query itself succeeds.",
+    "hint": "The machine reports UEFI. Change only the expected enumeration value.",
+    "why": "Value 1 expects BIOS. The sample returns UEFI, so the equality test fails even though the query succeeds."
+  },
+  "updates": {
+    "answer": "1",
+    "goal": "Identify the update whose content is ready but installation is still pending.",
+    "hint": "Look between detection and completion. Download status and installation status are distinct.",
+    "why": "Snapshot 1 is downloaded. Its installation property is still false."
+  },
+  "virtualization": {
+    "answer": "1",
+    "goal": "Find the native x64 build that reports no WOW64 guest machine.",
+    "hint": "The native machine stays AMD64 for both samples. Compare the two program builds.",
+    "why": "The x64 build runs natively here. UNKNOWN in the process-machine output indicates that this program is outside WOW64."
+  },
+  "hyperv": {
+    "answer": "16",
+    "goal": "Compare the guest’s four visible processors with an expectation four times as large.",
+    "hint": "The comparison uses the guest’s reported count. Only the expected count can change.",
+    "why": "An expectation of 16 fails against the four visible processors. The guest query does not tell us the host’s total."
+  },
+  "console": {
+    "answer": "4",
+    "goal": "Isolate the only displayed bit that is clear in output mode 0x03.",
+    "hint": "The mask 0x03 already includes bits 1 and 2. Look at the next power of two.",
+    "why": "Bit 4 has no overlap with 0x03. Their bitwise AND is zero."
+  },
+  "logging": {
+    "answer": "3",
+    "goal": "Read the simulated log size of one mebibyte.",
+    "hint": "Ask for the file-size property. The record count uses a different identifier.",
+    "why": "Property 3 reports 1,048,576 bytes. This does not imply a fixed number of bytes per record."
+  },
+  "power": {
+    "answer": "35",
+    "goal": "Find the lowest threshold that triggers a warning at 35% charge.",
+    "hint": "The model warns when the known percentage is less than or equal to the threshold.",
+    "why": "At 35 the equal case triggers the warning. A threshold of 34 would leave the warning off."
+  },
+  "hardware": {
+    "answer": "1000000",
+    "goal": "Display the measured interval as 2,500 microseconds.",
+    "hint": "The counter difference divided by the frequency gives seconds. Use the number of microseconds in one second as the scale.",
+    "why": "A scale of one million expresses 0.0025 seconds as 2,500 microseconds."
+  },
+  "shell": {
+    "answer": "1",
+    "goal": "Resolve the known folder redirected to the sample Gallery on D.",
+    "hint": "Select the Pictures identifier. The folder ID stays useful even if its path changes.",
+    "why": "Index 1 selects Pictures. The modeled shell resolves that identity to D:\\Gallery."
+  },
+  "managed": {
+    "answer": "\"\"",
+    "goal": "Pass the empty string and account for its trailing terminator.",
+    "hint": "Use a pair of double quotes. The length excludes the terminating zero.",
+    "why": "The returned length is 0. The prepared UTF-16 buffer still needs one element for its terminator."
+  },
+  "unicode": {
+    "answer": "-1",
+    "goal": "Include the terminating zero in the conversion size.",
+    "hint": "Use the sentinel for a null-terminated source instead of an explicit byte count.",
+    "why": "With −1 the sizing query includes the terminator. A, the euro sign and NUL use three wide elements here."
+  },
+  "runtime": {
+    "answer": "\"Example.Paper.ExtraTool\"",
+    "goal": "Make the feature check select the fallback.",
+    "hint": "Choose the optional extension that is missing from the sample catalog.",
+    "why": "The extension name is absent. The application chooses its fallback without trying to use that feature."
+  },
+  "modules": {
+    "answer": "\"PrintGrid.dll\"",
+    "goal": "Query a name with no mapped module in the sample.",
+    "hint": "PaperView is already loaded. Select the other name.",
+    "why": "PrintGrid is absent. A lookup alone does not load it or increase a reference count."
+  },
+  "semaphores": {
+    "answer": "3",
+    "goal": "Fill all remaining permits without exceeding the maximum.",
+    "hint": "Subtract the current count of 1 from the limit of 4.",
+    "why": "Releasing 3 raises the count from 1 to 4. The previous count returned on success is 1."
+  },
+  "dns": {
+    "answer": "23",
+    "goal": "Keep only the IPv6 candidate from the sample pair.",
+    "hint": "The hints take an address family. Choose the IPv6 family instead of accepting both.",
+    "why": "Family 23 selects the IPv6 entry. The address list alone cannot tell whether the service is reachable."
+  },
+  "audio": {
+    "answer": "361",
+    "goal": "Request the smallest packet that exceeds the free space.",
+    "hint": "The stream holds 480 frames and already contains 120. Find the first request that no longer fits.",
+    "why": "The free space holds 360 frames. A 361-frame request overshoots by one, so it fails in this model."
+  },
+  "printing": {
+    "answer": "9",
+    "goal": "Find the print job that cannot report a percentage using page counts.",
+    "hint": "The job without page boundaries has a total of zero. Check that field before dividing.",
+    "why": "Job 9 has no usable total page count. Zero in this field gives no evidence that printing has finished."
+  },
+  "accessibility": {
+    "answer": "1",
+    "goal": "Make Save the first child reported for the dialog.",
+    "hint": "Use the view that filters decorative elements from the hierarchy.",
+    "why": "The control walker at index 1 skips the decorative panel and returns Save. The underlying interface stays the same."
+  },
+  "dpi": {
+    "answer": "1",
+    "goal": "Make a 32-DIP design measure 48 physical pixels.",
+    "hint": "The target width is 1.5 times the design width. Select the monitor with the matching scale.",
+    "why": "Index 1 supplies 144 DPI. Multiplying 32 by 144 and dividing by 96 gives 48 pixels."
+  },
+  "policy": {
+    "answer": "2",
+    "goal": "Select the profile that keeps Gold through inheritance.",
+    "hint": "The Art branch has its own color. Find the branch without a local override at that level.",
+    "why": "Print at index 2 leaves the setting unset. The domain’s Gold value remains effective in this teaching model."
+  },
+  "schedule": {
+    "answer": "4",
+    "goal": "Request more entries than exist and retrieve all three scheduled times.",
+    "hint": "The interval covers three occurrences. Use the one choice whose capacity exceeds three.",
+    "why": "A request for 4 yields an output count of 3. Read exactly those entries, even though a larger count was offered."
+  },
+  "management": {
+    "answer": "\"TotalVisibleMemorySize\"",
+    "goal": "Find the property that reports four times the sample free memory.",
+    "hint": "One property reports the available portion. The other describes the total visible to the operating system.",
+    "why": "TotalVisibleMemorySize returns 8,388,608 KB in this snapshot, four times the free amount of 2,097,152 KB."
+  },
+  "packaging": {
+    "answer": "34",
+    "goal": "Fit the entire package name and leave exactly one wide element unused.",
+    "hint": "Count 32 visible characters, then add a terminator and the spare element.",
+    "why": "A capacity of 34 leaves one spare element after the 33 used by the name and its terminator."
+  },
+  "caching": {
+    "answer": "0x10000000",
+    "goal": "Give the system a hint that the reader will jump between file regions.",
+    "hint": "Choose the access pattern for scattered reads. Keep the ordinary buffered open.",
+    "why": "The random-access hint describes the expected read pattern. It cannot guarantee a particular cache outcome."
+  },
+  "mapping": {
+    "answer": "63",
+    "goal": "Map as much as possible while leaving exactly 1 KiB beyond the end of the view.",
+    "hint": "The offset already skips the first 64 KiB of a 128 KiB mapping. A zero count would consume the entire remainder.",
+    "why": "Starting at 64 KiB and requesting 63 KiB ends at 127 KiB, leaving the final 1 KiB outside the view."
+  },
+  "completion-ports": {
+    "answer": "12",
+    "goal": "Set the shortest wait that receives the packet in this model.",
+    "hint": "The completion arrives at 12 ms. This exercise resolves an exact tie in favor of arrival.",
+    "why": "A wait of 12 ms collects the packet. A shorter wait would end with the read still pending."
+  },
+  "notifications": {
+    "answer": "2",
+    "goal": "Receive Drafts as the first matching entry and skip the earlier file event.",
+    "hint": "Limit the filter to directory names only. Including file names would let a.txt complete the request first.",
+    "why": "Mask 2 selects directory names. The file change at 3 ms is skipped and Drafts is delivered at 9 ms."
+  },
+  "quotas": {
+    "answer": "5",
+    "goal": "Propose a size that leaves exactly 1 GiB of the caller’s allowance.",
+    "hint": "Use the caller’s 6 GiB limit for the subtraction, even though the volume has more free space.",
+    "why": "A 5 GiB proposal leaves 1 GiB under the caller’s quota. Available space can still change after the estimate."
+  },
+  "lifetime": {
+    "answer": "2",
+    "goal": "Read the completed child whose exit code indicates it declined the input.",
+    "hint": "The query itself succeeds in every sample. Look for application code 5 in the output.",
+    "why": "Snapshot 2 returns exit code 5. This example defines that as declined input. It is separate from the query’s success flag."
+  },
+  "jobs": {
+    "answer": "2",
+    "goal": "Find a job with no active workers and a nonzero lifetime total.",
+    "hint": "A new job also has zero active workers. Look for evidence of earlier activity.",
+    "why": "The finished job at index 2 has zero active workers and four lifetime members. The open job still retains their accounting."
+  },
+  "heaps": {
+    "answer": "171",
+    "goal": "Allocate the smallest whole number of records that exceeds 4 KiB.",
+    "hint": "Divide 4,096 by 24. Check the whole number just above the quotient.",
+    "why": "170 records need 4,080 bytes. The next record raises the request to 4,104 bytes in one block."
+  },
+  "regions": {
+    "answer": "4",
+    "goal": "Start on the last reserved page so the reported reserved run is exactly one page.",
+    "hint": "Number the eight pages from zero. The two reserved pages follow the first three committed pages.",
+    "why": "Page 4 is the last reserved page. Page 5 is committed, so the forward run is one 4,096-byte page."
+  },
+  "pool": {
+    "answer": "1",
+    "goal": "Let the running callback finish and cancel both submissions still queued.",
+    "hint": "Set the flag for canceling work that has yet to start. A running callback must return on its own.",
+    "why": "With cancellation requested, two pending submissions never start. The wait covers the remaining running callback."
+  },
+  "windows-ui": {
+    "answer": "1",
+    "goal": "Choose the client area that is taller than it is wide.",
+    "hint": "Compare the viewer, sidebar and button by subtracting the left and top from the exclusive right and bottom.",
+    "why": "The sidebar at index 1 is 180 by 480 pixels. Its last pixel is at (179, 479)."
+  },
+  "keyboard": {
+    "answer": "1",
+    "goal": "Choose a key whose translation returns nonzero without posting a character.",
+    "hint": "A navigation key can move the caret without supplying text.",
+    "why": "The left arrow at index 1 posts no character here. The return alone cannot tell you whether a character message appeared."
+  },
+  "painting": {
+    "answer": "1",
+    "goal": "Get a bounding rectangle that includes 2,400 valid pixels between invalid tiles.",
+    "hint": "Choose the snapshot with both tiles pending and compare their combined area with the outer bounds.",
+    "why": "Two tiles occupy 3,200 pixels. Subtract that from the 5,600-pixel rectangle to find the valid gap of 2,400 pixels."
+  },
+  "text": {
+    "answer": "4",
+    "goal": "Measure the shortest prefix that reaches 36 pixels.",
+    "hint": "The prepared font adds exactly 9 pixels for each included letter.",
+    "why": "The prefix WIND contains four letters. Four advances of 9 pixels give a width of 36 pixels."
+  },
+  "presentation": {
+    "answer": "3",
+    "goal": "Request a nominal interval of 50 ms at 60 Hz.",
+    "hint": "A single refresh lasts one sixtieth of a second. Count how many fit in 0.05 seconds.",
+    "why": "Three refresh periods span 3 ÷ 60 seconds, or 50 ms. Actual frame timing can still differ from the requested interval."
+  },
+  "addressing": {
+    "answer": "1",
+    "goal": "Select the string that fails IPv4 parsing because one field is too large.",
+    "hint": "A decimal octet can hold only values from 0 through 255. Inspect the last field of each sample.",
+    "why": "Sample 1 ends in 256. That value needs more than one octet, so no successful four-byte address is available."
+  },
+  "time": {
+    "answer": "86399",
+    "goal": "Display the last whole second of 1 January 2025 in the UTC sample.",
+    "hint": "One complete day is 24 × 60 × 60 seconds. Stop one second before the next midnight.",
+    "why": "Adding 86,399 seconds gives 23:59:59 UTC. One more second would advance the calendar date."
+  },
+  "sharing": {
+    "answer": "2",
+    "goal": "Choose the path backed by a remote folder that still fails the UNC syntax test.",
+    "hint": "A mapped drive can use the same written form as a local drive. The sample maps R to a remote folder.",
+    "why": "Index 2 begins with R and a drive separator. Its spelling hides the remote location from this syntax check."
+  },
+  "web": {
+    "answer": "2",
+    "goal": "Obtain the HTTP status for temporary unavailability from a successful query.",
+    "hint": "Distinguish receiving readable headers from whether the service could satisfy the page request.",
+    "why": "Sample 2 returns 503. Reading the status succeeds even though the service was unavailable."
+  },
+  "transfers": {
+    "answer": "1",
+    "goal": "Find a job that has transferred 2 MiB but cannot display a percentage.",
+    "hint": "Two jobs report 2 MiB transferred. Choose the one with an unknown total.",
+    "why": "Index 1 reports an unknown total. Show the byte count and wait for a usable denominator before computing a percentage."
+  },
+  "handles": {
+    "answer": "1",
+    "goal": "Find the reference to event A that could be inherited at an ordinary child launch.",
+    "hint": "Choose the other reference to A. Look for the inheritance flag in the result word.",
+    "why": "Index 1 has the inheritance bit. A parent would also have to allow inheritance when creating its child."
+  },
+  "mutexes": {
+    "answer": "1",
+    "goal": "Make one successful release while keeping worker A in control of the mutex.",
+    "hint": "Look for a starting state with more than one acquisition by A.",
+    "why": "Index 1 starts with two acquisitions. The call balances only the inner one, leaving one outstanding for A."
+  },
+  "critical": {
+    "answer": "2",
+    "goal": "Get immediate entry with two outstanding leaves for worker A.",
+    "hint": "Select the section where A already has an entry to balance.",
+    "why": "Index 2 is owned once by the caller. The successful attempt adds a second entry and a second required leave."
+  },
+  "tls": {
+    "answer": "1",
+    "goal": "Get a null result that still confirms a successful TLS lookup.",
+    "hint": "Select the slot that worker A has never populated. Look for ERROR_SUCCESS.",
+    "why": "Choice 1 reads a valid slot that is still zero. The saved last-error code confirms the successful read."
+  },
+  "timers": {
+    "answer": "500",
+    "goal": "Arm the one-shot timer for half a second, using a relative due time of −5000000 units.",
+    "hint": "The editable input is in milliseconds. Divide the magnitude of the requested units by 10,000.",
+    "why": "At 500 milliseconds the signed product is −5000000. The independent zero period keeps this a one-shot request."
+  },
+  "clusters": {
+    "answer": "32",
+    "goal": "Represent exactly 128 KiB with clusters from this volume.",
+    "hint": "One cluster holds 4 KiB. Divide the requested KiB count by that capacity.",
+    "why": "Thirty-two clusters times 4 KiB per cluster gives 128 KiB, or 131,072 bytes."
+  },
+  "metadata": {
+    "answer": "1",
+    "goal": "Find the entry whose size would be understated by exactly 4 GiB if the high field were ignored.",
+    "hint": "Look for a file whose upper word is one and whose lower word is small.",
+    "why": "Index 1 has a high word of one. Ignoring it loses 2 to the power of 32 bytes, leaving only the seven low bytes."
+  },
+  "sparse": {
+    "answer": "2",
+    "goal": "Choose a 16 MiB file for which the simulated storage query returns zero bytes.",
+    "hint": "Look for an example with no allocated ranges. Its logical length can still be nonzero.",
+    "why": "Index 2 represents four unallocated ranges. The model counts zero data blocks while preserving the full logical length."
+  },
+  "file-times": {
+    "answer": "2",
+    "goal": "Make the ordering result positive while keeping the second argument at noon.",
+    "hint": "The first value must be later than the reference on this day.",
+    "why": "Index 2 selects 12:05. CompareFileTime returns 1 because the first time comes later than noon."
+  },
+  "vss": {
+    "answer": "2",
+    "goal": "Find a surviving copy whose stored count is greater than the number of members shown now.",
+    "hint": "Compare each set’s original count with the current list underneath it.",
+    "why": "Copy D is the surviving member of a two-volume set. Its record still reports two even though only D remains in the example inventory."
+  },
+  "interfaces": {
+    "answer": "2",
+    "goal": "Make a valid interface request that returns no new reference.",
+    "hint": "Ask for the capability absent from this preview-only object.",
+    "why": "The IExport query reports E_NOINTERFACE. This client retains its original reference and has no new one to release."
+  },
+  "streams": {
+    "answer": "6",
+    "goal": "Request the smallest number of bytes that produces S_FALSE and still returns the whole word.",
+    "hint": "An exact request of five succeeds with S_OK. Increase it by one.",
+    "why": "A request for six reaches the end after five bytes. This stream returns S_FALSE and reports five useful bytes."
+  },
+  "bstr": {
+    "answer": "3",
+    "goal": "Make a BSTR that retains B after the embedded null and reports a length of three.",
+    "hint": "The second position contains the null itself. Include the third position as well.",
+    "why": "The explicit count of three keeps the letter after the zero. The six data bytes exclude the extra terminator."
+  },
+  "arrays": {
+    "answer": "6",
+    "goal": "Read the second element of the prepared array and obtain 24.",
+    "hint": "Add one to the declared lower bound to select the second position.",
+    "why": "Index 6 is one past the lower bound of 5. It contains the second value, 24."
+  },
+  "async": {
+    "answer": "3",
+    "goal": "Make a successful status request that describes a failed operation.",
+    "hint": "Find the saved operation in the Error state. Its getter can still succeed.",
+    "why": "Index 3 has an S_OK getter result and an Error operation state. The two results answer different questions."
+  },
+  "wdf": {
+    "answer": "1",
+    "goal": "Choose a queue with no requests waiting but one request still in the driver’s hands.",
+    "hint": "Compare the two snapshots with an empty waiting queue. Look for a positive delivered count.",
+    "why": "The dispatched snapshot has zero queued requests and one delivered request. That request is still unfinished."
+  },
+  "usb": {
+    "answer": "2",
+    "goal": "Find the alternate descriptor with three nondefault endpoints on interface 2.",
+    "hint": "The first descriptor describes no extra endpoints. Try the last setting on this interface.",
+    "why": "Setting 2 reports three data endpoints. The interface number also happens to be 2, but it is a separate field."
+  },
+  "pipes": {
+    "answer": "1",
+    "goal": "Find the bulk pipe whose direction carries bytes from the host to the tablet.",
+    "hint": "Look for OUT. Its pipe ID has the high bit clear.",
+    "why": "The second entry has index 1 and ID 0x02. This OUT pipe can carry bulk data to the device."
+  },
+  "hid": {
+    "answer": "1",
+    "goal": "Choose the collection with exactly four bytes available after its input report ID.",
+    "hint": "Add one byte to the desired space when looking at the total input length.",
+    "why": "The slider collection reports a maximum length of five bytes. One byte is already allocated to the report ID."
+  },
+  "direct3d": {
+    "answer": "1",
+    "goal": "Find a device that supports the detail path while falling below the rich path’s requirement.",
+    "hint": "The application requires at least 10_0 for detail and 11_0 for rich rendering.",
+    "why": "The second device reports 10_1. It includes the capabilities needed for detail and leaves the rich path unavailable."
+  },
+  "dialogs": {
+    "answer": "1",
+    "goal": "Recover the image filter from zero-based position one using the dialog’s returned value.",
+    "hint": "Look for the filter with one-based position two.",
+    "why": "The second snapshot returns 2. Subtract one to access Images at position 1 in the program’s array."
+  },
+  "clipboard": {
+    "answer": "1",
+    "goal": "Find a format that is available through conversion even though the producer supplied only Unicode text.",
+    "hint": "Look for a second text representation. A list of files would require a different source.",
+    "why": "The ANSI request selects CF_TEXT. Windows can synthesize this format from the Unicode text in the exercise."
+  },
+  "drag": {
+    "answer": "2",
+    "goal": "Get a successful callback that refuses the proposed action.",
+    "hint": "Choose the combination that normally proposes a link. This source allows only copying and moving.",
+    "why": "Ctrl plus Shift requests a link. The target cannot choose that effect and returns NONE under this policy. The callback itself succeeds."
+  },
+  "taskbar": {
+    "answer": "30",
+    "goal": "Show precisely three quarters of the task completed.",
+    "hint": "There are forty tiles. Count three groups of ten to reach the target fraction.",
+    "why": "Thirty divided by forty is 0.75. The call uses counts of work, and the display shows 75 percent."
+  },
+  "toast": {
+    "answer": "2",
+    "goal": "Make the property report a user-level block even though an app-level block also applies.",
+    "hint": "Select the profile with both app and user restrictions and no Group Policy restriction.",
+    "why": "The third profile reports DisabledForUser. The application preference still exists but has lower precedence in this property."
+  },
+  "normalization": {
+    "answer": "1",
+    "goal": "Retain the separate A and combining diaeresis with a two-unit result.",
+    "hint": "Choose the canonical form that expands an accented letter into its parts.",
+    "why": "Form D preserves the supplied sequence U+0041 U+0308. This result has two UTF-16 units even when rendered as one letter."
+  },
+  "ordinal": {
+    "answer": "1",
+    "goal": "Make the case-sensitive query return the successful equality code of two.",
+    "hint": "Choose the same single precomposed unit as the reference.",
+    "why": "Choice 1 starts and ends with U+00C4, matching the reference exactly. The decomposed spelling looks similar but begins with U+0041."
+  },
+  "formatting": {
+    "answer": "2",
+    "goal": "Find the format for 1234.5 that fits an eight-unit buffer including its terminator.",
+    "hint": "Look for a pattern without a grouping separator. Keep both fractional digits.",
+    "why": "The ungrouped form 1234.50 contains seven visible characters. Its terminating null occupies the eighth unit."
+  },
+  "time-zones": {
+    "answer": "2",
+    "goal": "Display the event at exactly 06:00 on 1 January using a half-hour offset.",
+    "hint": "To move the local clock forward, choose a negative Windows bias. A gain of 330 minutes reaches 06:00.",
+    "why": "Index 2 applies a bias of −330 minutes. Subtracting it adds five and a half hours to the UTC reading."
+  },
+  "resources": {
+    "answer": "9",
+    "goal": "Use the smallest capacity that keeps the full label and leaves no spare units.",
+    "hint": "Count the letters in Settings and then reserve one additional position.",
+    "why": "Nine positions hold the eight characters and one terminating null. The function reports eight copied characters."
+  },
+  "msi": {
+    "answer": "1",
+    "goal": "Identify the capability advertised for possible installation on demand.",
+    "hint": "Find the entry whose state is neither a complete local install nor a known absent feature.",
+    "why": "The Templates entry reports INSTALLSTATE_ADVERTISED. That describes its published availability without claiming the files are already local."
+  },
+  "servicing": {
+    "answer": "1",
+    "goal": "Obtain a valid Windows feature record whose installation is still pending.",
+    "hint": "Find the state with further processing remaining. Removed and installed describe other conditions.",
+    "why": "Viewer has DismStateInstallPending. The query succeeded and returned information about an unfinished operation."
+  },
+  "update-results": {
+    "answer": "2",
+    "goal": "Find an operation that needs attention even though the restart property is false.",
+    "hint": "Look for a result containing errors. The independent restart flag can still be false.",
+    "why": "The partial result has orcSucceededWithErrors. A negative restart flag cannot establish that all members succeeded."
+  },
+  "service-recovery": {
+    "answer": "4",
+    "goal": "Find the first failure that repeats the final entry instead of selecting it for the first time.",
+    "hint": "There are three entries. Look one failure beyond the last new choice.",
+    "why": "Failure 4 is the first count beyond the three entries. It repeats the no-action policy chosen on failure 3."
+  },
+  "app-recovery": {
+    "answer": "1",
+    "goal": "Stop this recovery before the next unit of work even though the progress call succeeded.",
+    "hint": "Look for an explicit cancellation request among the incomplete snapshots.",
+    "why": "The canceled checkpoint reports S_OK and a true cancellation flag. The program should honor the request and avoid reporting a complete save."
+  },
+  "virtual-disks": {
+    "answer": "1",
+    "goal": "Choose the disk with the same virtual size as A but three times its physical allocation.",
+    "hint": "Keep 64 GiB of virtual capacity and look for 36 GiB of physical storage.",
+    "why": "Disk B supplies the same virtual capacity as A with 36 GiB reported physically, three times A’s 12 GiB."
+  },
+  "virtual-switch": {
+    "answer": "1",
+    "goal": "Select the topology with two guest adapters and a host adapter but no physical uplink.",
+    "hint": "The private model leaves out the host. The external model adds a physical connection.",
+    "why": "The internal example contains VM A, VM B and a management port on one host. No physical network adapter is attached."
+  },
+  "containers": {
+    "answer": "1",
+    "goal": "Keep container A on the host kernel while giving B a kernel of its own.",
+    "hint": "Choose the layout with just one utility VM. Remember that the host also counts.",
+    "why": "Mixed places B in a utility VM and leaves A using the host kernel. Two distinct kernels serve the diagram."
+  },
+  "remote-desktop": {
+    "answer": "2",
+    "goal": "Return the width of the complete illustrated desktop in pixels.",
+    "hint": "Choose the metric that encloses both displays rather than the one for the primary display.",
+    "why": "The virtual screen spans two adjacent 1,280-pixel displays. SM_CXVIRTUALSCREEN therefore reports 2,560."
+  },
+  "failover": {
+    "answer": "1",
+    "goal": "Find the group that remains partly online without any failure or pending transition.",
+    "hint": "Look for an online member alongside one that is simply offline.",
+    "why": "The mixed snapshot has one online member and one offline member. With neither pending nor failed, it reports ClusterGroupPartialOnline."
+  },
+  "deferred": {
+    "answer": "1",
+    "goal": "Leave exactly one pending entry without adding one during this call.",
+    "hint": "The object must already be present before insertion is attempted.",
+    "why": "A pending object causes the call to return FALSE. Its existing entry remains queued."
+  },
+  "irql": {
+    "answer": "2",
+    "goal": "Select the only captured callback that enters at PASSIVE_LEVEL.",
+    "hint": "Follow the work item to the thread that takes it from the system queue.",
+    "why": "The system worker invokes the driver’s work item callback at PASSIVE_LEVEL."
+  },
+  "alertable": {
+    "answer": "0",
+    "goal": "Make this wait return zero while leaving the completed read’s callback pending.",
+    "hint": "Choose the wait that excludes ordinary APC delivery.",
+    "why": "With the alertable flag clear, this interval expires. The issuing thread still has one callback to process."
+  },
+  "irp-stack": {
+    "answer": "1",
+    "goal": "Find a request whose major function asks the driver to transfer data to the device.",
+    "hint": "Examine the direction implied by the operation code. Receiving a request is different from receiving its data.",
+    "why": "The write request carries IRP_MJ_WRITE. It asks for data to travel toward the device."
+  },
+  "io-buffers": {
+    "answer": "4113",
+    "goal": "Find the shortest range in this model that touches three pages.",
+    "hint": "Take the 16 bytes left on the first page, one entire page, then one more byte.",
+    "why": "Sixteen plus 4,096 fills exactly two pages from the given start. Byte 4,113 is the first to enter the third page."
+  },
+  "groups": {
+    "answer": "2",
+    "goal": "Return the combined number of active logical processors on this two-group machine.",
+    "hint": "Choose the entry that stores the special all-groups constant.",
+    "why": "The combined count covers 64 plus 32 active logical processors, giving 96."
+  },
+  "cache-topology": {
+    "answer": "1",
+    "goal": "Return two records that place two logical processors together in each record.",
+    "hint": "Each pair in this sample shares one execution core.",
+    "why": "The core relationship produces one record for each of two cores, with two logical processors per core."
+  },
+  "physical-memory": {
+    "answer": "2049",
+    "goal": "Choose a plan exactly one MiB larger than the observed amount of available physical memory.",
+    "hint": "Express two GiB in MiB before adding one.",
+    "why": "The snapshot has 2,048 MiB available. A 2,049 MiB plan exceeds that amount by 1,048,576 bytes."
+  },
+  "working-set": {
+    "answer": "2",
+    "goal": "Find the moment when current residency is 32 MiB below its peak while private commitment remains at 96 MiB.",
+    "hint": "Subtract the current working set from the peak in each capture.",
+    "why": "After trimming, the current value is 48 MiB and the peak is 80 MiB. The private counter remains at 96 MiB."
+  },
+  "kernel-pools": {
+    "answer": "1",
+    "goal": "Select the pool that remains resident and accounts for one third of this combined pool amount.",
+    "hint": "Find the smaller of the two individual pool fields and check its residency rule.",
+    "why": "The nonpaged pool contains 32,768 of the 98,304 pool pages. At the recorded page size it accounts for 128 MiB."
+  },
+  "directory-names": {
+    "answer": "1",
+    "goal": "Find the original print queue after its parent changes.",
+    "hint": "Look for the same identifier with a different unit name.",
+    "why": "The Studio entry still carries A. The second Design entry has B even though it occupies the original location."
+  },
+  "directory-values": {
+    "answer": "2",
+    "goal": "Return both of the paper sizes advertised by the example queue.",
+    "hint": "Choose the property that permits several text values and has two in this cache.",
+    "why": "The media property contains A4 and A3. Both belong to this one directory entry."
+  },
+  "catalog-replicas": {
+    "answer": "1",
+    "goal": "Find the populated field missing from the remote partial replica.",
+    "hint": "The queue’s common name and identifier are present. Think about the list of printable sizes.",
+    "why": "The media attribute has two stored values at home, but its membership flag in this example is false."
+  },
+  "ad-sites": {
+    "answer": "1",
+    "goal": "Choose the link with twice the cost of Studio and half the cost of Archive.",
+    "hint": "The example values are 25, 50 and 100. Choose the branch with the middle cost.",
+    "why": "Gallery has relative cost 50. This comparison does not measure the time taken by any transfer."
+  },
+  "ad-replication": {
+    "answer": "1",
+    "goal": "Find the interval that gives twice as many possible starts as the 30-minute reference.",
+    "hint": "The allowed time stays fixed at 120 minutes. Halve the spacing between starts.",
+    "why": "At 15 minutes the teaching clock fits eight starts, four during each hour."
+  },
+  "wpf-trees": {
+    "answer": "1",
+    "goal": "Find the reference that returns exactly one child supplied by the template.",
+    "hint": "The panel contains two elements and the rectangle is a leaf. Inspect the other visual.",
+    "why": "The button exposes its Border as one immediate visual child. The presenter sits inside the Border."
+  },
+  "wpf-layout": {
+    "answer": "2",
+    "goal": "Find the element with 12 units of inset on both sides and a width of 216.",
+    "hint": "Subtract the two equal margins from the 240 unit slot. Pick the element whose layout keeps those gaps.",
+    "why": "The last child stretches across the remaining 216 DIPs. The column still allocates 240 DIPs to its row."
+  },
+  "wpf-events": {
+    "answer": "2",
+    "goal": "Inspect the listener at the root and confirm the request still originated on Save.",
+    "hint": "The event bubbles outward. Select the last recorded callback to reach the root.",
+    "why": "The window is the final sender in this route. OriginalSource still names the Save button."
+  },
+  "forms": {
+    "answer": "2",
+    "goal": "Find the worker scenario that returns false without identifying a handle owner.",
+    "hint": "Look for the snapshot captured before the form creates any handle.",
+    "why": "An empty handle search returns false. Waiting for the interface thread to complete initialization protects the control’s ownership."
+  },
+  "winui": {
+    "answer": "2",
+    "goal": "Find the configuration that displays Ready after the notification and stores Sent after the edit.",
+    "hint": "You need a mode that accepts changes in both directions and a writable source.",
+    "why": "TwoWay propagates the notified source value and later allows the committed edit to update the source."
+  },
+  "mix-format": {
+    "answer": "2",
+    "goal": "Find the mix that needs 24 bytes at each instant and 2880 bytes for the packet.",
+    "hint": "Divide 24 by the four bytes in one sample container. Choose that number of channels.",
+    "why": "Six containers share each frame. At 120 frames, the packet occupies 2880 bytes."
+  },
+  "capture-packets": {
+    "answer": "2",
+    "goal": "Find the 168-frame queue that offers only 48 frames on its next read.",
+    "hint": "The smaller packet must be at the front of the queue.",
+    "why": "The size query reports 48 frames. Another 120 are waiting, which this query alone does not report."
+  },
+  "audio-sessions": {
+    "answer": "1",
+    "goal": "Find the moment when both streams still exist but neither is running.",
+    "hint": "Stop Preview without releasing either stream.",
+    "why": "A stopped pair leaves the session inactive. Releasing the two streams would make it expire."
+  },
+  "image-stride": {
+    "answer": "16",
+    "goal": "Put the first byte of the bottom row at offset 32 without changing the image dimensions.",
+    "hint": "The bottom row starts two strides after the top. Divide the target offset by two.",
+    "why": "A stride of 16 provides seven bytes between successive nine-byte rows. The last row starts at twice that stride."
+  },
+  "media-time": {
+    "answer": "2",
+    "goal": "Identify the sample with a known duration that cannot be placed using its own timestamp.",
+    "hint": "Look for a missing time status rather than a successful count of zero.",
+    "why": "The missing timestamp leaves the frame unplaced. A valid zero would put it at the beginning."
+  },
+  "pipe-messages": {
+    "answer": "8",
+    "goal": "Finish the entire first message in one call with three requested bytes unused.",
+    "hint": "HELLO occupies five bytes. The next record must wait for another read.",
+    "why": "A limit of eight is larger than the message. The read returns exactly five bytes, leaving three unused slots."
+  },
+  "mailslots": {
+    "answer": "2",
+    "goal": "Choose the box where the next size and the total count display the same numeral in different units.",
+    "hint": "The next note in one box is two bytes long and another note follows it.",
+    "why": "The first message needs two bytes and there are two messages. The seven-byte second message is outside the next-size field."
+  },
+  "copy-data": {
+    "answer": "2",
+    "goal": "Deliver the full six bytes with an unfamiliar tag so the receiver declines the message.",
+    "hint": "Look for the six-byte record that does not use tag 7.",
+    "why": "The example recognizes only tag 7. Tag 8 keeps the expected length but changes the record’s meaning."
+  },
+  "rpc-contracts": {
+    "answer": "2",
+    "goal": "Find the specification with the same version as Palette 1.0 and a different UUID.",
+    "hint": "Look for the other interface name while keeping both numbers unchanged.",
+    "why": "Layout has version 1.0 and a distinct UUID. Matching versions alone cannot establish a matching contract."
+  },
+  "rpc-binding": {
+    "answer": "1",
+    "goal": "Compose the local string for the fictional layout service.",
+    "hint": "Keep ncalrpc and choose the name that ends in Layout.",
+    "why": "The endpoint changes to AtlasLayout. The resulting text still refers to a local destination. No service is contacted."
+  },
+  "print-options": {
+    "answer": "2",
+    "goal": "Find the list with one entry that describes the form currently available for use.",
+    "hint": "The driver can support several forms that are not currently ready. Try the third selector.",
+    "why": "DC_MEDIAREADY counts the single ready form. The count excludes the other supported forms and ignores how many sheets remain."
+  },
+  "print-area": {
+    "answer": "2",
+    "goal": "Request the printable width of 4800 pixels without counting the margins.",
+    "hint": "Choose the metric for the horizontal output resolution of this printer context.",
+    "why": "HORZRES counts printable pixels. Physical width also includes the 300 device units reserved for the margins."
+  },
+  "print-document": {
+    "answer": "2",
+    "goal": "Choose the run in which the caller must stop before the first page.",
+    "hint": "Look for a return value that cannot serve as a positive job identifier.",
+    "why": "Draft returns zero. The simulated caller has no open print job from this attempt, so it skips the page sequence."
+  },
+  "printer-state": {
+    "answer": "1",
+    "goal": "Find the printer snapshot with a nonempty queue and a paused device.",
+    "hint": "The example uses a separate state flag for a paused printer. Its queue contains a single job.",
+    "why": "Labels has a paused flag and one queued job. The printing and offline examples illustrate different combinations."
+  },
+  "queue-window": {
+    "answer": "3",
+    "goal": "Return only the final job while keeping the request size at two.",
+    "hint": "The last of the four positions has index three because the first index is zero.",
+    "why": "The range begins at position three with only job 104 remaining. The output count is one even though two records would have fit."
+  },
+  "sleep-models": {
+    "answer": "2",
+    "goal": "Find a profile with S3 support and neither S4 support nor a hibernation file.",
+    "hint": "Compare the two profiles that report traditional sleep, then inspect both hibernation flags.",
+    "why": "Kiosk reports SystemS3 alone among the four flags in this example. It still has a sleep model even though S4 is absent."
+  },
+  "power-plans": {
+    "answer": "1",
+    "goal": "Select the enumerated plan whose identifier matches the active GUID B.",
+    "hint": "The example lists Desk first and Travel second. Positions start at zero.",
+    "why": "Index one yields B for Travel. Equality of the scheme identifiers establishes the match."
+  },
+  "display-idle": {
+    "answer": "2",
+    "goal": "Find a successful read whose stored timeout disables automatic display power-off.",
+    "hint": "Look for the plan with a zero output value. Every example already has a zero success code.",
+    "why": "Projector stores zero for this setting. The display timeout is disabled even though other events can still turn the display off."
+  },
+  "idle-requests": {
+    "answer": "1",
+    "goal": "Release the display request while preserving both system counts.",
+    "hint": "Pick the request whose type refers to the display. The system counts are independent.",
+    "why": "Clearing the display type decrements one to zero. Both successful system sets still need to be balanced."
+  },
+  "power-events": {
+    "answer": "1",
+    "goal": "Choose the registration whose later DWORD value of 2 reports a dim screen.",
+    "hint": "The console display setting and the source setting both use the number two. Read the selected GUID.",
+    "why": "The display GUID gives 2 the meaning PowerMonitorDim. A separate source event uses the same number for a short-term source."
+  },
+  "winsock-version": {
+    "answer": "1",
+    "goal": "Negotiate version 2.1 while keeping the implementation ceiling at 2.2.",
+    "hint": "Look for a high byte of 01 and a low byte of 02 in the supplied words.",
+    "why": "The second word is 0x0102. Startup selects 2.1 and reports that the same implementation can also support 2.2."
+  },
+  "network-order": {
+    "answer": "257",
+    "goal": "Find the smallest positive port whose two bytes are identical in both views.",
+    "hint": "The smallest nonzero byte pair with matching values is 01 01 in hexadecimal.",
+    "why": "The high byte contributes 256 and the low byte contributes 1. Together they give 257 in either byte order."
+  },
+  "format-address": {
+    "answer": "1",
+    "goal": "Select the sixteen-byte input that yields the string 2001:db8::7.",
+    "hint": "Choose the only sample that pairs AF_INET6 with its binary input.",
+    "why": "The second sample contains eight 16-bit groups. Five zero groups become a single double colon in the chosen display format."
+  },
+  "stream-reads": {
+    "answer": "2",
+    "goal": "Find the case where the stream remains open but an immediate read would block.",
+    "hint": "Select the prepared stream with no ready data and nonblocking mode enabled.",
+    "why": "The third stream produces SOCKET_ERROR with WSAEWOULDBLOCK. This result calls for waiting, while a drained graceful close reports zero."
+  },
+  "url-parts": {
+    "answer": "2",
+    "goal": "Find the URL with path /index and port 8080, then identify its query.",
+    "hint": "Look for the URL with docs.test in the host field.",
+    "why": "The third URL uses the explicit port 8080. The caller receives /index as the path and ?page=4 as extra information."
+  },
+  "registry-views": {
+    "answer": "2",
+    "goal": "Open the view that contains the Wide layout from a 32-bit process.",
+    "hint": "The selected key is redirected. Choose the explicit flag that overrides the 32-bit default.",
+    "why": "The third mask adds KEY_WOW64_64KEY. A later query through this handle will use the prepared 64-bit view."
+  },
+  "registry-info": {
+    "answer": "1",
+    "goal": "Find the key with one value, a four-character name and ten bytes of data.",
+    "hint": "Look at the child key whose single setting describes the editor font.",
+    "why": "Editor contains only Font. Its stored text Mono occupies four wide characters and a terminating zero."
+  },
+  "registry-enumeration": {
+    "answer": "2",
+    "goal": "Reach the normal end of the two-value collection without treating it as a size error.",
+    "hint": "Enumeration starts at zero. Move one position beyond the second entry.",
+    "why": "Index two is the first unavailable position. ERROR_NO_MORE_ITEMS is the expected end status for this pass."
+  },
+  "settings-text": {
+    "answer": "2",
+    "goal": "Produce a successful expansion whose output still contains a percent-delimited name.",
+    "hint": "Use the reference missing from this process’s environment.",
+    "why": "The third template contains %UNKNOWN%. Its reference remains in the text, making fifteen visible characters and one terminating zero."
+  },
+  "settings-notify": {
+    "answer": "2",
+    "goal": "Ignore both value edits and signal when the Layout subkey appears.",
+    "hint": "Use the filter for subkey names on the parent.",
+    "why": "The third watch selects REG_NOTIFY_CHANGE_NAME. The application receives a signal on the creation of Layout."
+  },
+  "full-path": {
+    "answer": "1",
+    "goal": "Resolve the map in the Art folder one level above Notes.",
+    "hint": "Choose the name that starts with a parent-directory segment.",
+    "why": "The two dots move from Notes to Lab. The remaining components append Art and then map.png."
+  },
+  "combine-path": {
+    "answer": "1",
+    "goal": "Place a.png inside Art at the root of drive C, outside both Lab and Maps.",
+    "hint": "Keep the drive from the base while discarding its directory names.",
+    "why": "The second fragment starts with a single separator. The result takes the root from C and the remaining path from that fragment."
+  },
+  "volume-path": {
+    "answer": "2",
+    "goal": "Reach the Tiles volume through both mounted folders.",
+    "hint": "Find the file with the extra directory after the Art mount.",
+    "why": "The tile crosses Art and then Tiles. The returned root keeps both mounted folders and ends just before the file name."
+  },
+  "volume-guid": {
+    "answer": "2",
+    "goal": "Reach the same example GUID name as D through a folder under C.",
+    "hint": "Choose the route that begins on System and crosses into Art.",
+    "why": "The folder and drive root are associated with one Art volume. Both successful calls return the same prepared name."
+  },
+  "volume-aliases": {
+    "answer": "17",
+    "goal": "Receive the complete list of both access paths including every terminator.",
+    "hint": "Budget one null per path and one more for the list.",
+    "why": "The fourteen visible characters need three nulls. With seventeen slots the copy succeeds and the length includes all three."
+  },
+  "assembly-names": {
+    "answer": "2",
+    "goal": "Choose the Maps record whose build number is 9 and revision is 0.",
+    "hint": "Look at the updated library’s last two fields.",
+    "why": "The updated record carries version 2.4.9.0. Its first two fields still match the earlier library."
+  },
+  "load-contexts": {
+    "answer": "2",
+    "goal": "Identify the context containing Maps version 2.4.9.0.",
+    "hint": "The Print module is using the updated copy.",
+    "why": "The third assembly belongs to the Print context. The simple name alone would match the Preview library as well."
+  },
+  "object-generations": {
+    "answer": "1",
+    "goal": "Find the object a generation 0 collection skips but a generation 1 collection covers.",
+    "hint": "Choose the survivor between the young brush and the oldest palette.",
+    "why": "The page is in generation 1. A collection of generation 1 also covers younger objects."
+  },
+  "gc-counts": {
+    "answer": "2",
+    "goal": "Find the generation visited only by the final event.",
+    "hint": "Choose the oldest group in this history.",
+    "why": "Only the final collection reaches generation 2. It also covers 0 and 1, so every counter advances on that event."
+  },
+  "thread-bytes": {
+    "answer": "2",
+    "goal": "Measure just the final 192-byte batch, none of which remains reachable.",
+    "hint": "Use the checkpoint closest to 2048 bytes.",
+    "why": "Subtracting the last saved reading of 1856 from the final 2048 gives 192. The loss of the last reference does not undo the allocation."
+  },
+  "automation-properties": {
+    "answer": "1",
+    "goal": "Find the programmatic identifier saveAction for the button.",
+    "hint": "Choose the string used to distinguish sibling elements across interface languages.",
+    "why": "AutomationId returns saveAction in the prepared element. Name supplies the displayed label instead."
+  },
+  "automation-patterns": {
+    "answer": "2",
+    "goal": "Obtain the pattern for a control that reports a numeric position between limits.",
+    "hint": "Look for the progress bar in the settings panel.",
+    "why": "The progress bar exposes RangeValue in this example. Reading the actual number is a separate call."
+  },
+  "toggle-states": {
+    "answer": "2",
+    "goal": "Read an Indeterminate value while leaving the summary control enabled.",
+    "hint": "Choose the snapshot where only one layer has labels.",
+    "why": "The mixed snapshot reports the enumeration value 2 and the separate enabled property remains true."
+  },
+  "selection-state": {
+    "answer": "1",
+    "goal": "Find the row that is absent even though the list has two selected layers.",
+    "hint": "The selected rows sit on either side of the requested item.",
+    "why": "Water is the middle item. Its own selection state is false while the container still reports Roads and Parks."
+  },
+  "range-state": {
+    "answer": "1",
+    "goal": "Find the point one quarter of the way from 20 to 80.",
+    "hint": "Add a quarter of the sixty-unit span to the lower limit.",
+    "why": "The working bar reports 35. Subtracting 20 gives an offset of 15, which is a quarter of 60."
+  },
+  "disk-layout": {
+    "answer": "1",
+    "goal": "Find the layout with four positions and two occupied entries.",
+    "hint": "Look for the sample with unused MBR slots.",
+    "why": "The MBR example has a four-entry array and two type-zero positions."
+  },
+  "gpt-partitions": {
+    "answer": "2",
+    "goal": "Select the larger basic data partition and identify its individual ID.",
+    "hint": "Compare the second and third records. One contains twice as many bytes.",
+    "why": "The 64 GiB partition has the same type as B and its own ID C."
+  },
+  "volume-extents": {
+    "answer": "2",
+    "goal": "Find the complete two-record response for volume B.",
+    "hint": "The one-record buffer reveals a count but cannot hold the full list.",
+    "why": "The retry has room for both entries. Their illustrated lengths sum to 128 MiB."
+  },
+  "disk-length": {
+    "answer": "1",
+    "goal": "Choose the storage handle with a recorded length of 3 GiB.",
+    "hint": "Multiply three by 1,073,741,824 and look for that byte count.",
+    "why": "The partition handle returns 3,221,225,472 bytes. The buffer supplied for the record stays the same."
+  },
+  "sector-sizes": {
+    "answer": "1",
+    "goal": "Find the recording where eight logical sectors span one physical unit.",
+    "hint": "Look for the record that keeps the smaller addressing unit and reports larger physical sectors.",
+    "why": "The emulated 512-byte record reports 4096 bytes for physical atomicity. Dividing 4096 by 512 gives eight."
+  },
+  "event-channels": {
+    "answer": "2",
+    "goal": "Read the string that names the channel’s defining provider.",
+    "hint": "Use the owning-publisher property instead of the channel type.",
+    "why": "The third property returns the string Atlas.Paint. The channel itself is named Atlas.Paint/Operational."
+  },
+  "event-publisher": {
+    "answer": "1",
+    "goal": "Select the property whose returned path ends in PaintText.dll.",
+    "hint": "Look for the field devoted to message resources.",
+    "why": "The message file path selects PaintText.dll. The general resource path in this recording ends in PaintData.dll."
+  },
+  "event-batches": {
+    "answer": "2",
+    "goal": "Retrieve A and B together and leave C for the next call.",
+    "hint": "Offer fewer positions than the result count, but more than one.",
+    "why": "With a two-handle limit, the first call returns two records and the next successful batch contains one."
+  },
+  "event-fields": {
+    "answer": "1",
+    "goal": "Select the provider name first and event ID 42 second.",
+    "hint": "The two-value context that begins with the channel omits EventID.",
+    "why": "The provider-and-ID context returns the name at position one and the event number at position two."
+  },
+  "event-messages": {
+    "answer": "2",
+    "goal": "Ask for the provider display label Atlas Paint.",
+    "hint": "Choose the selector associated with the provider rather than the event sentence or level.",
+    "why": "The provider flag returns the localized display string. The identifier inside the structured record remains Atlas.Paint."
+  },
+  "screen-bounds": {
+    "answer": "2",
+    "goal": "Return the width spanning B and A, including the distance to the left of the origin.",
+    "hint": "Look for a dimension rather than a signed position.",
+    "why": "The width selector measures 1600 − (−1280), so it produces 2880 pixels."
+  },
+  "client-point": {
+    "answer": "2",
+    "goal": "Translate a point into a positive desktop x position while keeping desktop y at 340.",
+    "hint": "Move more than 240 pixels right of this client origin.",
+    "why": "The last entry starts at (260, 40). Adding (−240, 300) gives (20, 340), inside the primary display."
+  },
+  "point-monitor": {
+    "answer": "2",
+    "goal": "Select the display nearest to the point in the gap, even though it is not the primary display.",
+    "hint": "The requested fallback should use distance to a display.",
+    "why": "The nearest policy chooses B because the gap to B is 60 pixels, smaller than the 80-pixel gap to A."
+  },
+  "window-coverage": {
+    "answer": "1",
+    "goal": "Choose the placement with 56000 square pixels on the upper display.",
+    "hint": "Use a window whose top edge is above the origin and whose bottom is below it.",
+    "why": "The 400-pixel width overlaps C for 140 vertical pixels, giving C 56000 square pixels."
+  },
+  "monitor-workspace": {
+    "answer": "1",
+    "goal": "Find a work area 48 pixels narrower than the selected display.",
+    "hint": "Only a reservation at a vertical edge changes the usable width here.",
+    "why": "B’s left reservation reduces its usable width from 1280 to 1232. Its right and bottom edges remain unchanged."
+  },
+  "command-arguments": {
+    "answer": "1",
+    "goal": "Return exactly two entries with deep blue together in the second entry.",
+    "hint": "Use the string with paired quotes around the color name.",
+    "why": "The opening quote changes how this parser treats the internal space. The program name and the complete phrase occupy two entries."
+  },
+  "standard-streams": {
+    "answer": "1",
+    "goal": "Obtain the handle that leads to a local pipe in this process.",
+    "hint": "The example redirects ordinary output and leaves error messages on the console.",
+    "why": "The second array element selects standard output. Its association is the pipe in the supplied layout."
+  },
+  "console-peek": {
+    "answer": "6",
+    "goal": "Copy every available event while leaving all four queued.",
+    "hint": "The array can hold more records than the input currently contains.",
+    "why": "Requesting six copies all four available records. No preview removes them from the source buffer."
+  },
+  "console-read": {
+    "answer": "2",
+    "goal": "Remove only the two keyboard records and leave the resize first in line.",
+    "hint": "The repeat count is part of one keyboard record.",
+    "why": "A capacity of two removes the key-down and key-up records. Two records remain."
+  },
+  "console-cells": {
+    "answer": "5",
+    "goal": "Read exactly GHIJK in one call across the row boundary.",
+    "hint": "Request both remaining letters on the first row and the next three on the second.",
+    "why": "Five cells are sufficient. The transition from H to I consumes no extra slot."
+  },
+  "wmi-names": {
+    "answer": "4",
+    "goal": "Select the inherited identifying property without the other two fields.",
+    "hint": "The key is declared on the base class, so a local-only request cannot return it.",
+    "why": "WBEM_FLAG_KEYS_ONLY selects Tag. The other two regular fields lack the Key qualifier."
+  },
+  "wmi-origin": {
+    "answer": "1",
+    "goal": "Find a declaration one level above the selected class.",
+    "hint": "The middle class contributes a measurement field.",
+    "why": "DelayMs belongs to Atlas_Reading, the immediate parent of Atlas_Sample."
+  },
+  "wmi-qualifiers": {
+    "answer": "2",
+    "goal": "Read the upper limit for DelayMs from the qualifier set.",
+    "hint": "Choose the qualifier that describes the largest declared value.",
+    "why": "The third name is MaxValue. It yields the integer 500 while the separate unit remains milliseconds."
+  },
+  "wmi-query": {
+    "answer": "1",
+    "goal": "Keep exactly the reading at 125 and the one above it.",
+    "hint": "Use the inclusive threshold that excludes only A.",
+    "why": "The 125 condition retains B through equality and C because its value is higher."
+  },
+  "wmi-results": {
+    "answer": "4",
+    "goal": "Return all three objects with a status indicating a short final batch.",
+    "hint": "Ask for more objects than the result set contains.",
+    "why": "A four-object request receives three with WBEM_S_FALSE. The returned count still identifies three valid entries."
+  },
+  "wsl-registration": {
+    "answer": "2",
+    "goal": "Find the name with no registration.",
+    "hint": "One of the three names has no row in the registered list.",
+    "why": "Ash has no registration in this example. A stopped Cedar still answers true."
+  },
+  "wsl-version": {
+    "answer": "1",
+    "goal": "Select a distribution without the WSL 2 guest architecture.",
+    "hint": "Look for the earlier version even if its default UID is also 1000.",
+    "why": "Cedar is configured for WSL 1. Its equal UID does not imply the same execution design as Birch."
+  },
+  "wsl-settings": {
+    "answer": "2",
+    "goal": "Change the modeled drive layout for Fir alone.",
+    "hint": "Look for an automount setting in the individual distribution file.",
+    "why": "The mount option belongs to Fir’s wsl.conf file. It has no effect on Birch or Cedar."
+  },
+  "wsl-mounts": {
+    "answer": "1",
+    "goal": "Find the profile that puts the folder under /windir/c.",
+    "hint": "The enabled profiles use different parent directories.",
+    "why": "The custom root /windir/ puts drive C at /windir/c. The folder and file names stay the same."
+  },
+  "wsl-environment": {
+    "answer": "9",
+    "goal": "Make the API report the required size without a usable string.",
+    "hint": "The exact text length leaves no room for the terminator.",
+    "why": "With nine wide slots the function reports ten required. The output buffer has undefined contents until a copy succeeds."
+  },
+  "texture-levels": {
+    "answer": "1",
+    "goal": "Select a texture with only the most detailed level.",
+    "hint": "Look for the resource that stops before a 4 by 2 level.",
+    "why": "The base-only resource has one 8 by 4 image, so its total is exactly 32 texels."
+  },
+  "sample-quality": {
+    "answer": "8",
+    "goal": "Find the request for which zero is the only ordinary quality index.",
+    "hint": "Look for a successful query that returns a count of one.",
+    "why": "The example returns one available level at eight samples. Index zero selects that single level."
+  },
+  "viewport-transform": {
+    "answer": "2",
+    "goal": "Find the viewport that moves the sample point to (200, 66).",
+    "hint": "Both origin coordinates are nonzero for this viewport.",
+    "why": "The inset adds offsets of 80 and 42 to the point within a 160 by 96 region."
+  },
+  "raster-clip": {
+    "answer": "1",
+    "goal": "Retain exactly one third of the target’s 48 covered pixels.",
+    "hint": "Use the rectangle that is four columns wide and four rows high.",
+    "why": "The inset passes sixteen of the 48 covered pixel centers. The original geometry stays in place."
+  },
+  "triangle-list": {
+    "answer": "3",
+    "goal": "Choose the two middle triangles without changing the count.",
+    "hint": "The second triangle starts at record three.",
+    "why": "Starting at three selects records three through eight. Those triples describe B and C."
+  },
+  "service-names": {
+    "answer": "2",
+    "goal": "Display the eleven-character name that starts with Print.",
+    "hint": "Look for an internal name associated with a queue.",
+    "why": "AtlasQueue maps to Print Queue. A service label need not be a mechanical transformation of its key name."
+  },
+  "service-start": {
+    "answer": "1",
+    "goal": "Find the service that can start on demand.",
+    "hint": "Look for numeric type 3 in the basic configuration.",
+    "why": "AtlasIndex is the demand-start entry. Its start mode alone says nothing about its current status."
+  },
+  "service-delay": {
+    "answer": "2",
+    "goal": "Find a true delay flag that does not put a service in the delayed group.",
+    "hint": "Change the basic mode and keep the flag on.",
+    "why": "The demand entry has a true flag, but it is outside automatic startup."
+  },
+  "service-checkpoints": {
+    "answer": "2",
+    "goal": "Report a finished startup with no progress counter outstanding.",
+    "hint": "Look for the state that no longer has a pending operation.",
+    "why": "The running report clears both the checkpoint and wait hint because this startup is complete."
+  },
+  "service-controls": {
+    "answer": "1",
+    "goal": "Find the running service that advertises both stop and pause.",
+    "hint": "The pause and continue bit has value two.",
+    "why": "The Renderer mask includes values one and two, indicating stop and pause/continue support."
+  },
+  "calendar-fields": {
+    "answer": "1",
+    "goal": "Make the conversion fail without changing the day or month.",
+    "hint": "Keep February 29 and choose a common year.",
+    "why": "The second record describes a nonexistent day in 2023, so the output cannot be read."
+  },
+  "date-patterns": {
+    "answer": "2",
+    "goal": "Find the date picture that needs 13 wide elements.",
+    "hint": "Look for the month spelled out in letters.",
+    "why": "The label 5 March 2024 uses twelve displayed positions plus a terminator."
+  },
+  "zone-years": {
+    "answer": "2025",
+    "goal": "Locate the year whose daylight transition uses the second Sunday of March.",
+    "hint": "Read month 3 and Sunday occurrence 2 together.",
+    "why": "The 2025 fictional record selects March and the second Sunday."
+  },
+  "uptime-budget": {
+    "answer": "1536",
+    "goal": "Reach the exact deadline without exceeding it by a millisecond.",
+    "hint": "Subtract the earlier full reading from the later one.",
+    "why": "The difference is 1,536 ms. The comparison includes equality in the expired branch."
+  },
+  "awake-clock": {
+    "answer": "1",
+    "goal": "Measure exactly 25 awake seconds using an earlier saved reading.",
+    "hint": "Choose the observation immediately before sleep.",
+    "why": "No counts accrue during the 20-second sleep. Only the last 25 working seconds remain."
+  },
+  "task-triggers": {
+    "answer": "1",
+    "goal": "Find the sample with exactly two trigger definitions.",
+    "hint": "Check the task with both a daily and a weekly rule.",
+    "why": "Each rule contributes one member, so the mixed collection has a count of two."
+  },
+  "daily-schedule": {
+    "answer": "2",
+    "goal": "Keep the next trigger date on the same weekday as day 1.",
+    "hint": "Count seven daily steps from Monday.",
+    "why": "Day 8 is also Monday. A seven-day spacing puts the next eligible date one full week later."
+  },
+  "repeat-interval": {
+    "answer": "1",
+    "goal": "Place the third nominal start at 10:00, counting 09:00 as the first.",
+    "hint": "There are two equal gaps between the first and third markers.",
+    "why": "PT30M produces 09:00, 09:30 and 10:00. This says nothing about instance completion."
+  },
+  "task-overlap": {
+    "answer": "1",
+    "goal": "Arrange for both jobs to finish without running at the same time.",
+    "hint": "The second instance must be delayed, preserved and started after the first finishes.",
+    "why": "Queue keeps B waiting for ten minutes and lets A finish. B then runs from minute 40 to minute 60."
+  },
+  "task-state": {
+    "answer": "3",
+    "goal": "Find a registered task that cannot run until it is enabled.",
+    "hint": "Look for state code 1 while the getter still reports success.",
+    "why": "A disabled task can still report its state. Ready and Disabled differ even when neither has queued or running work."
+  },
+  "manifest-name": {
+    "answer": "2",
+    "goal": "Choose the localized title that keeps the original technical name.",
+    "hint": "Find a card whose title changes while its Name stays Atlas.Notes.",
+    "why": "The translated card reads Carnet but still has the original package Name."
+  },
+  "manifest-version": {
+    "answer": "1",
+    "goal": "Find the version with hexadecimal 0100 in its build word.",
+    "hint": "A one followed by two hexadecimal zeros represents sixteen times sixteen.",
+    "why": "Build 256 gives 0100 in the third word. The surrounding fields still encode 1, 2 and 4."
+  },
+  "manifest-cpu": {
+    "answer": "2",
+    "goal": "Find the case where a neutral target is reported without a declared processor.",
+    "hint": "Only the resource-only sample omits the attribute.",
+    "why": "The getter supplies the neutral value when the declaration is absent. This result describes the package, independently of the reader."
+  },
+  "package-family": {
+    "answer": "1",
+    "goal": "Keep the same family across a version and processor change.",
+    "hint": "Look for a second build that keeps both the identity Name and publisher.",
+    "why": "The new build changes two fields of the full identity but preserves the two inputs to the family reference."
+  },
+  "packaged-app": {
+    "answer": "2",
+    "goal": "Keep the local application Id but switch to a different family.",
+    "hint": "Keep Editor after the exclamation mark and change the prefix.",
+    "why": "The second Editor has the same local Id in another family. Its full packaged AUMID is different."
+  },
+  "iis-bindings": {
+    "answer": "2",
+    "goal": "Keep the HTTPS protocol and select the other site after Library.",
+    "hint": "Look for the binding whose site is Archive.",
+    "why": "The third binding uses HTTPS with a different site. Its host name is archive.example."
+  },
+  "iis-apps": {
+    "answer": "1",
+    "goal": "Construct the page path /books/index.html.",
+    "hint": "Find the application that contributes /books before the leaf.",
+    "why": "The Books application supplies /books. The example appends /index.html to locate its page."
+  },
+  "iis-virtual": {
+    "answer": "1",
+    "goal": "Make the application prefix lead to the artwork under /books/covers.",
+    "hint": "Look for the mapping with the public name covers.",
+    "why": "The configured /covers mapping points at Artwork. The URL contains the virtual name."
+  },
+  "iis-pools": {
+    "answer": "2",
+    "goal": "Select the application whose pool differs from the root.",
+    "hint": "Look for the booking service in the application list.",
+    "why": "Events uses BookingPool. Sharing the site does not require sharing a pool."
+  },
+  "iis-queue": {
+    "answer": "1",
+    "goal": "Find a pool where the first new arrival can wait but a second would be rejected.",
+    "hint": "Compare each configured limit with the sample occupancy. Look for exactly one place left.",
+    "why": "Booking has ten places and nine waiting requests. With no departures the first addition fills it."
+  },
+  "counter-query": {
+    "answer": "1",
+    "goal": "Collect a group that succeeds with one missing reading.",
+    "hint": "Pick the two-counter query in which West is absent.",
+    "why": "The sample returns ERROR_SUCCESS with data for East alone. West has no usable measurement."
+  },
+  "counter-status": {
+    "answer": "2",
+    "goal": "Keep the function successful but withhold the chart point.",
+    "hint": "Find a data status that says there is no such instance.",
+    "why": "The missing instance returns no usable value. The example leaves the point blank even though the function succeeded."
+  },
+  "counter-rate": {
+    "answer": "1",
+    "goal": "Find the interval averaging exactly 25 completed jobs per second.",
+    "hint": "Subtract the count at second two from the count at second six.",
+    "why": "The count increases by 100 over four seconds. This gives 25 jobs per second."
+  },
+  "counter-format": {
+    "answer": "2",
+    "goal": "Read the count through the floating-point member.",
+    "hint": "Choose the format whose name describes double precision.",
+    "why": "PDH_FMT_DOUBLE pairs with doubleValue. The illustrated display renders its value as 42.0."
+  },
+  "counter-stats": {
+    "answer": "1",
+    "goal": "Find a window with a mean of five and a maximum above ten.",
+    "hint": "Look for a total of 20 spread unevenly over four samples.",
+    "why": "Two plus two plus fourteen plus two equals twenty. The mean is five even with a peak of fourteen."
+  },
+  "counted-text": {
+    "answer": "1",
+    "goal": "Find one scalar value that occupies four bytes before the null.",
+    "hint": "A character beyond the basic multilingual plane uses two UTF-16 code units.",
+    "why": "The musical symbol is one scalar encoded by a surrogate pair. Each unit occupies two bytes."
+  },
+  "native-conversion": {
+    "answer": "1",
+    "goal": "Make the conversion create an obligation to release the new destination.",
+    "hint": "Choose the flag that lets the routine supply space.",
+    "why": "Successful allocation makes the caller responsible for releasing that specific buffer after use."
+  },
+  "native-wait": {
+    "answer": "1",
+    "goal": "Find the native timeout result that passes a general success test.",
+    "hint": "Choose the immediate test with the clear event.",
+    "why": "STATUS_TIMEOUT has the nonnegative value 0x102. The specific status tells you that the event did not satisfy the wait."
+  },
+  "native-severity": {
+    "answer": "1",
+    "goal": "Find a failed macro test that describes a warning.",
+    "hint": "Look for the end of an enumeration.",
+    "why": "STATUS_NO_MORE_ENTRIES is a warning. It fails NT_SUCCESS even when an enumeration has simply run out of entries."
+  },
+  "native-version": {
+    "answer": "2",
+    "goal": "Find the number that identifies the sample build without guessing a product edition.",
+    "hint": "The first two values give the major and minor version pair.",
+    "why": "The third field is dwBuildNumber. It helps identify a test environment but leaves feature availability open."
+  },
+  "cursor-space": {
+    "answer": "1",
+    "goal": "Find a successful cursor sample with a negative horizontal coordinate.",
+    "hint": "Use the frame on the display left of the primary one.",
+    "why": "The cursor is 40 pixels left of x = 0. The negative value describes a position."
+  },
+  "screen-client": {
+    "answer": "2",
+    "goal": "Produce a successful conversion with two negative coordinates.",
+    "hint": "Pick a point above and left of the client origin.",
+    "why": "The third point lies 20 pixels to the left and 10 pixels above the origin. Conversion preserves both offsets."
+  },
+  "point-hit": {
+    "answer": "2",
+    "goal": "Keep the point on the seam but move it outside both controls.",
+    "hint": "The bottom edge is excluded by both rectangles.",
+    "why": "At y = 50 the vertical test fails on both controls. Sharing an x boundary does not change that result."
+  },
+  "click-timing": {
+    "answer": "650",
+    "goal": "Produce two separate clicks by changing only the interval.",
+    "hint": "Choose an elapsed time greater than half a second.",
+    "why": "650 ms exceeds this model’s 500 ms setting, even with the correct class style."
+  },
+  "cursor-hover": {
+    "answer": "2",
+    "goal": "Report departure without reporting a long pause inside the window.",
+    "hint": "Select only the TME_LEAVE flag.",
+    "why": "Flag 2 requests a leave notification. A long pause cannot produce WM_MOUSEHOVER on this request."
+  },
+  "write-layout": {
+    "answer": "3",
+    "goal": "Keep the opening word and its following space while excluding MAP.",
+    "hint": "Count N, T and the next position.",
+    "why": "Three includes the space. At eight DIPs per position the total advance is 24 DIPs."
+  },
+  "write-measure": {
+    "answer": "1",
+    "goal": "Make the two width readings differ by exactly eight DIPs.",
+    "hint": "Each trailing space contributes one advance of eight DIPs.",
+    "why": "A single trailing space leaves width at 16 DIPs and raises the inclusive width to 24 DIPs."
+  },
+  "write-wrapping": {
+    "answer": "1",
+    "goal": "Keep all letters inside the 32 DIP column without changing its width.",
+    "hint": "Use the policy that can break at valid cluster boundaries within WINDOWS.",
+    "why": "Character wrapping breaks the sample into three lines with no horizontal overflow."
+  },
+  "write-clusters": {
+    "answer": "2",
+    "goal": "Make the method report the required three records with one too few slots available.",
+    "hint": "Declare a capacity one below the cluster count.",
+    "why": "Two slots leave the caller one short and the output count reports three required records."
+  },
+  "write-caret": {
+    "answer": "2",
+    "goal": "Place the leading caret at surface x = 40 without moving the layout.",
+    "hint": "Subtract the 24 DIP drawing offset and divide the remaining distance by eight.",
+    "why": "Two full letter advances put the caret at the start of P. Adding the offset gives 40."
+  },
+  "shell-array": {
+    "answer": "2",
+    "goal": "Retrieve the final item in this three-item selection.",
+    "hint": "Subtract one from the reported count.",
+    "why": "Index two identifies the third and last object, Draft.docx."
+  },
+  "shell-flags": {
+    "answer": "1",
+    "goal": "Produce an exact match on the virtual collection without asking for an absent attribute.",
+    "hint": "Request only the bit that describes folder behavior.",
+    "why": "The folder-only request returns exactly the requested flag, so the result is S_OK."
+  },
+  "shell-name": {
+    "answer": "2",
+    "goal": "Find the request that cannot supply a usable path.",
+    "hint": "Look for the item whose namespace identity has no matching file system entry.",
+    "why": "The virtual collection has no file system path, so its path-form request fails."
+  },
+  "shell-keys": {
+    "answer": "2",
+    "goal": "Retrieve the title key at the final position in this store.",
+    "hint": "Look up the count and subtract one to find the last valid position.",
+    "why": "The third property is System.Title and its index is two."
+  },
+  "shell-values": {
+    "answer": "2",
+    "goal": "Find an absent property without producing a failed method status.",
+    "hint": "Ask for a key outside the store’s three existing entries.",
+    "why": "System.Kind is absent here. The status is S_OK while the variant reports VT_EMPTY."
+  },
+  "etw-level": {
+    "answer": "5",
+    "goal": "Avoid preparing an event that exceeds the current level threshold.",
+    "hint": "Select the common level immediately above informational.",
+    "why": "The verbose level is five. In this illustration the only listening session stops at four."
+  },
+  "etw-keywords": {
+    "answer": "1",
+    "goal": "Meet the overlap check and fail only the required category check.",
+    "hint": "Choose an event with drawing set and timing clear.",
+    "why": "The event carries mask one. It intersects three but does not contain two."
+  },
+  "etw-payload": {
+    "answer": "2",
+    "goal": "Select the field beginning five bytes into the payload.",
+    "hint": "Count the one-byte stage and the four-byte frame first.",
+    "why": "The eight-byte duration begins at offset five and is the last block of this template."
+  },
+  "etw-schema": {
+    "answer": "768",
+    "goal": "Leave exactly 128 bytes of spare capacity after a successful query.",
+    "hint": "Add the desired spare capacity to the 640-byte requirement.",
+    "why": "Offering 768 bytes lets the query use 640 and leaves 128 bytes unused."
+  },
+  "etw-property": {
+    "answer": "0",
+    "goal": "Choose the recorded property that would fit in a single byte.",
+    "hint": "The template begins with the stage of the drawing operation.",
+    "why": "Stage occupies one byte, while Frame and Duration require four and eight."
+  },
+  "device-parent": {
+    "answer": "8",
+    "goal": "Find a device whose illustrated parent has a larger numeric handle.",
+    "hint": "Try the display beneath the adapter.",
+    "why": "The display uses handle eight and its parent uses nine. Only the query establishes the relationship."
+  },
+  "device-child": {
+    "answer": "5",
+    "goal": "Start a walk at the keyboard by querying its parent.",
+    "hint": "Choose the parent shared with the mouse.",
+    "why": "The dock is the illustrated parent of both devices. Its current child order starts with the keyboard."
+  },
+  "device-sibling": {
+    "answer": "3",
+    "goal": "Reach the pen without moving up to the hub.",
+    "hint": "Pass the child just before the pen.",
+    "why": "The reader is the pen’s preceding sibling in this snapshot. A single query follows that link."
+  },
+  "device-id": {
+    "answer": "10",
+    "goal": "Make every visible unit fit while leaving out only the terminator.",
+    "hint": "Use the character count returned by the size query as the entire capacity.",
+    "why": "Ten positions fit the visible part exactly. The eleventh is needed for the terminating zero."
+  },
+  "device-properties": {
+    "answer": "12",
+    "goal": "Obtain the required byte count from a buffer that falls short by one WCHAR.",
+    "hint": "Leave space for the six visible letters only.",
+    "why": "Six wide letters need twelve bytes. The property also includes a two-byte null, raising the required size to fourteen."
+  },
+  "ps-objects": {
+    "answer": "2",
+    "goal": "Keep the existing wrapper while obtaining a PSObject view.",
+    "hint": "Select the item that already has a PowerShell view.",
+    "why": "Slot two already contains a PSObject. AsPSObject returns that same reference."
+  },
+  "ps-base": {
+    "answer": "2",
+    "goal": "Recover a present object whose Boolean value is false.",
+    "hint": "Choose the wrapper representing publication status.",
+    "why": "The host sees Boolean false in slot two. Presence and truth are independent here."
+  },
+  "ps-properties": {
+    "answer": "2",
+    "goal": "Choose a name that makes the host skip the value read.",
+    "hint": "One key describes a cost that the record never supplied.",
+    "why": "Price has no entry. The lookup returns a null reference and the viewer skips the value read."
+  },
+  "ps-buffer": {
+    "answer": "1",
+    "goal": "Find the checkpoint at which the buffer is empty even though two objects have already arrived.",
+    "hint": "Inspect the moment just after the host reads A and B.",
+    "why": "The collection has zero waiting after that read. The host has already consumed two objects."
+  },
+  "ps-read": {
+    "answer": "1",
+    "goal": "Return immediately with an empty batch.",
+    "hint": "Choose the slot captured before another record arrives.",
+    "why": "Slot one has no waiting entries. The method returns an empty collection without waiting."
+  },
+  "descriptor-owner": {
+    "answer": "2",
+    "goal": "Find a successful query for which the defaulted flag must be ignored.",
+    "hint": "Choose the descriptor that lacks an owner field.",
+    "why": "The partial descriptor yields no owner SID. Reading the defaulted flag would give the viewer an unsupported conclusion."
+  },
+  "descriptor-dacl": {
+    "answer": "2",
+    "goal": "Make the viewer stop before reading the list pointer.",
+    "hint": "Choose the snapshot with no DACL field at all.",
+    "why": "An absent field leaves the pointer output unspecified. Checking it would be premature."
+  },
+  "acl-size": {
+    "answer": "1",
+    "goal": "Find the list with exactly two thirds of its allocation unused.",
+    "hint": "Look for sixty-four free bytes out of ninety-six.",
+    "why": "One 24-byte entry and the eight-byte header leave sixty-four bytes free."
+  },
+  "acl-entries": {
+    "answer": "2",
+    "goal": "Find the inherited entry in a list of three rules.",
+    "hint": "Start at zero and move past both explicit entries.",
+    "why": "The final record is at index two. Its flag distinguishes it as inherited."
+  },
+  "generic-rights": {
+    "answer": "1",
+    "goal": "Choose the request whose file expansion includes appending data.",
+    "hint": "Compare the write operations across all three generic mappings.",
+    "why": "FILE_GENERIC_WRITE includes FILE_APPEND_DATA in the file mapping."
+  },
+  "rd-dimensions": {
+    "answer": "0",
+    "goal": "Make the requested width follow the local control at setup.",
+    "hint": "Use the documented default width setting.",
+    "why": "Passing zero uses the control width. The sample’s explicit height remains 900."
+  },
+  "rd-depth": {
+    "answer": "16",
+    "goal": "Reduce the raw frame estimate to 2,880,000 bytes at the initial size.",
+    "hint": "Choose two bytes per pixel.",
+    "why": "Sixteen bits produce two bytes per pixel. The example has 1,440,000 positions."
+  },
+  "rd-state": {
+    "answer": "2",
+    "goal": "Select the snapshot whose state confirms that the control is connected.",
+    "hint": "Look for a returned state of one, regardless of the snapshot index.",
+    "why": "The final snapshot has index two but returns the connected state code one."
+  },
+  "rd-scaling": {
+    "answer": "1",
+    "goal": "Keep the image at its original scale even though only part fits.",
+    "hint": "Choose the smaller viewer with scaling disabled.",
+    "why": "At a scale of one, the viewer displays just part of the 1600 by 900 image."
+  },
+  "rd-resize": {
+    "answer": "2",
+    "goal": "Find the event with a zero width difference and a positive height difference.",
+    "hint": "Choose the recorded size that keeps the previous 1600-pixel width.",
+    "why": "The taller desktop is 1600 by 1000. Its height differs even though its width does not."
+  },
+  "image-frames": {
+    "answer": "2",
+    "goal": "Find the frame with the sun in column six.",
+    "hint": "Look to the right in the final image.",
+    "why": "The third frame has index two. The viewer places the sun at (6, 2) there."
+  },
+  "image-size": {
+    "answer": "1",
+    "goal": "Select the source with exactly twelve positions.",
+    "hint": "Halve both original extents.",
+    "why": "The crop measures four by three. Their product is twelve."
+  },
+  "image-crop": {
+    "answer": "2",
+    "goal": "Put the sun at the very first pixel of the crop.",
+    "hint": "Start the rectangle at the marker’s current source coordinates.",
+    "why": "The marker and origin are both at (4, 1). Their difference is (0, 0)."
+  },
+  "image-scale": {
+    "answer": "3",
+    "goal": "Make one source position fill nine output positions.",
+    "hint": "Use the factor whose square equals nine.",
+    "why": "Tripling each dimension gives a three-by-three block for every original pixel."
+  },
+  "image-rotate": {
+    "answer": "2",
+    "goal": "Move the sun one column left without changing its row.",
+    "hint": "Reflect the image about its vertical axis.",
+    "why": "In an eight-column image the horizontal reflection maps four to seven minus four, which is three. The row stays one."
+  },
+  "vm-granularity": {
+    "answer": "65535",
+    "goal": "Find a byte in the last page of the first 64 KiB unit.",
+    "hint": "Choose the offset immediately before the unit changes.",
+    "why": "The reservation base remains zero while the page begins at offset 61,440."
+  },
+  "vm-commit": {
+    "answer": "4098",
+    "goal": "Reach exactly one byte into the third page.",
+    "hint": "Include the last byte of the first page, the entire second page and one further byte.",
+    "why": "One plus 4,096 plus one is 4,098. That last byte adds the third commitment."
+  },
+  "vm-resident": {
+    "answer": "2",
+    "goal": "Find the committed page that the sample says was used and later trimmed.",
+    "hint": "Check the supplied histories of the two pages outside the working set.",
+    "why": "C has a recorded earlier access. The current query gives it the same Valid value as the untouched page."
+  },
+  "vm-decommit": {
+    "answer": "1",
+    "goal": "Return every commitment while keeping the addresses.",
+    "hint": "Use a zero-size operation at the original base and keep the reservation.",
+    "why": "Decommitting the whole region leaves four reserved-only pages. They can be committed again by this owner."
+  },
+  "vm-charge": {
+    "answer": "262144",
+    "goal": "Use the entire measured gap without exceeding it.",
+    "hint": "Subtract 786,432 pages from 1,048,576 pages.",
+    "why": "The difference is 262,144 pages, or 1,024 MiB. Equality passes the comparison."
+  },
+  "http-receive": {
+    "answer": "2",
+    "goal": "Find a reply that arrived successfully for a missing document.",
+    "hint": "Look for a 404 response among the prepared requests.",
+    "why": "The receive result is TRUE, while the later HTTP status tells the client that the requested resource was missing."
+  },
+  "http-buffer": {
+    "answer": "20",
+    "goal": "Obtain the expected short-buffer error using only enough bytes for the visible text.",
+    "hint": "Each of the ten characters in this string uses two bytes.",
+    "why": "The call needs another two bytes for the terminating null and reports 22 as the required capacity."
+  },
+  "http-repeat": {
+    "answer": "1",
+    "goal": "Retrieve final rather than the earlier stage.",
+    "hint": "Choose the occurrence after index zero.",
+    "why": "Index one selects final. The next position is two, which has no matching field."
+  },
+  "http-ready": {
+    "answer": "1",
+    "goal": "Find a moment when five bytes remain and all five are available.",
+    "hint": "Start after consuming just the initial three-byte batch.",
+    "why": "The remaining text is EBOOK, five bytes in this encoding. All five are now ready."
+  },
+  "http-read": {
+    "answer": "2",
+    "goal": "Find the read result that lets the synchronous client finish.",
+    "hint": "Choose the position after all eight bytes have already been consumed.",
+    "why": "The next successful call returns zero bytes. That result ends the read loop."
+  },
+  "gdi-shape": {
+    "answer": "4",
+    "goal": "Build a selection with an area of 24 square units.",
+    "hint": "The height stays at six. Divide the desired area by that height.",
+    "why": "A four-unit width and a six-unit height cover six cells of four square units each."
+  },
+  "gdi-combine": {
+    "answer": "2",
+    "goal": "Keep the two outer portions while leaving the shared center empty.",
+    "hint": "Choose the mode that requires exactly one source to contain a point.",
+    "why": "The intersection contributes nothing to XOR. The remaining two 32-unit portions add up to 64 square units."
+  },
+  "gdi-point": {
+    "answer": "9",
+    "goal": "Find the hit at a point that belongs to B alone.",
+    "hint": "Move to the right of A while staying inside B on the same row.",
+    "why": "At (9, 3), only B contains the point. XOR retains the position."
+  },
+  "gdi-box": {
+    "answer": "2",
+    "goal": "Keep the full 12-by-8 box but leave 32 square units of it uncovered.",
+    "hint": "Exclude the overlap from both original rectangles.",
+    "why": "XOR leaves 64 square units covered in a box of area 96. The difference is 32."
+  },
+  "gdi-offset": {
+    "answer": "1",
+    "goal": "Put the left side at zero without changing the marker’s height.",
+    "hint": "Start from x = 4 and choose a horizontal displacement that subtracts four.",
+    "why": "The left edge reaches zero. The marker is still one unit inside the rectangle at (1, 3)."
+  },
+  "find-first": {
+    "answer": "1",
+    "goal": "Find exactly one image and still obtain an open search handle.",
+    "hint": "Choose the exact name of the PNG file.",
+    "why": "Map.png matches directly. A successful lookup still creates a search the host must close."
+  },
+  "find-next": {
+    "answer": "2",
+    "goal": "Reach the normal end of the three-name search without adding a duplicate row.",
+    "hint": "Advance after all three successful entries have already been copied.",
+    "why": "ERROR_NO_MORE_FILES identifies the end. The list still has three independently saved names."
+  },
+  "find-extension": {
+    "answer": "2",
+    "goal": "Find a successful lookup whose position points to the terminating null.",
+    "hint": "Choose the prepared name without a period.",
+    "why": "README ends at offset six. The function can report success with an empty suffix."
+  },
+  "find-order": {
+    "answer": "1",
+    "goal": "Make the result negative while keeping the same two distinct names.",
+    "hint": "Place the smaller number in the first argument.",
+    "why": "The first digit run is two and the second is ten. The first argument therefore sorts earlier."
+  },
+  "find-close": {
+    "answer": "2",
+    "goal": "Close the exhausted search and retain all three saved names.",
+    "hint": "Choose the search that has already received the normal end signal.",
+    "why": "The search still needed a close after ERROR_NO_MORE_FILES. Its three copied names remain in the viewer."
+  },
+  "account-names": {
+    "answer": "8",
+    "goal": "Return a user principal name with the atlas.example suffix.",
+    "hint": "Look for the format that uses an at sign.",
+    "why": "Value 8 selects NameUserPrincipal. The output has eighteen visible characters and a final null."
+  },
+  "sid-storage": {
+    "answer": "5",
+    "goal": "Reserve exactly 28 bytes for the identifier.",
+    "hint": "Subtract the fixed eight bytes before dividing by four.",
+    "why": "Twenty variable bytes correspond to five ordinary subauthorities. The fixed portion brings the total to twenty-eight."
+  },
+  "token-groups": {
+    "answer": "2",
+    "goal": "Get a negative membership answer for a group still considered for denials.",
+    "hint": "Check the record for Reviewers.",
+    "why": "The third group has the deny-only attribute. A successful membership query writes false, while a denial can still apply."
+  },
+  "token-elevation": {
+    "answer": "1",
+    "goal": "Choose the administrator’s app whose token is not elevated.",
+    "hint": "Two examples report zero. Compare which account is associated with each.",
+    "why": "Snapshot one is the ordinary desktop app under the administrator account. Its elevation field is zero."
+  },
+  "profile-flags": {
+    "answer": "1",
+    "goal": "Select the bit that indicates a roaming profile created on another computer.",
+    "hint": "The first flag establishes roaming. The next one adds information about its origin.",
+    "why": "The second mask tests PT_ROAMING_PREEXISTING. In this example it is set together with PT_ROAMING."
+  },
+  "volume-features": {
+    "answer": "2",
+    "goal": "Find the volume in the three examples with all selected feature bits set.",
+    "hint": "Look for a file system that supports integrity streams as well as file ACLs.",
+    "why": "The prepared ReFS volume reports all three bits. File-level integrity verification still depends on the file settings."
+  },
+  "file-allocation": {
+    "answer": "2",
+    "goal": "Find the file whose logical span includes four unallocated clusters.",
+    "hint": "Look for a result with six logical clusters and just two allocated clusters.",
+    "why": "The sparse image occupies two 4,096-byte clusters. Its logical length is three times the reported allocation."
+  },
+  "long-spelling": {
+    "answer": "1",
+    "goal": "Expand the folder while keeping the file name grid.png.",
+    "hint": "Choose the sample with exactly one alias.",
+    "why": "The parent becomes Artwork 2026. The unchanged file name brings the copied path to 24 characters before the terminator."
+  },
+  "final-file-path": {
+    "answer": "2",
+    "goal": "Show the final name with an NT device prefix and no drive letter.",
+    "hint": "The option with the device object path begins with a backslash and Device.",
+    "why": "VOLUME_NAME_NT has value 2. It replaces the volume prefix and keeps the resolved folder and file."
+  },
+  "file-identity": {
+    "answer": "2",
+    "goal": "Find an identifier that matches A even though the handles refer to separate files.",
+    "hint": "Compare the records from different volumes.",
+    "why": "Both identifiers are A but serials 7 and 8 differ. Equality requires both fields in this example."
+  },
+  "queue-status": {
+    "answer": "1",
+    "goal": "Keep the current word nonzero while making the new word zero.",
+    "hint": "Look for the input category that was already observed.",
+    "why": "The older key is still pending. Asking only for the key category excludes the recent mouse movement."
+  },
+  "peek-filter": {
+    "answer": "2",
+    "goal": "Leave both messages queued without copying either one.",
+    "hint": "Ask for an independent window with no posted update.",
+    "why": "The Help window matches neither destination. PeekMessageW returns zero without consuming an update."
+  },
+  "message-result": {
+    "answer": "1",
+    "goal": "Finish the loop with a nonzero exit code and no window dispatch.",
+    "hint": "Look for the message that uses wParam to carry an exit code.",
+    "why": "A zero retrieval result identifies WM_QUIT. The example reads the value 7 from the quit record."
+  },
+  "message-dispatch": {
+    "answer": "2",
+    "goal": "Reach the viewer’s clock through the timer callback.",
+    "hint": "Choose the timer record supplied by the host.",
+    "why": "The specified WM_TIMER record carries the registered TimerProc callback. Dispatcher handling differs from an ordinary update."
+  },
+  "window-shutdown": {
+    "answer": "42",
+    "goal": "Finish this viewer with code 42 while keeping the retrieval result at zero.",
+    "hint": "Change the value passed to the quit request.",
+    "why": "PostQuitMessage takes the requested code. The loop receives a zero result for WM_QUIT regardless of that value and reads 42 from wParam."
+  },
+  "network-reach": {
+    "answer": "1",
+    "goal": "Find the mask with both Internet bits set.",
+    "hint": "One of the masks combines 0x40 with 0x400.",
+    "why": "The Library mask is 0x440. Test each bit independently to see the IPv4 and IPv6 indications."
+  },
+  "network-category": {
+    "answer": "2",
+    "goal": "Find the network classified as authenticated against a domain.",
+    "hint": "The category is distinct from Private and has value 2.",
+    "why": "The Office sample reports Domain authenticated. The label applies to the network context."
+  },
+  "network-domain": {
+    "answer": "1",
+    "goal": "Find the snapshot where an AD authentication question is inapplicable.",
+    "hint": "Find the non-domain network type. The index and the returned enumeration value differ.",
+    "why": "The Local record is at index 1 and reports type 0. That type describes a non-domain network."
+  },
+  "connection-cost": {
+    "answer": "2",
+    "goal": "Find a connection marked both variable and roaming.",
+    "hint": "Look for a level of 4 and a 0x40000 condition.",
+    "why": "The Travel record reports the variable cost level together with the roaming flag. No price is provided."
+  },
+  "plan-estimate": {
+    "answer": "2",
+    "goal": "Find the successful query where a balance cannot be calculated.",
+    "hint": "A missing usage field carries a special marker, even when the limit is known.",
+    "why": "The third sample has no usage report. A successful query alone cannot replace a missing number."
+  },
+  "binary-type": {
+    "answer": "1",
+    "goal": "Return the numeric type 0 from a successful call.",
+    "hint": "Choose the older 32-bit helper.",
+    "why": "The 32-bit field value is zero. Always check the separate Boolean return before using that value."
+  },
+  "module-path": {
+    "answer": "19",
+    "goal": "Return 19 while displaying only 18 visible path characters.",
+    "hint": "Make the capacity one slot shorter than a complete copy needs.",
+    "why": "Returning the capacity indicates truncation. The last available position holds a null on the modeled system."
+  },
+  "resource-lookup": {
+    "answer": "103",
+    "goal": "Ask for a raw resource whose identifier appears only in the menu collection.",
+    "hint": "Check which number does not occur in the RCDATA row.",
+    "why": "The menu at 103 is valid for the menu type. The requested raw lookup has no match."
+  },
+  "resource-bytes": {
+    "answer": "2",
+    "goal": "Find an example with two whole RGB records and two bytes left.",
+    "hint": "Six bytes make two records. Look for a size with two more bytes.",
+    "why": "Eight divided by three gives two complete triples with a remainder of two. The successful query leaves layout validation to the caller."
+  },
+  "file-version": {
+    "answer": "2",
+    "goal": "Select a build that changes only the last numeric field from the reference.",
+    "hint": "Keep 3.10.0 at the start and inspect the lowest 16 bits.",
+    "why": "The revision changes the fourth field from 61 to 62. The other three parts remain equal."
+  },
+  "thread-owner": {
+    "answer": "1",
+    "goal": "Find the worker that shares the UI process and has a different thread ID.",
+    "hint": "The helper is a separate program. Compare the remaining worker with the UI record.",
+    "why": "The renderer is TID 6104. It belongs to PID 4200 along with the UI thread."
+  },
+  "priority-boost": {
+    "answer": "2",
+    "goal": "Find a thread with a false disable flag whose base excludes normal dynamic boosts.",
+    "hint": "Look for a base in the range 16 through 31.",
+    "why": "The base-16 example reports ordinary control behavior but belongs to an excluded priority range."
+  },
+  "group-affinity": {
+    "answer": "1",
+    "goal": "Find the same set bit positions as the UI thread, but in group 1.",
+    "hint": "Keep bits 0 and 2 and change the group number.",
+    "why": "The renderer has mask 5 in group 1. The UI worker has the same mask in group 0."
+  },
+  "thread-cpu": {
+    "answer": "2",
+    "goal": "Find a record with a known creation time and no usable exit timestamp.",
+    "hint": "Look for a worker that has yet to finish.",
+    "why": "An active thread has an undefined exit field. The viewer uses its own sample timestamp to compare CPU work with elapsed time."
+  },
+  "process-cpu": {
+    "answer": "1",
+    "goal": "Find a job whose user-mode execution alone exceeds its whole elapsed lifetime.",
+    "hint": "Look for two worker intervals that overlap.",
+    "why": "The two workers record 650 ms of user time each. The result of 1,300 ms exceeds their job’s 1,000 ms lifetime."
+  },
+  "process-session": {
+    "answer": "1",
+    "goal": "Find a program with a different PID from the local viewer that shares its session.",
+    "hint": "Look for session 2 in a process other than PID 4200.",
+    "why": "The export helper uses PID 5020. Both it and the viewer belong to session 2."
+  },
+  "console-session": {
+    "answer": "1",
+    "goal": "Find the observation that cannot be interpreted as an ordinary session ID.",
+    "hint": "Look between the two attached moments.",
+    "why": "The handoff sample returns 0xFFFFFFFF. No session is attached to the physical console at that instant."
+  },
+  "window-station": {
+    "answer": "1",
+    "goal": "Find a viewer whose station is named WinSta0 and belongs to a different session from the local viewer.",
+    "hint": "The background program has a different station name. Check the other viewer.",
+    "why": "The remote viewer uses WinSta0 in session 7. Its clipboard is associated with that station."
+  },
+  "thread-desktop": {
+    "answer": "2",
+    "goal": "Find a valid thread assignment on a desktop other than the current input desktop.",
+    "hint": "The UI and rendering threads share Default. Examine the third thread.",
+    "why": "The layout thread is assigned to Studio while Default receives input."
+  },
+  "desktop-name": {
+    "answer": "24",
+    "goal": "Return the name and leave space for four more UTF-16 code units.",
+    "hint": "The complete record needs eight units. Every additional unit needs two bytes.",
+    "why": "A capacity of 24 bytes fits the 16-byte sample with eight bytes to spare."
+  },
+  "event-create": {
+    "answer": "1",
+    "goal": "Get a handle to an existing signaled event without resetting it.",
+    "hint": "Select the event that is already present when the sample begins.",
+    "why": "Ready is an existing auto-reset event. The request leaves it signaled and reports that it already existed."
+  },
+  "event-open": {
+    "answer": "2",
+    "goal": "Select an event whose exact name exists but whose policy disallows waiting.",
+    "hint": "The lowercase spelling fails before the policy decision. Look for the other existing event.",
+    "why": "Archive exists. Its prepared security descriptor does not permit the requested SYNCHRONIZE access."
+  },
+  "handle-identity": {
+    "answer": "1",
+    "goal": "Find a pair of distinct objects that are both signaled.",
+    "hint": "A always leads to Ready. Look for another signaled event with a different name.",
+    "why": "A and C lead to Ready and Preview. Both events are signaled and the identity comparison returns false."
+  },
+  "wait-array": {
+    "answer": "1",
+    "goal": "Select Export without changing the two signaled events.",
+    "hint": "The first eligible entry in the array wins. Put Export before Preview.",
+    "why": "The reordered array begins with the signaled Export event. Its index is zero."
+  },
+  "event-lifetime": {
+    "answer": "2",
+    "goal": "Remove the name but leave the underlying temporary object alive.",
+    "hint": "Find the case with one open handle and one additional reference.",
+    "why": "Closing D removes the final handle. The name goes away while one internal reference keeps the object alive."
+  },
+  "device-object": {
+    "answer": "1",
+    "goal": "Find the WDM object that represents the sensor to the function driver.",
+    "hint": "Choose the owner that gives the device its main behavior.",
+    "why": "The function driver’s own framework device maps to the FDO."
+  },
+  "attached-device": {
+    "answer": "2",
+    "goal": "Find a valid starting position with no object below it.",
+    "hint": "Find the object supplied by the bus driver for this child.",
+    "why": "The next-lower lookup returns null at the physical device object."
+  },
+  "request-fields": {
+    "answer": "2",
+    "goal": "Find the request that supplies two buffer lengths in different directions.",
+    "hint": "Look for a branch that can describe an input and an output together.",
+    "why": "The device-control operation has space for 4 bytes of input and 16 bytes of output."
+  },
+  "request-buffer": {
+    "answer": "16",
+    "goal": "Find the size that prevents this driver from retrieving the read buffer.",
+    "hint": "Choose a minimum larger than the 12 bytes already available.",
+    "why": "The driver needs four additional bytes. The method returns a failure status and the sample ignores the outputs."
+  },
+  "request-completion": {
+    "answer": "1",
+    "goal": "Obtain a successful result that leaves seven of the twelve bytes unused.",
+    "hint": "Choose the read that reports only five bytes transferred.",
+    "why": "The first five bytes belong to this result. Subtracting five from the capacity leaves seven unused bytes."
+  },
+  "startup-info": {
+    "answer": "4",
+    "goal": "Identify the setting that the viewer must ignore.",
+    "hint": "The launcher supplied a size and a show command. Find the remaining bit.",
+    "why": "Mask 4 is the position flag. Its bit is absent from dwFlags, so the position fields do not apply."
+  },
+  "current-process": {
+    "answer": "1",
+    "goal": "Find a matching process ID on a row from a different thread.",
+    "hint": "Choose another worker that belongs to this viewer.",
+    "why": "The worker shares process 2400 with the UI thread. Its thread ID differs."
+  },
+  "current-thread": {
+    "answer": "1",
+    "goal": "Choose a different thread without leaving the current process.",
+    "hint": "Only one log entry belongs to the viewer’s other thread.",
+    "why": "The worker shares the viewer’s PID but uses TID 3124 instead of 3120."
+  },
+  "environment-strings": {
+    "answer": "2",
+    "goal": "Make the reader stop at the end of the list without copying a string.",
+    "hint": "The two entries use indices zero and one. Choose the next index.",
+    "why": "The second entry’s terminating null is followed by the list terminator. The helper reports that entry 2 does not exist."
+  },
+  "temporary-path": {
+    "answer": "6",
+    "goal": "Fit the complete path and terminator with no unused space in the advertised size.",
+    "hint": "Count the final backslash as a character, then add one for the terminating null.",
+    "why": "The returned text is five units long. An advertised capacity of six is an exact fit."
+  },
+  "overlapped-read": {
+    "answer": "12",
+    "goal": "Ask for more data than remains at the default offset of 24.",
+    "hint": "Keep the offset at 24. Request twelve bytes from the 32-byte file.",
+    "why": "The viewer starts eight bytes before the end. The completion reports eight of the twelve requested bytes."
+  },
+  "overlapped-poll": {
+    "answer": "2",
+    "goal": "Find a finished operation whose result query reports failure.",
+    "hint": "Look for the request that completed by cancellation.",
+    "why": "C returned ERROR_OPERATION_ABORTED. That outcome is final in this prepared example."
+  },
+  "overlapped-timeout": {
+    "answer": "30",
+    "goal": "Choose a wait that returns the eight-byte result before the deadline.",
+    "hint": "In the prepared timeline the read completes at 18 ms. Choose the 30 ms example.",
+    "why": "The read finishes at 18 ms, so the query can return twelve milliseconds before a 30 ms interval ends."
+  },
+  "overlapped-cancel": {
+    "answer": "1",
+    "goal": "Observe a successful cancellation request followed by a successful read.",
+    "hint": "Use the schedule in which the read wins after the request has been accepted.",
+    "why": "The true cancellation return and the eight-byte read result describe separate events."
+  },
+  "completion-batch": {
+    "answer": "4",
+    "goal": "Retrieve all three available packets with room left over.",
+    "hint": "Choose a maximum above the number of prepared entries.",
+    "why": "The four-entry limit accommodates the three packets. Only two operations supplied data, totaling twelve bytes."
+  },
+  "window-parent": {
+    "answer": "1",
+    "goal": "Get an owner from GetParent.",
+    "hint": "Look for the top-level popup in the array.",
+    "why": "The popup occupies slot 1. The exercise gives Frame as its owner."
+  },
+  "window-owner": {
+    "answer": "1",
+    "goal": "Find a handle with a parent and no owner.",
+    "hint": "Choose a child inside Find.",
+    "why": "Panel is a child. Asking for its owner yields NULL although its parent is Find."
+  },
+  "window-ancestors": {
+    "answer": "3",
+    "goal": "Reach the main editor from the edit control.",
+    "hint": "You must cross an ownership link after leaving the panel.",
+    "why": "GA_ROOTOWNER follows both kinds of link. GA_ROOT stops at Find."
+  },
+  "window-descendant": {
+    "answer": "1",
+    "goal": "Find a true result for a pair separated by another window.",
+    "hint": "The panel should be an intermediate stop.",
+    "why": "Find contains Panel, which contains Term. This makes Term an indirect descendant of Find."
+  },
+  "window-controls": {
+    "answer": "102",
+    "goal": "Return the button in the search panel.",
+    "hint": "The edit control uses 101. Choose the other assigned identifier.",
+    "why": "Go is the child with ID 102 under Panel."
+  },
+  "system-architecture": {
+    "answer": "9",
+    "goal": "Match the returned processor architecture on this x64 system.",
+    "hint": "The x86 program uses the compatibility layer. Predict the system field.",
+    "why": "The x64 architecture constant in SYSTEM_INFO is 9."
+  },
+  "guest-support": {
+    "answer": "1",
+    "goal": "Obtain a valid negative answer to the x86 support question.",
+    "hint": "A failed query cannot establish the answer. Look for S_OK with a clear flag.",
+    "why": "The second context answers successfully and its Boolean result is false."
+  },
+  "system-folder": {
+    "answer": "20",
+    "goal": "Provide the smallest complete destination.",
+    "hint": "The sample path needs nineteen characters plus a terminator.",
+    "why": "Twenty positions hold all the text and its final null. The successful return count is nineteen."
+  },
+  "wow-directory": {
+    "answer": "2",
+    "goal": "Find a case where retrying with more memory will not help.",
+    "hint": "Look at the operating system as well as the capacity.",
+    "why": "On 32-bit Windows this query returns zero with ERROR_CALL_NOT_IMPLEMENTED regardless of available space."
+  },
+  "windows-directory": {
+    "answer": "2",
+    "goal": "Make the compatibility query and shared query disagree.",
+    "hint": "Use a session host and a program without the Terminal Server awareness bit.",
+    "why": "The legacy program sees the private path only in the compatibility query. The system Windows directory is still shared."
+  },
+  "vm-state": {
+    "answer": "1",
+    "goal": "Read the transition without claiming that shutdown completed.",
+    "hint": "Choose the observation between running and off.",
+    "why": "The middle recording contains code 4, the shutdown in progress."
+  },
+  "vm-processors": {
+    "answer": "\"Limit\"",
+    "goal": "Find the largest permitted CPU allocation in this example.",
+    "hint": "The reservation identifies a guarantee. Choose the field that describes the ceiling.",
+    "why": "The Limit property holds 80000 allocation units, which is 80 percent."
+  },
+  "vm-memory": {
+    "answer": "\"VirtualQuantity\"",
+    "goal": "Find the memory made available when this VM starts.",
+    "hint": "Look for the quantity between minimum and maximum.",
+    "why": "With dynamic memory enabled VirtualQuantity describes startup memory. It is 2048 MiB here."
+  },
+  "vm-summary": {
+    "answer": "\"MemoryUsage\"",
+    "goal": "Read the current memory usage of the running guest.",
+    "hint": "Choose the memory field of the summary rather than a startup setting.",
+    "why": "MemoryUsage reports 3072 MB in this live observation."
+  },
+  "vm-heartbeat": {
+    "answer": "2",
+    "goal": "Find the record that explicitly reports lost communication.",
+    "hint": "The sample label distinguishes no contact from lost contact.",
+    "why": "The last sample reports heartbeat code 13. The VM state stays at 2 in all three records."
+  },
+  "unc-share": {
+    "answer": "1",
+    "goal": "Find the path that identifies exactly a share.",
+    "hint": "Choose the string between a bare server and a full file path.",
+    "why": "The second input contains a server and share without a suffix."
+  },
+  "unc-compare": {
+    "answer": "2",
+    "goal": "Use the documented exception to obtain FALSE in the model even though both paths mention books.",
+    "hint": "Choose a first argument that ends at the share.",
+    "why": "This model follows the documented exception. The test programs observed TRUE on Windows x64 build 10.0.26300. The roots look the same in both comparisons."
+  },
+  "mapped-drive": {
+    "answer": "1",
+    "goal": "Find a persistent connection that is unavailable now.",
+    "hint": "Look for the mapping that was remembered without a current connection.",
+    "why": "S: yields ERROR_CONNECTION_UNAVAIL in this fixed example. T: has no redirection."
+  },
+  "mapped-file": {
+    "answer": "1",
+    "goal": "Obtain a universal name for a planned file.",
+    "hint": "The example uses the mapped drive for a path below Drafts.",
+    "why": "The second input has a valid connection and suffix. The mapping can be expanded before the file exists."
+  },
+  "remote-file": {
+    "answer": "2",
+    "goal": "Find the record that uses an offline cache.",
+    "hint": "The offline-cache indicator is the second low bit.",
+    "why": "The third synthetic record has bit value 2 set. The protocol still identifies SMB."
+  },
+  "process-handles": {
+    "answer": "7600",
+    "goal": "Make a valid process ID fail the query because of the example’s access rules.",
+    "hint": "Zero fails before access to a live helper is considered. Which other process is still running?",
+    "why": "The scenario gives the helper a rule that denies this query. ERROR_ACCESS_DENIED distinguishes that decision from the idle-process error."
+  }
+}

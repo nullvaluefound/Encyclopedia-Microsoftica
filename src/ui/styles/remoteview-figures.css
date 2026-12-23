@@ -1,0 +1,14 @@
+.rd-view {
+  display:block; width:100%; max-height:245px; background:var(--code);
+  border:1px solid var(--border); border-radius:6px;
+}
+.rd-depth,.rd-tests { display:grid; gap:6px; }
+.rd-depth > div,.rd-tests > div {
+  display:flex; align-items:center; gap:6px; justify-content:space-between; flex-wrap:wrap;
+  border:1px solid var(--border); border-radius:6px; padding:7px 9px; background:var(--code);
+}
+.rd-depth > div > div { flex:0 0 100%; background:var(--border); border-radius:4px; }
+.rd-depth i { display:block; height:7px; border-radius:4px; background:var(--muted); }
+.rd-depth [data-chosen=true] { color:var(--link); background:var(--selected); border-color:currentColor; }
+.rd-depth [data-chosen=true] i { background:currentColor; }
+.rd-tests code { font:600 13px var(--mono); color:var(--link); }

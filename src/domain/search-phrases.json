@@ -1,0 +1,1379 @@
+{
+  "tasks": {
+    "windows": [
+      "read a file in windows",
+      "read a file",
+      "read files",
+      "read from a file",
+      "read a text file",
+      "file read",
+      "read file",
+      "file reading",
+      "read data from a file",
+      "read bytes from a file",
+      "read the contents of a file",
+      "program reads a file",
+      "application reads a file",
+      "which api reads a file",
+      "which windows api reads a file",
+      "a program reads a file",
+      "read file contents",
+      "read data from an open file",
+      "read bytes",
+      "read bytes from an open file"
+    ],
+    "file-open": [
+      "open a file",
+      "open files",
+      "open file",
+      "opening a file",
+      "file open",
+      "file opening",
+      "open a text file",
+      "program opens a file",
+      "application opens a file",
+      "get a file handle",
+      "open a file with createfilew",
+      "open a file using createfilew",
+      "open a file for reading",
+      "open a file in read only mode",
+      "read-only file open"
+    ],
+    "registry": [
+      "read a registry value",
+      "read the registry",
+      "query a registry value",
+      "get a registry value",
+      "read a setting",
+      "read a registry key",
+      "read registry values",
+      "read a windows registry value",
+      "read the windows registry",
+      "access a registry value",
+      "get a setting from the registry",
+      "read values from the registry",
+      "read values from the windows registry",
+      "query the registry",
+      "get registry values",
+      "query the windows registry",
+      "read registry keys",
+      "read registry value",
+      "read from the registry",
+      "read from the windows registry",
+      "access the windows registry",
+      "access the registry"
+    ],
+    "find-first": [
+      "list files",
+      "list files in a directory",
+      "list files in a folder",
+      "find a file",
+      "search a folder",
+      "browse a folder",
+      "enumerate files"
+    ],
+    "notifications": [
+      "watch a folder",
+      "watch a directory",
+      "monitor a folder",
+      "watch for file changes"
+    ],
+    "mapping": [
+      "map a file",
+      "map a file into memory",
+      "memory mapped files",
+      "memory mapped file"
+    ],
+    "metadata": [
+      "check file attributes",
+      "get file attributes",
+      "get file size",
+      "check the file size"
+    ],
+    "file-times": [
+      "compare file times",
+      "compare two timestamps"
+    ],
+    "handles": [
+      "inspect a handle",
+      "check a handle",
+      "get handle information"
+    ],
+    "process-handles": [
+      "open a process",
+      "open a process by id",
+      "get a process handle",
+      "open process",
+      "get a handle to a process"
+    ],
+    "lifetime": [
+      "get a process exit code",
+      "get process exit code",
+      "check if a process has finished",
+      "check a process exit code"
+    ],
+    "threads": [
+      "get thread priority",
+      "read thread priority",
+      "check thread priority"
+    ],
+    "events": [
+      "wait on an event",
+      "wait for an event",
+      "wait for a signal"
+    ],
+    "event-create": [
+      "create an event",
+      "create a named event",
+      "open or create an event"
+    ],
+    "thread-cpu": [
+      "measure thread time",
+      "measure thread cpu time"
+    ],
+    "memory": [
+      "allocate memory",
+      "allocate virtual memory",
+      "reserve memory",
+      "commit memory",
+      "reserve virtual memory",
+      "allocate a page",
+      "allocate pages",
+      "reserve a page"
+    ],
+    "services": [
+      "query a service",
+      "check a service",
+      "check service status",
+      "check a service status",
+      "check whether a service is running",
+      "get service status",
+      "read service status",
+      "query service status",
+      "check a windows service",
+      "check the status of a service",
+      "check if a service is running"
+    ],
+    "dns": [
+      "resolve a host name",
+      "resolve a hostname",
+      "look up a host name",
+      "look up a hostname",
+      "resolve a domain name",
+      "dns lookup",
+      "resolve a dns name",
+      "look up a domain",
+      "look up a dns name"
+    ],
+    "network": [
+      "open a socket",
+      "create a socket",
+      "choose a socket type",
+      "create a tcp socket",
+      "create a network socket",
+      "open a tcp socket"
+    ],
+    "web": [
+      "read http headers",
+      "get an http status code",
+      "check the http status"
+    ],
+    "url-parts": [
+      "parse a url",
+      "split a url"
+    ],
+    "print-document": [
+      "print a document",
+      "print a page"
+    ],
+    "console-read": [
+      "read console input",
+      "read the console"
+    ],
+    "message-result": [
+      "get a window message",
+      "read a window message",
+      "get messages"
+    ],
+    "screen-client": [
+      "convert screen coordinates",
+      "convert screen to client coordinates"
+    ],
+    "unicode": [
+      "convert utf-8 to utf-16",
+      "convert utf8 to utf16",
+      "decode utf-8"
+    ],
+    "settings-text": [
+      "expand environment variables",
+      "expand an environment variable"
+    ],
+    "temporary-path": [
+      "find the temporary folder",
+      "find the temp folder",
+      "get the temp path"
+    ],
+    "time-zones": [
+      "convert utc to local time",
+      "convert a time to local time"
+    ],
+    "power": [
+      "check the battery",
+      "check battery status",
+      "check the power status"
+    ],
+    "command-arguments": [
+      "parse command line arguments",
+      "split the command line",
+      "parse a command line"
+    ],
+    "account-names": [
+      "get my user name",
+      "get the username",
+      "get a user name",
+      "read a user name"
+    ],
+    "shell": [
+      "get a known folder",
+      "find a known folder"
+    ],
+    "ipc": [
+      "peek at a pipe",
+      "peek at a named pipe",
+      "peek into a named pipe"
+    ],
+    "winsock-version": [
+      "start winsock",
+      "initialize winsock"
+    ],
+    "com": [
+      "initialise com",
+      "use com",
+      "initialize com for a thread"
+    ],
+    "win32": [
+      "find the page size",
+      "get the system page size",
+      "get the page size"
+    ]
+  },
+  "operations": {
+    "seek": [
+      "move the file pointer",
+      "seek in a file",
+      "change the file offset",
+      "seek within a file",
+      "move a file cursor",
+      "set the file pointer"
+    ],
+    "read": [
+      "read bytes at the file cursor"
+    ],
+    "signalManual": [
+      "signal a manual reset event",
+      "set a manual reset event",
+      "signal a manual-reset event"
+    ],
+    "checkManual": [
+      "wait for a manual reset event"
+    ],
+    "resetManual": [
+      "reset an event",
+      "reset a manual reset event"
+    ],
+    "signalAuto": [
+      "signal an auto reset event",
+      "signal an auto-reset event"
+    ],
+    "checkAuto": [
+      "wait for an auto reset event"
+    ],
+    "resetAuto": [
+      "reset an auto reset event"
+    ],
+    "take": [
+      "wait on a semaphore",
+      "acquire a semaphore",
+      "wait for a semaphore"
+    ],
+    "release": [
+      "release a semaphore",
+      "increment a semaphore"
+    ],
+    "sta": [
+      "initialize com",
+      "initialize an sta",
+      "initialize a single threaded apartment"
+    ],
+    "mta": [
+      "initialize an mta",
+      "initialize a multithreaded apartment"
+    ],
+    "leave": [
+      "uninitialize com",
+      "clean up com"
+    ],
+    "move": [
+      "move the drawing position",
+      "move a gdi pen"
+    ],
+    "line": [
+      "draw a line",
+      "draw a straight line",
+      "draw a line using gdi"
+    ],
+    "position": [
+      "get the current drawing position",
+      "get the pen position"
+    ],
+    "count": [
+      "count console events",
+      "count console input events"
+    ],
+    "peek": [
+      "peek at console input",
+      "peek at the console"
+    ],
+    "pop": [
+      "remove a console input event"
+    ],
+    "packetCount": [
+      "get the next audio packet size"
+    ],
+    "acquirePacket": [
+      "get an audio capture buffer",
+      "get an audio packet"
+    ],
+    "releasePacket": [
+      "release an audio buffer"
+    ],
+    "beginDoc": [
+      "start a print job",
+      "start a print document"
+    ],
+    "openPage": [
+      "start a printed page"
+    ],
+    "pageLabel": [
+      "draw text with gdi",
+      "print text on a page"
+    ],
+    "closePage": [
+      "end a printed page"
+    ],
+    "finishDoc": [
+      "end a print job",
+      "finish a print document"
+    ],
+    "allocA": [
+      "allocate from the heap",
+      "allocate heap memory",
+      "allocate a heap block"
+    ],
+    "sizeA": [
+      "get a heap block size",
+      "measure a heap block"
+    ],
+    "freeA": [
+      "free a heap block",
+      "free heap memory"
+    ],
+    "allocB": [
+      "allocate a second heap block"
+    ],
+    "sizeB": [
+      "measure the second heap block"
+    ],
+    "freeB": [
+      "free the second heap block"
+    ],
+    "enterLock": [
+      "try to enter a critical section",
+      "try a critical section"
+    ],
+    "leaveLock": [
+      "leave a critical section"
+    ],
+    "commitPage": [
+      "commit a page",
+      "commit virtual memory"
+    ],
+    "uncommitPage": [
+      "decommit a page",
+      "decommit memory"
+    ],
+    "readPage": [
+      "query a memory region",
+      "query virtual memory"
+    ],
+    "getPosted": [
+      "retrieve a posted message",
+      "remove a window message"
+    ],
+    "translateKey": [
+      "translate a keyboard message",
+      "translate a key message"
+    ],
+    "sendPosted": [
+      "dispatch a message",
+      "dispatch a window message"
+    ],
+    "previewPipe": [
+      "preview a pipe message"
+    ],
+    "readPiece": [
+      "read a pipe message",
+      "read a message from a pipe",
+      "read from a named pipe"
+    ],
+    "slotRead": [
+      "get a tls value",
+      "read thread local storage"
+    ],
+    "slotError": [
+      "check the error after tlsgetvalue"
+    ],
+    "slotSet": [
+      "set a tls value",
+      "set thread local storage"
+    ],
+    "slotFree": [
+      "free a tls index"
+    ],
+    "batchNext": [
+      "fetch wmi results",
+      "read a batch of wmi results"
+    ],
+    "releaseRow": [
+      "release a wmi result"
+    ],
+    "getView": [
+      "query a com interface",
+      "get another com interface"
+    ],
+    "keepView": [
+      "increment a com reference count",
+      "add a com reference"
+    ],
+    "dropOriginal": [
+      "release the original com interface"
+    ],
+    "dropView": [
+      "release a com interface",
+      "release a com reference"
+    ],
+    "markRect": [
+      "invalidate a rectangle",
+      "invalidate a window",
+      "request a repaint"
+    ],
+    "readBounds": [
+      "get the update rectangle"
+    ],
+    "openPaint": [
+      "begin painting",
+      "paint a window",
+      "handle wm_paint"
+    ],
+    "closePaint": [
+      "finish painting",
+      "end painting"
+    ],
+    "takeSample": [
+      "collect performance data",
+      "sample a performance counter"
+    ],
+    "showRate": [
+      "format a performance counter"
+    ],
+    "nodeParent": [
+      "get a parent device",
+      "find a parent device"
+    ],
+    "nodeChild": [
+      "get a child device",
+      "find a child device"
+    ],
+    "nodeNext": [
+      "find a sibling device",
+      "get a sibling device"
+    ],
+    "pollLock": [
+      "acquire a mutex",
+      "wait for a mutex"
+    ],
+    "dropLock": [
+      "release a mutex"
+    ],
+    "getLow": [
+      "get the lower bound of a safearray"
+    ],
+    "getHigh": [
+      "get the upper bound of a safearray"
+    ],
+    "arrayItem": [
+      "read a safearray element",
+      "get an element from a safearray"
+    ],
+    "newText": [
+      "allocate a bstr",
+      "create a bstr"
+    ],
+    "countText": [
+      "get the length of a bstr",
+      "measure a bstr"
+    ],
+    "scanText": [
+      "measure a null terminated string"
+    ],
+    "freeText": [
+      "free a bstr"
+    ],
+    "jobCount": [
+      "show progress on the taskbar",
+      "set taskbar progress"
+    ],
+    "pauseJob": [
+      "pause taskbar progress"
+    ],
+    "resumeJob": [
+      "resume taskbar progress"
+    ],
+    "hideJob": [
+      "hide taskbar progress"
+    ],
+    "setWrap": [
+      "wrap text",
+      "set word wrapping"
+    ],
+    "textMetrics": [
+      "measure wrapped text"
+    ],
+    "fileFirst": [
+      "find a matching file"
+    ],
+    "fileNext": [
+      "find the next file",
+      "enumerate the next file"
+    ],
+    "fileError": [
+      "check the end of a file search"
+    ],
+    "fileEnd": [
+      "close a file search"
+    ],
+    "receiveReply": [
+      "receive an http response"
+    ],
+    "readyBytes": [
+      "check available response bytes"
+    ],
+    "readReply": [
+      "read an http response",
+      "read an http response body",
+      "read response data with winhttp"
+    ],
+    "endReply": [
+      "close a winhttp request"
+    ],
+    "beginClip": [
+      "open the clipboard",
+      "open a clipboard"
+    ],
+    "borrowClip": [
+      "get clipboard data",
+      "read the clipboard",
+      "read text from the clipboard",
+      "get clipboard text",
+      "read clipboard data",
+      "read from the clipboard"
+    ],
+    "holdClip": [
+      "lock clipboard data"
+    ],
+    "dropClip": [
+      "unlock clipboard data"
+    ],
+    "checkClip": [
+      "check the return value of globalunlock"
+    ],
+    "finishClip": [
+      "close the clipboard"
+    ],
+    "lookupRes": [
+      "find an embedded resource",
+      "find a resource"
+    ],
+    "sizeRes": [
+      "get a resource size",
+      "measure a resource"
+    ],
+    "loadRes": [
+      "load a resource",
+      "load an embedded resource"
+    ],
+    "viewRes": [
+      "read a resource",
+      "get a resource pointer"
+    ],
+    "peekLoop": [
+      "peek at a window message",
+      "peek at the message queue"
+    ],
+    "askExit": [
+      "post a quit message",
+      "post wm_quit",
+      "quit a message loop"
+    ],
+    "readLoop": [
+      "get wm_quit",
+      "receive wm_quit"
+    ],
+    "startClock": [
+      "set a waitable timer",
+      "arm a timer",
+      "set a one shot timer"
+    ],
+    "waitClock": [
+      "wait for a timer",
+      "wait for a waitable timer"
+    ],
+    "stopClock": [
+      "cancel a waitable timer"
+    ],
+    "claimPower": [
+      "set a power request",
+      "make a power request"
+    ],
+    "dropPower": [
+      "clear a power request"
+    ],
+    "closePower": [
+      "close a power request"
+    ],
+    "sendStatus": [
+      "set service status",
+      "report service status"
+    ],
+    "seeStatus": [
+      "check a service checkpoint"
+    ],
+    "keyInfo": [
+      "get registry key information"
+    ],
+    "valueAt": [
+      "enumerate registry values",
+      "list registry values"
+    ],
+    "keyEnd": [
+      "close a registry key"
+    ],
+    "takeEvents": [
+      "read event log entries",
+      "get a batch of events"
+    ],
+    "closeEvent": [
+      "close an event log handle"
+    ],
+    "eventError": [
+      "check the end of an event log query"
+    ],
+    "endQuery": [
+      "close an event log query"
+    ],
+    "mixShape": [
+      "combine two regions",
+      "combine gdi regions"
+    ],
+    "shapeBounds": [
+      "get the bounding box of a region"
+    ],
+    "hitShape": [
+      "test a point in a region"
+    ],
+    "toLocal": [
+      "convert a screen point to client coordinates"
+    ],
+    "tileHit": [
+      "check if a point is inside a rectangle",
+      "test a point in a rectangle"
+    ],
+    "toDesktop": [
+      "convert client to screen coordinates",
+      "convert client coordinates to screen coordinates"
+    ],
+    "openWinsock": [
+      "negotiate a winsock version"
+    ],
+    "closeWinsock": [
+      "clean up winsock"
+    ],
+    "readProperty": [
+      "read a shell property"
+    ],
+    "clearProperty": [
+      "clear a propvariant"
+    ],
+    "timeWorker": [
+      "get thread times"
+    ],
+    "timeJob": [
+      "get process times",
+      "measure process cpu time"
+    ],
+    "drainObjects": [
+      "read powershell output"
+    ],
+    "pushObject": [
+      "add a powershell object"
+    ],
+    "finishObjects": [
+      "complete a powershell collection"
+    ],
+    "openViewer": [
+      "open a process handle",
+      "obtain a handle to a process"
+    ],
+    "readViewerPid": [
+      "get a process id",
+      "get the process id from a handle"
+    ],
+    "closeViewer": [
+      "close a process handle"
+    ],
+    "registerView": [
+      "register a window class",
+      "register a win32 window class",
+      "register a class for a window"
+    ],
+    "newView": [
+      "create a window",
+      "create a win32 window",
+      "create a desktop window",
+      "create a gui window",
+      "make a window",
+      "open a window",
+      "create a hidden window",
+      "create a windows application window",
+      "make a desktop window",
+      "create a native window",
+      "create a new window"
+    ],
+    "renameView": [
+      "change a window title",
+      "set the window title",
+      "set a window title",
+      "change the title of a window",
+      "change the window title",
+      "rename a window",
+      "set the title of a window"
+    ],
+    "showView": [
+      "show a window",
+      "show the window",
+      "hide a window",
+      "hide the window",
+      "make a window visible"
+    ],
+    "checkView": [
+      "check if a window is visible",
+      "check window visibility",
+      "tell if a window is visible",
+      "check whether a window is visible"
+    ],
+    "measureView": [
+      "measure a window client area",
+      "get the client area",
+      "get the client rectangle",
+      "measure the client area",
+      "get the client size",
+      "get the client rect",
+      "get a client rectangle",
+      "get the size of the client area"
+    ],
+    "destroyView": [
+      "destroy a window",
+      "destroy a win32 window",
+      "close a window",
+      "close the window"
+    ],
+    "releaseView": [
+      "unregister a window class",
+      "unregister a win32 window class"
+    ],
+    "startChild": [
+      "start a process",
+      "start a child process",
+      "create a process",
+      "create a child process",
+      "launch a process",
+      "launch a program",
+      "launch an app",
+      "launch an application",
+      "start a program",
+      "start a windows program",
+      "start an application",
+      "start an app",
+      "run a program",
+      "create process",
+      "spawn a process",
+      "run an executable",
+      "start a new process",
+      "create a new process"
+    ],
+    "closePrimary": [
+      "close the primary thread handle",
+      "release the primary thread handle"
+    ],
+    "waitChild": [
+      "wait for a process",
+      "wait for a child process",
+      "wait for a process to exit",
+      "wait for a child to finish",
+      "wait for a program to finish"
+    ],
+    "statusChild": [
+      "read a child exit code",
+      "read the child exit code",
+      "get the exit code of a child process",
+      "read a process exit code"
+    ],
+    "closeChild": [
+      "close the child handle",
+      "release the process handle"
+    ],
+    "startWorker": [
+      "start a thread",
+      "create a thread",
+      "create thread",
+      "create a new thread",
+      "create a windows thread",
+      "create a worker thread",
+      "start a worker",
+      "start a worker thread",
+      "launch a thread",
+      "run a thread",
+      "spawn a thread",
+      "start a new thread",
+      "start a background thread",
+      "create a background thread",
+      "start a local thread"
+    ],
+    "idWorker": [
+      "get a thread id",
+      "read a thread id",
+      "get the thread id from a handle"
+    ],
+    "ownerWorker": [
+      "get the process id of a thread",
+      "find the owner of a thread",
+      "identify a thread owner",
+      "find the process that owns a thread"
+    ],
+    "waitWorker": [
+      "wait for a thread",
+      "wait for a thread to exit",
+      "wait for a worker",
+      "join a thread",
+      "wait for a worker thread"
+    ],
+    "statusWorker": [
+      "read a thread exit code",
+      "get a thread exit code",
+      "get thread exit code",
+      "read the result of a thread",
+      "get a thread return value"
+    ],
+    "closeWorker": [
+      "close a thread handle",
+      "release a thread handle"
+    ],
+    "openBook": [
+      "open a shared file",
+      "open a file for shared reading",
+      "open a file with read sharing",
+      "share a file for reading",
+      "retry a file open",
+      "open a file exclusively",
+      "handle a sharing violation"
+    ],
+    "readBook": [
+      "read a shared file",
+      "read through a cached file",
+      "read until end of file",
+      "read a file to the end",
+      "check for end of file",
+      "detect the end of a file",
+      "read to eof",
+      "read a file in chunks"
+    ],
+    "closeBook": [
+      "close a file",
+      "close a file handle",
+      "release a file handle",
+      "close a shared file"
+    ],
+    "reservePair": [
+      "reserve an address range",
+      "reserve two pages",
+      "reserve a range of pages",
+      "reserve address space",
+      "reserve pages",
+      "reserve virtual address space"
+    ],
+    "commitOne": [
+      "commit one page",
+      "commit a reserved page",
+      "commit a memory page",
+      "commit a page of memory"
+    ],
+    "inspectPage": [
+      "query a page",
+      "check a page state",
+      "query a reserved page",
+      "find the size of a memory region",
+      "query a page of memory"
+    ],
+    "dropOne": [
+      "decommit one page",
+      "decommit a memory page",
+      "decommit a single page",
+      "decommit a page of memory"
+    ],
+    "releasePair": [
+      "release a reservation",
+      "release virtual memory",
+      "release an address range",
+      "release reserved memory",
+      "free virtual memory",
+      "release reserved pages"
+    ],
+    "openSetting": [
+      "open a registry key",
+      "open a settings key",
+      "open a key for reading"
+    ],
+    "sizeSetting": [
+      "query the size of a registry value",
+      "get the size of a registry value",
+      "size a registry buffer",
+      "measure a registry value"
+    ],
+    "readSetting": [
+      "read a dword",
+      "read a registry dword",
+      "read a dword from the registry",
+      "retry a registry read",
+      "read a dword value"
+    ],
+    "closeSetting": [
+      "close the settings key",
+      "close a settings key",
+      "close the registry key after reading"
+    ],
+    "receiveWord": [
+      "peek at a socket",
+      "peek at socket data",
+      "peek at a tcp stream",
+      "receive data on a socket",
+      "read from a socket",
+      "read a tcp stream",
+      "receive data over tcp",
+      "detect the end of a stream",
+      "read socket data",
+      "receive a tcp message",
+      "peek without consuming data",
+      "detect a graceful disconnect"
+    ],
+    "endStream": [
+      "close a socket",
+      "close a tcp socket",
+      "release a socket",
+      "close a winsock socket"
+    ]
+  },
+  "topics": {
+    "windows": [
+      "windows",
+      "windows nt",
+      "windows architecture",
+      "architecture of windows",
+      "microsoft windows",
+      "windows internals",
+      "windows components",
+      "windows architecture basics",
+      "windows fundamentals",
+      "windows basics",
+      "windows os",
+      "architecture explorer",
+      "windows operating system",
+      "why did my read return fewer bytes",
+      "why does readfile return fewer bytes",
+      "why did my read return fewer bytes than requested",
+      "why did readfile return fewer bytes than requested",
+      "what is a short read",
+      "can a successful read return fewer bytes than requested",
+      "short read",
+      "architecture",
+      "microsoft windows architecture",
+      "windows nt architecture",
+      "windows desktop",
+      "os architecture",
+      "windows kernel architecture",
+      "microsoft windows internals",
+      "windows system components",
+      "windows desktop architecture",
+      "structure of windows",
+      "how windows works"
+    ],
+    "boot": [
+      "windows boot sequence",
+      "windows boot process",
+      "windows startup",
+      "starting windows",
+      "boot windows",
+      "windows boot",
+      "windows start",
+      "windows starts",
+      "windows start up",
+      "windows boot up",
+      "turn on my computer",
+      "turn on my pc",
+      "start my pc",
+      "boot sequence",
+      "boot process",
+      "operating system startup",
+      "startup sequence"
+    ],
+    "threads": [
+      "processes and threads",
+      "process and thread",
+      "windows threads",
+      "windows processes",
+      "thread scheduling",
+      "schedule threads",
+      "multiprocessing",
+      "multithreading",
+      "multithreading in windows",
+      "thread management"
+    ],
+    "services": [
+      "windows services",
+      "manage services"
+    ],
+    "directory": [
+      "active directory",
+      "ad ds",
+      "directory services",
+      "windows active directory"
+    ],
+    "security": [
+      "windows access control",
+      "access control",
+      "windows permissions",
+      "file permissions",
+      "access checks",
+      "windows security",
+      "security model",
+      "windows security model"
+    ],
+    "drivers": [
+      "device driver",
+      "driver stack",
+      "windows drivers",
+      "drivers",
+      "driver",
+      "device drivers",
+      "device tree",
+      "hardware drivers",
+      "kernel drivers"
+    ],
+    "ps-objects": [
+      "powershell",
+      "power shell",
+      "powershell pipeline",
+      "windows powershell",
+      "powershell objects",
+      "use powershell"
+    ],
+    "network": [
+      "networking",
+      "windows networking",
+      "network",
+      "network sockets",
+      "sockets",
+      "network stack",
+      "windows network stack",
+      "network infrastructure"
+    ],
+    "windows-ui": [
+      "make a window",
+      "open a window",
+      "create a window",
+      "creating a window",
+      "windows gui",
+      "window",
+      "window controls",
+      "window creation",
+      "interact with a window",
+      "windows user interface",
+      "graphical user interface"
+    ],
+    "registry": [
+      "access the registry",
+      "access the windows registry",
+      "windows registry",
+      "registry",
+      "registry values",
+      "windows registry values"
+    ],
+    "memory": [
+      "memory management",
+      "windows memory management",
+      "virtual memory",
+      "memory",
+      "manage memory",
+      "windows memory manager"
+    ],
+    "logging": [
+      "windows event log",
+      "event log",
+      "event logs",
+      "windows events"
+    ],
+    "storage": [
+      "storage",
+      "disk storage",
+      "storage stack",
+      "volumes",
+      "windows storage",
+      "storage drivers",
+      "windows file system",
+      "windows file systems"
+    ],
+    "win32": [
+      "win32 api",
+      "windows api",
+      "win32",
+      "windows apis",
+      "api",
+      "win32 apis",
+      "microsoft win32",
+      "win32 programming"
+    ],
+    "ipc": [
+      "process communication",
+      "interprocess communication",
+      "ipc",
+      "named pipes",
+      "inter-process communication",
+      "communication between processes"
+    ],
+    "account-names": [
+      "log in",
+      "windows login",
+      "windows logon",
+      "windows sign in",
+      "sign in",
+      "domain sign in",
+      "log on",
+      "sign in to windows",
+      "log in to windows"
+    ],
+    "overlapped-read": [
+      "overlapped i/o",
+      "asynchronous file i/o",
+      "asynchronous read",
+      "overlapped read"
+    ],
+    "process-handles": [
+      "process handles"
+    ],
+    "event-lifetime": [
+      "event handles",
+      "event lifetime"
+    ],
+    "caching": [
+      "file cache",
+      "windows file cache",
+      "file caching",
+      "read a cached file"
+    ],
+    "find-first": [
+      "directory listing",
+      "browsing a folder"
+    ],
+    "mapped-drive": [
+      "mapped drives",
+      "mapped network drives",
+      "mapped network drive",
+      "mapped drive"
+    ],
+    "wsl-registration": [
+      "wsl",
+      "linux on windows",
+      "windows subsystem for linux"
+    ],
+    "updates": [
+      "windows update",
+      "windows updates",
+      "update windows"
+    ],
+    "hyperv": [
+      "virtual machines",
+      "hyper v",
+      "hyper-v",
+      "windows virtualization"
+    ],
+    "system-architecture": [
+      "windows system architecture",
+      "system architecture",
+      "system information",
+      "processor architecture"
+    ],
+    "graphics": [
+      "graphics drivers",
+      "display drivers",
+      "graphic drivers",
+      "gpu driver",
+      "graphics driver",
+      "render the desktop",
+      "desktop graphics",
+      "desktop composition",
+      "gui and graphics",
+      "windows graphics",
+      "windows graphics architecture"
+    ],
+    "find-extension": [
+      "file extensions",
+      "file name extensions",
+      "file extension",
+      "filename extension",
+      "filename extensions"
+    ],
+    "lifetime": [
+      "process lifetime",
+      "child processes",
+      "child process",
+      "how a process starts",
+      "how a program starts",
+      "process termination",
+      "process exit codes",
+      "process creation"
+    ],
+    "thread-owner": [
+      "thread creation",
+      "thread ownership",
+      "worker thread",
+      "worker threads",
+      "creating threads"
+    ],
+    "native": [
+      "windows native api",
+      "native system services",
+      "native apis",
+      "windows native apis",
+      "native api layer"
+    ],
+    "com": [
+      "com and rpc",
+      "com rpc",
+      "component object model",
+      "com programming"
+    ]
+  },
+  "terms": {
+    "kernel32": "kernel32.dll",
+    "user32": "user32.dll",
+    "advapi32": "advapi32.dll",
+    "gdi32": "gdi32.dll",
+    "user-mode": "user mode",
+    "kernel-mode": "kernel mode",
+    "kernel space": "kernel mode",
+    "cpu": "processor",
+    "io manager": "i/o manager",
+    "io request packet": "i/o request packet",
+    "system service call": "system call",
+    "system calls": "system call",
+    "dotnet": ".net",
+    "dynamic link library": "dynamic-link library",
+    "filesystem": "file system",
+    "filesystems": "file system",
+    "file systems": "file system",
+    "windows process": "process",
+    "windows thread": "thread",
+    "windows memory manager": "memory manager",
+    "windows device driver": "device driver",
+    "windows driver": "device driver",
+    "windows file handle": "file handle",
+    "computer memory": "physical memory",
+    "processes": "process",
+    "threads": "thread",
+    "dlls": "dll",
+    "file handles": "file handle",
+    "device drivers": "device driver",
+    "windows services": "windows service",
+    "syscalls": "system call",
+    "gpu": "graphics processor",
+    "network card": "network adapter",
+    "registry keys": "registry key",
+    "access tokens": "access token",
+    "windows architecture basics": "windows architecture",
+    "input output manager": "i/o manager",
+    "dll file": "dll",
+    "user-mode code": "user mode",
+    "kernel-mode code": "kernel mode",
+    "process creation api": "createprocessw"
+  },
+  "exampleTopics": {
+    "registry": [
+      "windows registry",
+      "registry values",
+      "windows registry values"
+    ],
+    "native": [
+      "windows native api",
+      "native apis",
+      "windows native apis"
+    ],
+    "win32": [
+      "windows api",
+      "windows apis",
+      "win32 api",
+      "win32 apis"
+    ],
+    "services": [
+      "windows service",
+      "windows services",
+      "service"
+    ],
+    "com": [
+      "com",
+      "com programming",
+      "component object model"
+    ],
+    "dns": [
+      "dns"
+    ],
+    "ipc": [
+      "interprocess communication",
+      "inter-process communication",
+      "named pipes"
+    ],
+    "network": [
+      "windows networking",
+      "network",
+      "network sockets",
+      "sockets"
+    ],
+    "windows-ui": [
+      "window",
+      "windows gui",
+      "window controls"
+    ],
+    "file-open": [
+      "file",
+      "files"
+    ]
+  }
+}

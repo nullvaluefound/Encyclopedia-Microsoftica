@@ -1,0 +1,18 @@
+.uia-figure { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; color:var(--ink2); font-size:13px; text-align:left; overflow-wrap:anywhere; }
+.uia-figure .chip-readout { display:grid; gap:5px; line-height:1.5; }
+.uia-facts { display:grid; gap:4px; }
+.uia-facts div,.uia-contract b { background:var(--bench); border:1px solid var(--border); padding:9px; border-radius:5px; }
+.uia-facts div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; }
+.uia-facts [data-active=true] { background:var(--selected); color:var(--link); border-color:var(--link); }
+.uia-contract { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr); align-items:center; text-align:center; gap:4px; }
+.uia-contract b { padding-inline:3px; }
+.uia-contract svg { color:var(--link); }
+.uia-label,.uia-range { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.uia-label span:last-child { color:var(--ink); margin-left:auto; }
+.uia-label [data-state] { font:700 19px var(--mono); display:grid; place-items:center; width:22px; height:22px; border:2px solid var(--control); border-radius:4px; }
+.uia-label [data-state]:not([data-state=Off]) { border-color:var(--link); background:var(--selected); color:var(--link); }
+.uia-range progress { flex:1; min-width:42px; height:14px; color:var(--complete); }
+@media(prefers-reduced-motion:no-preference) {
+  .shell:not([data-reduced=true]) .uia-range progress::-webkit-progress-value { animation:uia-fill .35s ease-out; }
+}
+@keyframes uia-fill { from { width:0; } }

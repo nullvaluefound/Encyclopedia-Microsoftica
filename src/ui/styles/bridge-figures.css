@@ -1,0 +1,6 @@
+.bridge-hold { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.bridge-hold b { padding:14px 6px; border-radius:5px; border:1px solid currentColor; background:var(--selected); color:var(--link); text-align:center; box-shadow:inset 0 -4px currentColor; }
+.bridge-hold [data-empty=true] { color:var(--ink2); background:none; border-style:dashed; box-shadow:none; }
+@media(prefers-reduced-motion:no-preference){
+  .shell:not([data-reduced=true]) .bridge-hold [data-empty=false] { animation:figure-enter .24s ease-out; }
+}

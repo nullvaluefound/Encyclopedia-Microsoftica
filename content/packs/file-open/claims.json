@@ -1,0 +1,916 @@
+[
+  {
+    "id": "claim.createfilew-contract",
+    "kind": "claim",
+    "order": 10,
+    "aliases": [
+      "supported file-open contract"
+    ],
+    "reviewState": "verified",
+    "subjectId": "component.createfilew",
+    "statement": "CreateFileW is the supported application-facing call used here to request a handle for an existing local file.",
+    "sourceIds": [
+      "source.createfilew"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The function contract directly defines the operation and returned handle."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Read-only local OPEN_EXISTING",
+      "conditions": [
+        "target exists"
+      ],
+      "exclusions": [
+        "creation",
+        "overwrite",
+        "remote paths"
+      ]
+    }
+  },
+  {
+    "id": "claim.open-existing",
+    "kind": "claim",
+    "order": 20,
+    "aliases": [
+      "OPEN_EXISTING behavior"
+    ],
+    "reviewState": "verified",
+    "subjectId": "component.createfilew",
+    "statement": "OPEN_EXISTING requests that the target be opened only when it already exists. A missing target produces failure.",
+    "sourceIds": [
+      "source.createfilew"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The disposition table states the existing and missing target behavior."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Local OPEN_EXISTING",
+      "conditions": [
+        "dwCreationDisposition=OPEN_EXISTING"
+      ],
+      "exclusions": [
+        "CREATE_ALWAYS",
+        "CREATE_NEW",
+        "OPEN_ALWAYS",
+        "TRUNCATE_EXISTING"
+      ]
+    }
+  },
+  {
+    "id": "claim.user-native-handoff",
+    "kind": "claim",
+    "order": 30,
+    "aliases": [
+      "Kernel32 to Ntdll handoff"
+    ],
+    "reviewState": "verified",
+    "subjectId": "component.ntdll",
+    "statement": "In the documented security scenario, Kernel32 passes the request to Ntdll, which prepares the NT-form name and calls NtCreateFile.",
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Microsoft documents this handoff explicitly in scenario steps two and three."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Teaching path for a valid Win32 file name",
+      "conditions": [
+        "user-mode request"
+      ],
+      "exclusions": [
+        "export forwarding details",
+        "build-specific implementation"
+      ]
+    }
+  },
+  {
+    "id": "claim.io-object-collaboration",
+    "kind": "claim",
+    "order": 40,
+    "aliases": [
+      "I/O and Object Manager collaboration"
+    ],
+    "reviewState": "verified",
+    "subjectId": "component.io-manager",
+    "statement": "The I/O Manager handles NtCreateFile and collaborates with the Object Manager to resolve the object path and owning object type.",
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The security-model scenario names both managers and their respective handoff responsibilities."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "File-handle creation path",
+      "conditions": [
+        "valid object path"
+      ],
+      "exclusions": [
+        "all Object Manager operations"
+      ]
+    }
+  },
+  {
+    "id": "claim.access-checks",
+    "kind": "claim",
+    "order": 50,
+    "aliases": [
+      "file-open access validation"
+    ],
+    "reviewState": "verified",
+    "subjectId": "component.access-checks",
+    "statement": "The modeled path preserves traversal, device-object, and driver-namespace checks instead of treating access as one undifferentiated decision.",
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The source assigns checks to the Object Manager, I/O Manager, and responsible driver."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Requested read access succeeds",
+      "conditions": [
+        "caller has required rights"
+      ],
+      "exclusions": [
+        "privilege bypasses",
+        "device-specific policy"
+      ]
+    }
+  },
+  {
+    "id": "claim.irp-create",
+    "kind": "claim",
+    "order": 60,
+    "aliases": [
+      "IRP_MJ_CREATE dispatch"
+    ],
+    "reviewState": "verified",
+    "subjectId": "component.irp-mj-create",
+    "statement": "After the access checks succeed, the I/O Manager sends an IRP_MJ_CREATE request toward the responsible device or file-system driver.",
+    "sourceIds": [
+      "source.security-file-creation",
+      "source.irp-major-codes"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The architecture scenario states the dispatch, and the IRP reference defines major function codes."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Successful access path",
+      "conditions": [
+        "required access granted"
+      ],
+      "exclusions": [
+        "other IRP major codes"
+      ]
+    }
+  },
+  {
+    "id": "claim.driver-stack-conditional",
+    "kind": "claim",
+    "order": 70,
+    "aliases": [
+      "conditional storage participation"
+    ],
+    "reviewState": "verified",
+    "subjectId": "component.device-stack",
+    "statement": "A layered driver stack can participate beneath the file system, but its exact members and ordering depend on the target and installed configuration.",
+    "sourceIds": [
+      "source.io-stack-locations",
+      "source.driver-stacks"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "medium",
+      "rationale": "Microsoft documents layered stacks while warning that request paths and attached drivers vary."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Local file backed by a device stack",
+      "conditions": [
+        "lower driver participation required"
+      ],
+      "exclusions": [
+        "one universal stack",
+        "filter-specific ordering"
+      ]
+    }
+  },
+  {
+    "id": "claim.completion",
+    "kind": "claim",
+    "order": 80,
+    "aliases": [
+      "modeled completion return"
+    ],
+    "reviewState": "verified",
+    "subjectId": "component.completion",
+    "statement": "“Opened existing” means the model assumes an existing file, compatible sharing and successful checks. A real CreateFileW call would return a handle at this point. The simulation produces no system handle or file data.",
+    "sourceIds": [
+      "source.createfilew",
+      "source.ntcreatefile",
+      "source.irp-completion"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "The endpoint is documented, while the single upward sequence is an intentionally simplified teaching projection."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Successful synchronous open",
+      "conditions": [
+        "request completes successfully"
+      ],
+      "exclusions": [
+        "pending asynchronous completion",
+        "error unwinding details"
+      ]
+    }
+  },
+  {
+    "id": "claim.request",
+    "kind": "claim",
+    "order": 90,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.application",
+    "statement": "The caller requests a handle before reading any file data. The modeled request assumes a local target that already exists.",
+    "sourceIds": [
+      "source.createfilew",
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Both primary sources describe an application initiating the request."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Read-only local OPEN_EXISTING",
+      "conditions": [
+        "user-mode caller"
+      ],
+      "exclusions": [
+        "kernel caller"
+      ]
+    }
+  },
+  {
+    "id": "claim.forwarding",
+    "kind": "claim",
+    "order": 100,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.kernel32",
+    "statement": "The documented path names Kernel32 as the user-mode entry layer. Forwarding details can change between Windows builds.",
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The security-model scenario explicitly names Kernel32.dll in the handoff."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Documented file creation/open path",
+      "conditions": [
+        "Win32 request"
+      ],
+      "exclusions": [
+        "export forwarding details"
+      ]
+    }
+  },
+  {
+    "id": "claim.native-contract",
+    "kind": "claim",
+    "order": 110,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.ntcreatefile",
+    "statement": "NtCreateFile describes a native open operation. Its parameters and return status belong to a different interface from the Win32 call.",
+    "sourceIds": [
+      "source.ntcreatefile",
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Microsoft documents both the function and its place in the security scenario."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Native API context for FILE_OPEN",
+      "conditions": [
+        "user-mode name NtCreateFile"
+      ],
+      "exclusions": [
+        "public app-development recommendation",
+        "ZwCreateFile differences"
+      ]
+    }
+  },
+  {
+    "id": "claim.transition",
+    "kind": "claim",
+    "order": 120,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.system-service-boundary",
+    "statement": "This map locates a transition between a user-mode request and kernel handling. It leaves the processor instructions and exact dispatch mechanism unspecified.",
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "inferred",
+    "confidence": {
+      "level": "medium",
+      "rationale": "The source places Ntdll before Ntoskrnl handling; the named boundary is a teaching abstraction."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "User-mode Native API request",
+      "conditions": [
+        "system service invoked"
+      ],
+      "exclusions": [
+        "CPU-specific dispatch mechanics"
+      ]
+    }
+  },
+  {
+    "id": "claim.path-resolution",
+    "kind": "claim",
+    "order": 130,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.object-manager",
+    "statement": "The Object Manager resolves the path and checks traversal rights. Ownership of the file or device object brings the request back to the I/O Manager.",
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The source explicitly describes object resolution and traversal-right checks."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "File object path resolution",
+      "conditions": [
+        "object path supplied"
+      ],
+      "exclusions": [
+        "reparse-specific behavior"
+      ]
+    }
+  },
+  {
+    "id": "claim.file-system",
+    "kind": "claim",
+    "order": 140,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.file-system-driver",
+    "statement": "The responsible file-system driver can check its namespace and request work from other drivers when needed.",
+    "sourceIds": [
+      "source.security-file-creation",
+      "source.io-stack-locations"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "medium",
+      "rationale": "File-system participation is documented, while exact processing varies by file system and configuration."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Local file-system target",
+      "conditions": [
+        "file-system driver owns target namespace"
+      ],
+      "exclusions": [
+        "specific NTFS/ReFS internals",
+        "filter ordering"
+      ]
+    }
+  },
+  {
+    "id": "claim.shared-read",
+    "kind": "claim",
+    "order": 150,
+    "aliases": [
+      "FILE_SHARE_READ"
+    ],
+    "reviewState": "verified",
+    "subjectId": "component.createfilew",
+    "statement": "Read access lets this handle read. FILE_SHARE_READ permits compatible readers. Choose 0 for exclusive use while the handle stays open. The model assumes no competing opens.",
+    "sourceIds": [
+      "source.createfilew"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "high",
+      "rationale": "The API defines the access and sharing rules. The absence of competing handles is an explicit lesson assumption."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Read-only local OPEN_EXISTING",
+      "conditions": [
+        "target exists"
+      ],
+      "exclusions": [
+        "creation",
+        "overwrite",
+        "remote paths"
+      ]
+    }
+  },
+  {
+    "id": "claim.file-handle",
+    "kind": "claim",
+    "order": 160,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.application",
+    "statement": "A handle lets the program refer to the open file. Windows looks up that value in a handle table, so the program can use a resource without managing its internal representation.",
+    "sourceIds": [
+      "source.handles",
+      "source.open-files"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Microsoft describes how handles refer to objects and how a file handle is used."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Receiving a valid file handle",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    }
+  },
+  {
+    "id": "claim.read-data",
+    "kind": "claim",
+    "order": 170,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.application",
+    "statement": "Opening the file gives the caller a handle. A separate call such as ReadFile uses that handle and a buffer to ask for bytes. This walkthrough stops before that second request.",
+    "sourceIds": [
+      "source.readfile",
+      "source.createfilew"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The two documented APIs have distinct parameters and results."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Reading after a successful open",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    }
+  },
+  {
+    "id": "claim.share-conflict",
+    "kind": "claim",
+    "order": 180,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.createfilew",
+    "statement": "Suppose one reader holds the file open with FILE_SHARE_READ. A second reader can request compatible sharing. If that second reader insists on zero sharing, its request conflicts with the first reader’s access.",
+    "sourceIds": [
+      "source.createfilew",
+      "source.open-files"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The sharing rules apply to both existing and requested access modes."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Two read-only opens with all other checks passing",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    }
+  },
+  {
+    "id": "claim.open-failed",
+    "kind": "claim",
+    "order": 190,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.createfilew",
+    "statement": "If the named file is missing from an existing folder, OPEN_EXISTING cannot create it. CreateFileW returns INVALID_HANDLE_VALUE on failure. A program can call GetLastError immediately for the reason.",
+    "sourceIds": [
+      "source.createfilew",
+      "source.open-files"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The Win32 documentation specifies both the failure value and the follow-up function."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Failure comparison outside the successful trace",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    }
+  },
+  {
+    "id": "claim.user-kernel",
+    "kind": "claim",
+    "order": 200,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.system-service-boundary",
+    "statement": "The application runs in user mode with its own address space. Kernel services handle protected operating-system work. The open request crosses into that context while the application remains a user-mode program.",
+    "sourceIds": [
+      "source.mode",
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The mode overview and file-creation walkthrough explain the roles on each side."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "User-mode application requesting a local file",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    }
+  },
+  {
+    "id": "claim.kernel-mode",
+    "kind": "claim",
+    "order": 210,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.io-manager",
+    "statement": "The I/O Manager receives the request in kernel mode. Kernel-mode code shares a system address space. Windows can also support drivers that run in user mode.",
+    "sourceIds": [
+      "source.mode",
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The documented scenario identifies the I/O Manager and the mode overview describes driver placement."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "The kernel side of the file-open request",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    }
+  },
+  {
+    "id": "claim.native-status",
+    "kind": "claim",
+    "order": 220,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.ntcreatefile",
+    "statement": "NtCreateFile returns an NTSTATUS and writes a successful handle through its FileHandle output parameter. The application-facing CreateFileW interface returns the handle directly on success.",
+    "sourceIds": [
+      "source.ntcreatefile",
+      "source.createfilew"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The two function signatures and return-value sections specify different results."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Comparing the public and native interfaces",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    }
+  },
+  {
+    "id": "claim.native-disposition",
+    "kind": "claim",
+    "order": 230,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.ntcreatefile",
+    "statement": "Compare the two disposition tables. FILE_OPEN on the native interface and OPEN_EXISTING on the Win32 interface both request an existing target and fail if it is absent.",
+    "sourceIds": [
+      "source.ntcreatefile",
+      "source.createfilew"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Both API tables specify the existing and missing target outcomes."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Existing file, no create or overwrite",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    }
+  },
+  {
+    "id": "claim.access-token",
+    "kind": "claim",
+    "order": 240,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.access-checks",
+    "statement": "A request for read access still needs authorization. Windows considers the requested rights, the caller’s security context and the target’s security descriptor. Allowing other readers through sharing cannot grant them permission.",
+    "sourceIds": [
+      "source.file-access",
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "File access rights and the driver security model distinguish authorization from a caller’s sharing choice."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Normal local file authorization",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    }
+  },
+  {
+    "id": "claim.create-means-open",
+    "kind": "claim",
+    "order": 250,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.irp-mj-create",
+    "statement": "Why does the request say CREATE when the file already exists? The major function identifies an open or create operation. The disposition specifies what to do when the target exists or is missing.",
+    "sourceIds": [
+      "source.create-irp",
+      "source.irp-major-codes"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Driver documentation explicitly includes opening a handle in this request type."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Existing-file open reaching the driver",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    }
+  },
+  {
+    "id": "claim.stack-location",
+    "kind": "claim",
+    "order": 260,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.file-system-driver",
+    "statement": "A request packet has stack locations for participating drivers. Each location carries the information relevant at that level. The stack of drivers involved depends on the request and target.",
+    "sourceIds": [
+      "source.io-stack-locations",
+      "source.driver-stacks"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The driver overview and the IRP stack location reference describe the two related structures."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Layered request requiring driver work",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    }
+  },
+  {
+    "id": "claim.close-file",
+    "kind": "claim",
+    "order": 270,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.completion",
+    "statement": "After a successful open, the application should release its file handle with CloseHandle when finished. Closing that handle makes it invalid for reuse. The simulator creates no system handle to release.",
+    "sourceIds": [
+      "source.closehandle",
+      "source.createfilew"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Microsoft describes handle release and invalidation for files."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "After the successful open",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    }
+  },
+  {
+    "id": "claim.sync",
+    "kind": "claim",
+    "order": 280,
+    "aliases": [],
+    "reviewState": "verified",
+    "subjectId": "component.createfilew",
+    "statement": "The example omits FILE_FLAG_OVERLAPPED. It requests a handle for synchronous I/O, where a subsequent read through that handle can wait for completion.",
+    "sourceIds": [
+      "source.createfilew",
+      "source.readfile"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The flag table and read contract define the synchronous case."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Opening without the overlapped flag",
+      "conditions": [
+        "local file example"
+      ],
+      "exclusions": [
+        "remote paths",
+        "device-specific behavior"
+      ]
+    }
+  }
+]

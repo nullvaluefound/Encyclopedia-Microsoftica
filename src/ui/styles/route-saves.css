@@ -1,0 +1,17 @@
+.route-saves { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
+.route-saves:empty { display:none; }
+.route-saves .store-walk { color:var(--link); padding:6px 9px; background:var(--bench); }
+.route-saves [data-saved=true] { color:var(--user); border-color:var(--user); }
+.route-saves small { flex-basis:100%; }
+.draft-steps .route-saves { border-top:1px solid var(--border); padding-top:6px; }
+.route-notes { display:grid; gap:8px; padding-top:8px; border-top:1px solid var(--border); margin-top:8px; }
+.route-notes .note { white-space:pre-wrap; overflow-wrap:anywhere; }
+.route-notes label { display:grid; gap:6px; min-width:0; }
+.route-notes textarea { min-height:85px; min-width:0; }
+.saved-entry .saved-walk { display:grid; gap:6px; margin-bottom:4px; }
+.saved-walk .walk-ends { display:flex; gap:5px 9px; align-items:center; flex-wrap:wrap; overflow-wrap:anywhere; }
+.walk-ends span { font-size:13px; color:var(--ink2); }
+.walk-ends span[data-reverse=true] { color:var(--boundary); }
+.sheet-links { padding-left:22px; }
+.sheet-links li { break-inside:avoid; margin-bottom:8px; }
+.sheet-links li p { margin:2px 0; }

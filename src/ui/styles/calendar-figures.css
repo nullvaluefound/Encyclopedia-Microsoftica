@@ -1,0 +1,9 @@
+.calendar-grid { display:grid; gap:5px; }
+.calendar-grid > div { display:grid; align-items:center; grid-template-columns:auto repeat(3,minmax(0,1fr)); gap:5px; }
+.calendar-grid span { padding:7px 2px; text-align:center; background:var(--bench); border:1px solid var(--border); border-radius:5px; }
+.calendar-grid span[data-missing=true] { border-style:dashed; color:var(--warning); }
+.calendar-grid span[data-pick=true] { border-color:currentColor; color:var(--link); background:var(--selected); font-weight:600; }
+.working-clock { display:block; width:100%; max-height:196px; }
+@media (forced-colors:active){
+  .working-clock { forced-color-adjust:none; --ink2:CanvasText; --muted:CanvasText; --link:LinkText; --selected:Canvas; --warning:Highlight; --complete:CanvasText; --code:Canvas; }
+}

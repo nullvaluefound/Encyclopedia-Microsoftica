@@ -1,0 +1,108 @@
+@import './illustrations.css';
+@import './hardware.css';
+@import './directory.css';
+@import './controls.css';
+.shell .workpad { container:workpad / inline-size; }
+.visual-model {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:0;
+  background:var(--bench); min-height:0; flex:1; overflow-wrap:anywhere;
+}
+.visual-model section { padding:10px 14px; scrollbar-width:thin; scrollbar-color:var(--border) transparent; }
+.visual-model section:focus-visible { outline-offset:-3px; }
+.model-controls { border-right:1px solid var(--panel-line); }
+.model-controls .switch-model-panel,.model-selected { display:none; }
+@media(width < 1199.5px) {
+  @container workpad (max-width:560px) {
+    .visual-model[data-panel=result] > .model-controls,
+    .visual-model[data-panel=inputs] > .model-readout { display:none; }
+    .visual-model .switch-model-panel { display:inline-flex; color:var(--link); border-color:var(--control); }
+    .model-selected { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center;
+      margin-bottom:8px; padding:0 52px 8px 0; border-bottom:1px solid var(--panel-line); }
+    .model-selected span { flex:1 1 96px; font-size:12px; color:var(--ink2); }
+    .visual-model .model-readout:has(.model-selected) > .bar { padding-right:0; }
+    .model-controls .switch-model-panel { margin-bottom:8px; }
+    .visual-model[data-panel=inputs] > .model-controls { border-bottom:0; }
+  }
+}
+.model-controls h3 { font-size:14px; }
+.model-strip > div > span {
+  flex:1; padding:5px 1px; text-align:center; border-radius:4px; font:12px/1.3 var(--mono);
+  background:var(--panel); border:1px solid var(--border); color:var(--ink2);
+}
+.model-readout { background:radial-gradient(var(--subtle) .7px,transparent .7px) var(--code); background-size:18px 18px; }
+.preview-run { border-color:var(--complete); color:var(--complete); background:color-mix(in srgb,var(--complete) 8%,var(--panel)); margin-top:4px; }
+.meter { position:relative; flex:1; height:12px; background:var(--subtle); border-radius:2px; }
+.model-strip > div { flex:1; display:flex; gap:3px; min-width:0; }
+.meter i { display:block; height:100%; background:var(--native); border-radius:2px; transform-origin:left; animation:signal-fill .65s ease-out both; }
+.meter em { position:absolute; height:18px; width:2px; background:var(--ink); top:-3px; transform:translateX(-1px); }
+.visual-model p { margin:5px 0; font-size:13px; line-height:1.43; }
+.visual-model button { padding:3px 7px; font-size:12px; }
+.visual-model .options button { flex:auto; }
+.visual-model .bar { gap:5px; }
+.visual-model .options { gap:5px; }
+.input-key { text-transform:capitalize; }
+.visual-model .input-key { display:flex; align-items:center; gap:7px; color:var(--ink2); font-size:12px; margin-top:6px; }
+.visual-model .default-factor { font-size:12px; margin-top:4px; }
+.visual-model .text-link { padding-inline:2px; }
+.lab-output .factor-edit { display:flex; gap:6px; padding:4px 8px; width:100%; margin-block:4px; color:var(--link); }
+.input-scale input { padding-inline:4px; }
+.input-scale .numeric-choice { width:91px; color:var(--link); font:13px var(--mono); text-align:center; }
+.visual-model .predict { font-size:12px; margin-top:10px; }
+@media (width >= 1199.5px) {
+  .shell .workpad:has(.visual-model) { display:flex; flex-direction:column; overflow:hidden; }
+  .visual-model section { overflow:auto; }
+  .shell[data-lower=model] main { grid-template-rows:auto minmax(0,1fr) clamp(195px,var(--pad-size,30dvh),65%); }
+}
+@container workpad (max-width:560px) {
+  .shell .pad-heading .button-tabs { display:flex; flex-wrap:nowrap; }
+  .pad-heading .lab-actions { order:2; width:100%; margin:0; }
+  .pad-heading .lab-actions button { flex:1; }
+  .pad-heading .lab-actions button:last-child { flex:0; }
+  .visual-model { grid-template-columns:minmax(0,1fr); }
+  .model-controls { border-right:0; border-bottom:1px solid var(--panel-line); }
+  .visual-model section { padding:9px; }
+}
+@media(forced-colors:active) {
+  .meter,.model-strip > div > span { border:1px solid CanvasText; }
+  .meter i { background:Highlight; forced-color-adjust:none; }
+  .meter em { background:CanvasText; forced-color-adjust:none; }
+}
+.model-controls .bar > span { font-size:11px; color:var(--complete); }
+.predict select { font-size:12px; white-space:normal; }
+.meter-row b { min-width:53px; text-align:right; font-family:var(--mono); color:var(--ink); }
+.visual-model .input-key b { color:var(--link); font-family:var(--mono); }
+.visual-model .input-key span { margin-left:auto; }
+.lab-output .factor-edit small { margin-left:auto; }
+.lab-output .factor-edit b { font-family:var(--mono); color:var(--driver); }
+.input-scale { display:flex; gap:8px; align-items:center; }
+.input-scale input[type=range] { margin:0; accent-color:var(--link); cursor:pointer; }
+.numeric-choice[aria-invalid=true] { border-color:var(--warning); }
+.model-readout .bar b { color:var(--link); font:600 13px var(--mono); }
+.outcome-summary { color:var(--complete); font:12px/1.4 var(--mono); margin-block:5px; }
+.model-readout .outcome-summary .warning { color:var(--warning); }
+.model-picture { display:grid; gap:5px; margin-block:7px 9px; font-size:12px; color:var(--ink2); }
+.model-strip, .meter-row { display:flex; align-items:center; gap:8px; }
+.model-strip > span:first-child,.meter-row > span:first-child { width:24%; min-width:64px; }
+@keyframes signal-fill { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+@keyframes mark-cell { from { transform:translateY(3px); } to { transform:translateY(0); } }
+.model-strip > div > span[data-on=true] {
+  color:var(--focus); border-color:var(--link); background:var(--selected); font-weight:600;
+  border-bottom-width:3px; animation:mark-cell .48s ease-out both;
+}
+.meter-row:nth-child(2) i { background:var(--complete); }
+.meter-row:nth-child(3) i { background:var(--boundary); }
+@container workpad (max-width:680px) {
+  .pad-heading .button-tabs button svg { display:none; }
+  .shell .pad-heading .button-tabs button { padding-inline:6px; gap:3px; font-size:12px; }
+  .shell .lab-actions button { padding-inline:5px; }
+  .shell .lab-actions button:not(:last-child) svg { display:none; }
+}
+@container workpad (max-width:345px) {
+  .shell .pad-heading .button-tabs button { font-size:12px; padding:3px 5px; }
+}
+@media(width < 1199.5px) {
+  .visual-model .input-key { margin-top:10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .meter i,.model-strip > div > span[data-on=true] { animation:none; }
+}

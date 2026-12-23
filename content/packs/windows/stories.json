@@ -1,0 +1,3028 @@
+[
+  {
+    "id": "open",
+    "title": "Open a document",
+    "question": "What changes when the document is on a file server?",
+    "premise": "You choose a text file in a desktop app. Follow two possible locations for the same kind of document.",
+    "decision": "Where does the selected file live?",
+    "start": [
+      {
+        "topic": "dialogs",
+        "event": "filter-list",
+        "label": "Choose a file",
+        "body": "The viewer opens a picker with a text filter. Choose a file. The filter number tells the app which types were visible. The next step retrieves your selection.",
+        "preset": "Text"
+      },
+      {
+        "topic": "dialogs",
+        "event": "dialog-result",
+        "label": "Receive the Shell item",
+        "body": "After the dialog succeeds, the viewer retrieves a Shell item. Its identity is separate from the filter number in the linked lab and from the handle used to read the file.",
+        "preset": "Text"
+      },
+      {
+        "topic": "shell-name",
+        "event": "shell-form",
+        "label": "Ask for a file path",
+        "body": "The app requests a file system name. A virtual collection could lack one. Here you have picked a real file system item and the path request succeeds.",
+        "preset": "File path"
+      }
+    ],
+    "paths": [
+      {
+        "name": "On this PC",
+        "steps": [
+          {
+            "topic": "file-open",
+            "event": "02-createfilew",
+            "label": "Request a handle",
+            "body": "The viewer asks to open a local file that already exists. It requests read access. The sharing arguments also affect which other opens can coexist."
+          },
+          {
+            "topic": "file-open",
+            "event": "06-service-boundary",
+            "label": "Enter system services",
+            "body": "The illustration follows the request into kernel services. A documented app call is the starting point. The internal route can vary with the Windows build."
+          },
+          {
+            "topic": "file-open",
+            "event": "14-return",
+            "label": "Receive the handle",
+            "body": "In this case the open succeeds. The returned handle lets the program request operations on the file. The program still needs to ask for bytes."
+          },
+          {
+            "topic": "caching",
+            "event": "cache-manager",
+            "label": "Read from the cache",
+            "body": "The viewer now reads a region that is already resident in the file cache. These bytes can reach the viewer without a fresh disk read.",
+            "preset": "Default"
+          }
+        ]
+      },
+      {
+        "name": "On a mapped drive",
+        "steps": [
+          {
+            "topic": "mapped-file",
+            "event": "sm-drivepath",
+            "label": "Translate the drive letter",
+            "body": "The app wants to display the share path behind the drive letter. The example asks the provider for a universal name. Expanding the name does not open the file.",
+            "preset": "Atlas"
+          },
+          {
+            "topic": "sharing",
+            "event": "mup",
+            "label": "Route the UNC request",
+            "body": "For the illustrated network open, Windows uses a UNC provider to handle a path that begins with a server and share. This example uses the SMB client.",
+            "preset": "UNC name"
+          },
+          {
+            "topic": "sharing",
+            "event": "smb",
+            "label": "Reach the file service",
+            "body": "SMB provides file sharing between the client and server. In this story the open succeeds. Obtaining a UNC spelling alone could never establish that outcome.",
+            "preset": "UNC name"
+          },
+          {
+            "topic": "remote-file",
+            "event": "sm-get",
+            "label": "Inspect the open file",
+            "body": "With a remote file handle, the app can request protocol information. That record can distinguish facts about this access from what the path string alone reveals.",
+            "preset": "Neither"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boot",
+    "title": "Start Windows and sign in",
+    "question": "How does a machine reach your desktop?",
+    "premise": "Follow a successful UEFI cold start, then examine a signed-in desktop session on this PC.",
+    "decision": "What does a signed-in app need to find?",
+    "start": [
+      {
+        "topic": "boot",
+        "event": "firmware",
+        "label": "Pick the boot entry",
+        "body": "This computer starts in UEFI firmware. The selected Windows entry leads to Windows Boot Manager. Other startup arrangements can take different routes.",
+        "preset": "UEFI · 2"
+      },
+      {
+        "topic": "boot",
+        "event": "bcd",
+        "label": "Choose an installation",
+        "body": "Boot Manager uses Boot Configuration Data in this example. The selected entry identifies the Windows loader for the installation.",
+        "preset": "UEFI · 2"
+      },
+      {
+        "topic": "boot",
+        "event": "loader",
+        "label": "Start the kernel",
+        "body": "The loader prepares startup drivers and starts the Windows kernel. This step concerns the machine. It has yet to establish the identity of an interactive user.",
+        "preset": "UEFI · 2"
+      },
+      {
+        "topic": "boot",
+        "event": "session-init",
+        "label": "Begin user-mode startup",
+        "body": "Session Manager participates in early system initialization. We now skip ahead to a later interactive sign-in on this machine.",
+        "preset": "UEFI · 2"
+      },
+      {
+        "topic": "account-names",
+        "event": "id-lsa",
+        "label": "Sign in to the domain",
+        "body": "The local security authority participates in authentication. Our fictional domain sign-in uses Kerberos and succeeds. The application can now ask questions about its session and security context.",
+        "preset": "Domain + user"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Where its UI belongs",
+        "steps": [
+          {
+            "topic": "window-station",
+            "event": "process",
+            "label": "Locate the station",
+            "body": "A window station groups desktop objects for a session. The sample app can obtain a handle to its current station.",
+            "preset": "Local"
+          },
+          {
+            "topic": "thread-desktop",
+            "event": "sc-tid",
+            "label": "Locate the thread’s desktop",
+            "body": "The viewer uses a thread ID to ask for its desktop handle. A station can contain several desktops, so the station alone does not identify which desktop the thread uses.",
+            "preset": "UI"
+          },
+          {
+            "topic": "windows-ui",
+            "event": "hwnd",
+            "label": "Work with a window",
+            "body": "A window handle identifies one window. The viewer can use the handle to query its client area. The desktop and the individual window are different objects.",
+            "preset": "Viewer",
+            "operation": "showView"
+          }
+        ]
+      },
+      {
+        "name": "Whether a group is enabled",
+        "steps": [
+          {
+            "topic": "account-names",
+            "event": "id-session",
+            "label": "Read the security context",
+            "body": "This successful logon gives the system a token describing the user and groups. The app needs to consider the effective context of the calling thread.",
+            "preset": "Domain + user"
+          },
+          {
+            "topic": "token-groups",
+            "event": "id-enabled",
+            "label": "Check an enabled SID",
+            "body": "The membership query cares whether the group identifier is enabled for this use. The presence of a group identifier alone is insufficient.",
+            "preset": "Editors"
+          },
+          {
+            "topic": "security",
+            "event": "dacl",
+            "label": "Separate resource access",
+            "body": "To decide whether a document operation is allowed, the requested rights and the resource’s permissions also matter. The linked lesson illustrates a single applicable rule.",
+            "preset": "View"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "typing",
+    "title": "Type into an editor",
+    "question": "What turns a key press into visible text?",
+    "premise": "The editor has focus. You press an unmodified letter key on the US English layout and the app decides to update its text.",
+    "decision": "Which part of the redraw do you want to follow?",
+    "start": [
+      {
+        "topic": "keyboard",
+        "event": "key-msg",
+        "label": "Identify a key",
+        "body": "The keyboard example begins with an ordinary letter key going down. The virtual-key code tells the app about a key, which is a different question from which character to insert.",
+        "preset": "A key",
+        "operation": "getPosted"
+      },
+      {
+        "topic": "keyboard",
+        "event": "key-translate",
+        "label": "Translate the message",
+        "body": "The message loop calls the translation function. In this example it posts a separate character message for a lowercase letter. Layout and modifier choices affect this outcome.",
+        "preset": "A key",
+        "operation": "translateKey"
+      },
+      {
+        "topic": "message-dispatch",
+        "event": "wm-pump",
+        "label": "Deliver the character",
+        "body": "The loop retrieves the character message and dispatches it to the editor. Try the same dispatch mechanism in the lab with a different message that updates a preview.",
+        "preset": "Preview"
+      },
+      {
+        "topic": "message-dispatch",
+        "event": "winclass",
+        "label": "Update the editor",
+        "body": "The editor’s window procedure inserts the character. The lab’s preview handler updates an image instead. Each procedure uses the message number to decide which work to do.",
+        "preset": "Preview",
+        "operation": "registerView"
+      }
+    ],
+    "paths": [
+      {
+        "name": "How the letters fit",
+        "steps": [
+          {
+            "topic": "write-layout",
+            "event": "dw-layout",
+            "label": "Make a text layout",
+            "body": "The app gives DirectWrite the text, formatting and layout constraints. It can reuse the resulting layout object to ask for measurements.",
+            "preset": "NT MAP"
+          },
+          {
+            "topic": "write-wrapping",
+            "event": "dw-wrap-rule",
+            "label": "Choose line breaks",
+            "body": "Changing the wrapping policy affects the permitted break positions. The linked example lets you compare whole-word wrapping with breaks within a word.",
+            "preset": "Whole words",
+            "operation": "setWrap"
+          },
+          {
+            "topic": "write-caret",
+            "event": "dw-hit",
+            "label": "Position the caret",
+            "body": "The editor can ask how a text position maps to a location in the layout. It can use that answer when displaying the insertion caret.",
+            "preset": "A"
+          }
+        ]
+      },
+      {
+        "name": "How the pixels change",
+        "steps": [
+          {
+            "topic": "painting",
+            "event": "dirty-region",
+            "label": "Mark an area for painting",
+            "body": "The app marks part of its client area for repainting. The update region can have several pieces. Its bounding rectangle may include unchanged pixels.",
+            "preset": "Both tiles",
+            "operation": "markRect"
+          },
+          {
+            "topic": "painting",
+            "event": "begin-paint",
+            "label": "Handle the paint request",
+            "body": "In the illustrated paint handler, the app begins painting the affected area and later ends the matching paint operation.",
+            "preset": "Both tiles",
+            "operation": "openPaint"
+          },
+          {
+            "topic": "graphics",
+            "event": "dwm",
+            "label": "Compose the desktop",
+            "body": "Our desktop example uses composition. The Desktop Window Manager combines surfaces to present the editor alongside other windows."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "picture",
+    "title": "Preview or print a picture",
+    "question": "Where do pixels become a printed page?",
+    "premise": "A desktop viewer opens a small illustration. Follow the noon frame through a crop and see how screen and printer output differ.",
+    "decision": "Which destination should the viewer use?",
+    "start": [
+      {
+        "topic": "image-frames",
+        "event": "wi-frame-total",
+        "label": "Identify a frame",
+        "body": "The decoder reports three frames. The viewer asks for frame one, the second image in zero-based order. Try another index in the lab.",
+        "preset": "Noon"
+      },
+      {
+        "topic": "image-size",
+        "event": "bitmap-source",
+        "label": "Measure the bitmap",
+        "body": "The selected frame supplies a bitmap source. GetSize tells the viewer the width and height in pixels. It says nothing yet about how much paper or screen space the image will take.",
+        "preset": "Frame"
+      },
+      {
+        "topic": "image-crop",
+        "event": "wi-crop",
+        "label": "Choose a rectangle",
+        "body": "The viewer clips the source to a rectangle. A crop with four columns beginning at column zero ends before column four. Change the crop in the lab to see whether it still includes the sun.",
+        "preset": "Left"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Show a larger preview",
+        "steps": [
+          {
+            "topic": "image-scale",
+            "event": "wi-scale",
+            "label": "Create a scaled view",
+            "body": "The viewer asks a scaler for a larger output. With nearest-neighbor sampling, one source pixel can supply a block of destination pixels. The lab compares integer scale factors.",
+            "preset": "2×"
+          },
+          {
+            "topic": "image-stride",
+            "event": "bitmap-stride",
+            "label": "Arrange rows in memory",
+            "body": "To copy a bitmap into a destination buffer, the viewer must respect the distance in bytes between row starts. The stride lab uses a separate tiny bitmap to show the padding.",
+            "preset": "12 bytes"
+          },
+          {
+            "topic": "presentation",
+            "event": "back-buffer",
+            "label": "Draw and present",
+            "body": "In the illustrated rendering path the viewer draws into a back buffer, then requests presentation of the new frame. A successful presentation request and the later refresh are separate moments.",
+            "preset": "1 refresh"
+          }
+        ]
+      },
+      {
+        "name": "Send a print job",
+        "steps": [
+          {
+            "topic": "print-area",
+            "event": "ink-area",
+            "label": "Check the printable area",
+            "body": "The physical sheet can be larger than the rectangle the printer can mark. The app uses the device measurements to place the image inside that rectangle.",
+            "preset": "Printable"
+          },
+          {
+            "topic": "print-document",
+            "event": "begin-print",
+            "label": "Start one document",
+            "body": "In this GDI path the return from starting a document identifies the print job. The viewer draws its pages within that job.",
+            "preset": "Report",
+            "operation": "beginDoc"
+          },
+          {
+            "topic": "printing",
+            "event": "spooler",
+            "label": "Follow the queued job",
+            "body": "A classic spooler can hold job data for processing and delivery. The linked lesson separates an individual job from the printer and its queue."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "web",
+    "title": "Request a web page",
+    "question": "How do a Windows client and an IIS site share the work?",
+    "premise": "Follow a classroom site that serves a short response. Look at one side of this exchange at a time. The examples use prepared requests and site configuration.",
+    "decision": "Which side should we inspect?",
+    "start": [
+      {
+        "topic": "url-parts",
+        "event": "crack-url",
+        "label": "Parse the address",
+        "body": "A Windows client splits a URL into its scheme, host, path and extra information. A port belongs to the endpoint description. It is separate from the host name.",
+        "preset": "Guide · part 2"
+      },
+      {
+        "topic": "web",
+        "event": "winhttp",
+        "label": "Submit a request",
+        "body": "The example client uses WinHTTP. This story assumes the send succeeds and a dynamic page on an IIS site handles the request.",
+        "preset": "Page"
+      },
+      {
+        "topic": "web",
+        "event": "http-listener",
+        "label": "Reach the host",
+        "body": "The server’s HTTP listener participates in receiving the request. The two branches explain the server configuration that handles it and the client work after a response arrives.",
+        "preset": "Page"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Inside the IIS server",
+        "steps": [
+          {
+            "topic": "iis-bindings",
+            "event": "site-binding",
+            "label": "Match a binding",
+            "body": "Our Library site has HTTP and HTTPS bindings. A binding combines an endpoint with a protocol. Inspecting the protocol alone cannot identify the application.",
+            "preset": "Library HTTPS"
+          },
+          {
+            "topic": "iis-apps",
+            "event": "iis-application",
+            "label": "Find an application",
+            "body": "The request in this example is for a page under Books. The application has a path relative to the site and a root virtual directory.",
+            "preset": "Books"
+          },
+          {
+            "topic": "iis-pools",
+            "event": "pool-name",
+            "label": "Identify the worker pool",
+            "body": "Books and the root application share LibraryPool. The pool name describes a configuration assignment. It does not identify a single worker by its numeric ID.",
+            "preset": "Books"
+          },
+          {
+            "topic": "iis-queue",
+            "event": "pool-queue-limit",
+            "label": "Check capacity",
+            "body": "A pool’s queue limit bounds the requests allowed to wait. The current queue length is a separate measurement. Compare one more request with a full queue in the lab.",
+            "preset": "Full pool"
+          }
+        ]
+      },
+      {
+        "name": "Back in the client",
+        "steps": [
+          {
+            "topic": "http-receive",
+            "event": "wh-receive",
+            "label": "Receive the response",
+            "body": "The send has completed in this synchronous example. The client receives response information. Success at this point permits header queries even when the HTTP status describes an error.",
+            "preset": "Document",
+            "operation": "receiveReply"
+          },
+          {
+            "topic": "http-buffer",
+            "event": "wh-text-buffer",
+            "label": "Read a header",
+            "body": "The reference call has enough room for the header and terminator. Try the shorter buffer. The reported size helps the client allocate space for another attempt.",
+            "preset": "Short"
+          },
+          {
+            "topic": "http-ready",
+            "event": "wh-count",
+            "label": "Check available bytes",
+            "body": "Asking how many bytes are available does not consume them. The amount currently ready can cover only part of the body.",
+            "preset": "Before reads",
+            "operation": "readyBytes"
+          },
+          {
+            "topic": "http-read",
+            "event": "wh-actual",
+            "label": "Consume the body",
+            "body": "The viewer processes the number actually returned. A short successful read can still supply useful data. The synchronous sample eventually succeeds with zero bytes at the end.",
+            "preset": "After eight",
+            "operation": "readReply"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "waiting",
+    "title": "Keep a viewer responsive",
+    "question": "Can an app stop waiting before a read finishes?",
+    "premise": "A viewer needs eight bytes from a file but it also needs to respond to input. Follow one request that starts pending and two choices the viewer could make.",
+    "decision": "What does the viewer do while the read is pending?",
+    "start": [
+      {
+        "topic": "overlapped-read",
+        "event": "createfilew",
+        "label": "Create a read request",
+        "body": "The sample uses a handle configured for overlapped I/O. It has a separate record, event and destination for the request. These must remain valid during the operation.",
+        "preset": "8 bytes"
+      },
+      {
+        "topic": "overlapped-read",
+        "event": "ao-handle",
+        "label": "Pick a byte range",
+        "body": "The file contains 32 bytes. Starting at offset 24 leaves eight bytes. Increasing the request to twelve cannot produce twelve bytes from that position.",
+        "preset": "12 bytes"
+      },
+      {
+        "topic": "overlapped-read",
+        "event": "ao-pending",
+        "label": "Check the initial result",
+        "body": "This sample read starts pending. The initial indication tells the caller that the operation is outstanding. A final result will have to come later.",
+        "preset": "8 bytes"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Wait briefly",
+        "steps": [
+          {
+            "topic": "overlapped-timeout",
+            "event": "ao-timed",
+            "label": "Allow eight milliseconds",
+            "body": "The example checks for a result with a positive time limit. It waits for up to eight milliseconds while the read in this scenario completes at eighteen.",
+            "preset": "8 ms"
+          },
+          {
+            "topic": "overlapped-timeout",
+            "event": "ao-expired",
+            "label": "Handle the timeout",
+            "body": "The wait expires without a completed result. The viewer regains control but the buffer is still in use by the outstanding operation.",
+            "preset": "8 ms"
+          },
+          {
+            "topic": "overlapped-poll",
+            "event": "ao-free",
+            "label": "Collect the result",
+            "body": "At a later observation the read has succeeded. The reference trace shows an early poll of A. Try record B in the lab to collect the eight bytes of a completed read.",
+            "preset": "B"
+          }
+        ]
+      },
+      {
+        "name": "Request cancellation",
+        "steps": [
+          {
+            "topic": "overlapped-cancel",
+            "event": "ao-cancel",
+            "label": "Identify this request",
+            "body": "The sample targets the particular operation. Assume the cancellation request is accepted. Its acceptance alone does not tell us the original read’s final status.",
+            "preset": "Canceled"
+          },
+          {
+            "topic": "overlapped-cancel",
+            "event": "ao-race",
+            "label": "Allow for a race",
+            "body": "The reference read ends by cancellation. In a different timing, the original work can finish normally first. Try Read wins. The app keeps the record and buffer until it knows the outcome.",
+            "preset": "Read wins"
+          },
+          {
+            "topic": "overlapped-cancel",
+            "event": "ao-query",
+            "label": "Observe completion",
+            "body": "The viewer obtains the operation’s own result before reusing storage. Try the two accepted cancellation examples to see why this separate check matters.",
+            "preset": "Canceled"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sensor",
+    "title": "Read from a USB sensor",
+    "question": "How do device discovery and a read request fit together?",
+    "premise": "A sensor connects to a Windows PC. The example uses a framework driver and one upper filter. The viewer expects a small reading.",
+    "decision": "Which side of the driver stack should we examine?",
+    "start": [
+      {
+        "topic": "drivers",
+        "event": "bus",
+        "label": "Detect a device",
+        "body": "The bus driver participates in identifying a connected device. The operating system needs to represent the device and find drivers for it.",
+        "preset": "Before start"
+      },
+      {
+        "topic": "drivers",
+        "event": "dev-node",
+        "label": "Add a device node",
+        "body": "Plug and Play represents the device in its tree. Device-tree position describes how the hardware is connected. Look at a different view to study drivers attached to the device.",
+        "preset": "Before start"
+      },
+      {
+        "topic": "drivers",
+        "event": "dev-stack",
+        "label": "Build the stack",
+        "body": "Drivers work together on the device. In the sensor example the stack includes a bus driver, a function driver and an upper filter.",
+        "preset": "After start"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Identify the layers",
+        "steps": [
+          {
+            "topic": "device-object",
+            "event": "df-device",
+            "label": "Start with a framework handle",
+            "body": "The filter has its own framework device. Retrieving the underlying device object gives the object associated with that particular handle.",
+            "preset": "Upper filter"
+          },
+          {
+            "topic": "attached-device",
+            "event": "df-next",
+            "label": "Follow the next lower object",
+            "body": "A different lookup asks for the object immediately below that driver. In this stack the filter sees the function driver beneath it.",
+            "preset": "Filter DO"
+          },
+          {
+            "topic": "attached-device",
+            "event": "df-pdo",
+            "label": "Reach the bus object",
+            "body": "One step from the function driver reaches the physical device object supplied by the bus driver. There is no lower object beneath that one. Try both starting points in the lab.",
+            "preset": "FDO"
+          }
+        ]
+      },
+      {
+        "name": "Follow a read request",
+        "steps": [
+          {
+            "topic": "request-fields",
+            "event": "df-get",
+            "label": "Inspect the request",
+            "body": "The framework delivers the request to a handler. The example reads its type and parameters to recognize a read with room for twelve output bytes.",
+            "preset": "Read"
+          },
+          {
+            "topic": "request-buffer",
+            "event": "df-retrieve",
+            "label": "Verify space for output",
+            "body": "The handler asks for a destination of at least eight bytes. That fits. Try increasing the minimum to sixteen. The same twelve-byte destination is now too small.",
+            "preset": "16 bytes"
+          },
+          {
+            "topic": "request-completion",
+            "event": "df-set",
+            "label": "Count the returned bytes",
+            "body": "The driver uses a valid output buffer and returns five bytes in a short read. Try comparing it with a full read into the same capacity. The information field records the actual count.",
+            "preset": "Short read"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guest",
+    "title": "Check a virtual machine",
+    "question": "What can the host tell you about a running guest?",
+    "premise": "A classroom application runs inside a Hyper-V VM. The instructor sees a running state but wants to understand what that says about the guest.",
+    "decision": "What would help the instructor next?",
+    "start": [
+      {
+        "topic": "hyperv",
+        "event": "hypervisor",
+        "label": "Separate host and guest",
+        "body": "Hyper-V provides partitions in which operating systems run. The root partition has management responsibilities, while the classroom operating system runs in a child partition.",
+        "preset": "4 processors"
+      },
+      {
+        "topic": "vm-state",
+        "event": "hv-instance",
+        "label": "Locate the management record",
+        "body": "The host’s management provider supplies a computer-system instance representing this VM. It has an identity and a set of state fields.",
+        "preset": "First"
+      },
+      {
+        "topic": "vm-state",
+        "event": "wmi-property",
+        "label": "Read the operating state",
+        "body": "The viewer reads EnabledState from the first recording. Code 2 means the guest is running. To assess resource use or guest contact, the instructor needs different evidence.",
+        "preset": "First"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Compare resources",
+        "steps": [
+          {
+            "topic": "vm-processors",
+            "event": "hv-reserve",
+            "label": "Read processor settings",
+            "body": "The VM is configured with four virtual processors. The CPU allocation settings use separate units. Divide the example limit of 80000 by 1000 to obtain 80 percent.",
+            "preset": "Limit"
+          },
+          {
+            "topic": "vm-memory",
+            "event": "hv-floor",
+            "label": "Identify startup memory",
+            "body": "The guest has dynamic memory enabled. Its 2048 MiB startup amount sits between the configured minimum and maximum. The allocation may change later.",
+            "preset": "Startup"
+          },
+          {
+            "topic": "vm-summary",
+            "event": "hv-number",
+            "label": "Read a current measurement",
+            "body": "The summary shows CPU usage of 35 percent at the recorded moment. Check the memory reading too. Runtime measurements and resource settings answer different questions.",
+            "preset": "CPU load"
+          }
+        ]
+      },
+      {
+        "name": "Check guest contact",
+        "steps": [
+          {
+            "topic": "vm-heartbeat",
+            "event": "hv-guest",
+            "label": "Follow the heartbeat",
+            "body": "A guest integration service provides a periodic signal. Contact with this service gives the host information beyond the virtual machine’s running state.",
+            "preset": "OK"
+          },
+          {
+            "topic": "vm-heartbeat",
+            "event": "wmi-property",
+            "label": "Read a separate status",
+            "body": "Try the example with code 13. The VM still reports running in this recording, while its heartbeat reports lost communication.",
+            "preset": "Lost"
+          },
+          {
+            "topic": "vm-heartbeat",
+            "event": "hv-signal",
+            "label": "Identify the missing evidence",
+            "body": "Lost contact alone cannot diagnose a cause. Even an OK heartbeat cannot establish that an individual program inside the guest is working.",
+            "preset": "Lost"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "compatibility",
+    "title": "Run a 32-bit viewer",
+    "question": "Why can the viewer and Windows have different architectures?",
+    "premise": "A developer has an x86 viewer on x64 Windows. The host supports the required WOW64 environment. Compare what the program sees with what the system reports.",
+    "decision": "Which compatibility behavior matters to the viewer?",
+    "start": [
+      {
+        "topic": "binary-type",
+        "event": "ex-bin-type",
+        "label": "Classify the executable",
+        "body": "The example checks a prepared executable before starting it. A result describing a 32-bit application tells us about the image. The operating system is a separate question.",
+        "preset": "Viewer"
+      },
+      {
+        "topic": "guest-support",
+        "event": "bc-query",
+        "label": "Check guest support",
+        "body": "The test harness asks about support for an x86 guest environment. It checks the status first and reads the returned Boolean on success. Here the flag is true.",
+        "preset": "Available"
+      },
+      {
+        "topic": "virtualization",
+        "event": "host-machine",
+        "label": "Compare the machine types",
+        "body": "With the viewer running under WOW64, the two outputs describe the x86 program and the x64 system separately. Their difference is expected in this example.",
+        "preset": "x86 build"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Where a library lives",
+        "steps": [
+          {
+            "topic": "system-folder",
+            "event": "bc-sys",
+            "label": "Read a directory name",
+            "body": "The native x64 comparison program asks for the system directory. The returned text in our installation ends in System32. Check the size lesson to see where the terminator fits.",
+            "preset": "20 units"
+          },
+          {
+            "topic": "system-folder",
+            "event": "bc-redirect",
+            "label": "Compare a file access",
+            "body": "For an ordinary system library path in the example, the WOW64 file system redirector routes the x86 viewer to the system files for its architecture.",
+            "preset": "20 units"
+          },
+          {
+            "topic": "wow-directory",
+            "event": "bc-system",
+            "label": "Locate the x86 files",
+            "body": "In this x64 Windows layout, SysWOW64 holds shared 32-bit system files. The dedicated directory query and access redirection are two separate parts of the explanation.",
+            "preset": "x64 · 32"
+          }
+        ]
+      },
+      {
+        "name": "What the OS reports",
+        "steps": [
+          {
+            "topic": "system-architecture",
+            "event": "bc-nsys",
+            "label": "Ask for system information",
+            "body": "The x86 program asks for a native system record. This example specifically uses an x64 computer. Other emulation environments have their own reporting rules.",
+            "preset": "AMD64"
+          },
+          {
+            "topic": "system-architecture",
+            "event": "bc-word",
+            "label": "Decode the right constants",
+            "body": "The architecture field contains 9. In this field that means x64. An executable image machine identifier uses another set of constants.",
+            "preset": "AMD64"
+          },
+          {
+            "topic": "system-architecture",
+            "event": "bc-check",
+            "label": "Check the prediction",
+            "body": "The comparison with 9 succeeds despite the viewer’s x86 build. Try the other architecture constants and compare the system field with the caller’s description.",
+            "preset": "AMD64"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pages",
+    "title": "Allocate a large buffer",
+    "question": "Does committed memory already occupy RAM?",
+    "premise": "An editor needs space for a large image. We follow an ordinary pageable range, then compare two ways to measure memory on Windows.",
+    "decision": "Whose memory should we measure?",
+    "start": [
+      {
+        "topic": "memory",
+        "event": "address-space",
+        "label": "Choose virtual addresses",
+        "body": "The editor needs a range in its virtual address space. Reserving the range keeps those addresses available for the app without committing every page.",
+        "preset": "Reserve"
+      },
+      {
+        "topic": "vm-commit",
+        "event": "vm-commit-span",
+        "label": "Cover the requested bytes",
+        "body": "The sample app commits part of a reservation. Windows considers all pages touched by the byte range. A two-byte range across a boundary can involve two pages.",
+        "preset": "Two bytes"
+      },
+      {
+        "topic": "memory",
+        "event": "pages",
+        "label": "Account for the commitment",
+        "body": "The allocation carries a commitment to supply storage for the pages. In this example the editor has yet to touch the ordinary demand-zero pages.",
+        "preset": "Reserve + commit"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Pages in this app",
+        "steps": [
+          {
+            "topic": "working-set",
+            "event": "page-fault",
+            "label": "Touch a page",
+            "body": "A first reference to one of these pageable addresses can fault. A demand-zero page can be supplied without reading its contents from disk.",
+            "preset": "After touch"
+          },
+          {
+            "topic": "vm-resident",
+            "event": "vm-valid",
+            "label": "Ask about residency",
+            "body": "The working-set query reports whether a sampled page is currently valid in this view. A previously used page can have been trimmed since its last access.",
+            "preset": "B · in use"
+          },
+          {
+            "topic": "vm-decommit",
+            "event": "vm-drop",
+            "label": "Release the commitment",
+            "body": "The app can decommit pages while retaining their reserved addresses. Releasing the entire reservation is a different operation.",
+            "preset": "Middle"
+          }
+        ]
+      },
+      {
+        "name": "Capacity across the system",
+        "steps": [
+          {
+            "topic": "vm-charge",
+            "event": "performance-data",
+            "label": "Read committed pages",
+            "body": "The system-wide performance record reports the current commitment and limit in pages. These totals include activity beyond this editor.",
+            "preset": "768 MiB"
+          },
+          {
+            "topic": "vm-charge",
+            "event": "vm-ceiling",
+            "label": "Estimate headroom",
+            "body": "For a point-in-time estimate, subtract committed pages from the limit, then multiply by the page size. The exercise freezes the counters for this calculation.",
+            "preset": "768 MiB"
+          },
+          {
+            "topic": "physical-memory",
+            "event": "available-memory",
+            "label": "Check available RAM",
+            "body": "The physical memory status answers a different capacity question. It reports a snapshot of reusable physical memory, which cannot by itself guarantee a future allocation.",
+            "preset": "Exact"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sound",
+    "title": "Play and record sound",
+    "question": "How many audio frames can the app move?",
+    "premise": "A small audio editor uses shared-mode streams. Follow how a format describes the data and how the direction of the stream changes the buffer contract.",
+    "decision": "Which direction is audio moving?",
+    "start": [
+      {
+        "topic": "mix-format",
+        "event": "wasapi",
+        "label": "Ask the audio engine",
+        "body": "The example client requests the shared-mode mix format. A format tells it about channels and sample containers, before it asks for a buffer.",
+        "preset": "Stereo"
+      },
+      {
+        "topic": "mix-format",
+        "event": "audio-frame",
+        "label": "Build one frame",
+        "body": "A frame includes a sample for each channel at the same instant. Two 32-bit containers in the stereo example occupy eight bytes per frame.",
+        "preset": "Stereo"
+      },
+      {
+        "topic": "mix-format",
+        "event": "block-align",
+        "label": "Relate bytes and frames",
+        "body": "The app can convert a frame count to a byte count using the block alignment in this uncompressed format. Buffer operations in the following examples use frames.",
+        "preset": "Stereo"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Play a clip",
+        "steps": [
+          {
+            "topic": "audio",
+            "event": "render-client",
+            "label": "Check room for playback",
+            "body": "The render stream can hold 480 frames. In the fixed example 120 are already queued, leaving space for 360 at this moment.",
+            "preset": "360 frames"
+          },
+          {
+            "topic": "audio",
+            "event": "audio-buffer",
+            "label": "Supply audio data",
+            "body": "The app requests space within that limit, writes samples and releases the buffer. The shared audio engine can mix this stream with others.",
+            "preset": "240 frames"
+          },
+          {
+            "topic": "audio-sessions",
+            "event": "session-active",
+            "label": "Stop the playback",
+            "body": "Stopping playback and releasing the stream objects are different events. In the session lab, two stopped streams can remain in an inactive session.",
+            "preset": "Stopped"
+          }
+        ]
+      },
+      {
+        "name": "Capture a clip",
+        "steps": [
+          {
+            "topic": "capture-packets",
+            "event": "capture-client",
+            "label": "Look at the packet queue",
+            "body": "The app checks the next packet. A queue can hold more than one packet, each with its own number of available frames.",
+            "preset": "Large first",
+            "operation": "acquirePacket"
+          },
+          {
+            "topic": "capture-packets",
+            "event": "capture-queue",
+            "label": "Read the first size",
+            "body": "With 120 frames at the front and another 48 behind, the size query gives 120. Try Small first to reverse the order. The query reports just the first packet.",
+            "preset": "Large first",
+            "operation": "packetCount"
+          },
+          {
+            "topic": "capture-packets",
+            "event": "capture-release",
+            "label": "Return the packet",
+            "body": "The sample client obtains the packet, processes the data and releases it before continuing. The next query can now describe a different packet.",
+            "preset": "Large first",
+            "operation": "releasePacket"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diagnose",
+    "title": "Investigate a slow app",
+    "question": "Which evidence describes an event and which describes a trend?",
+    "premise": "A classroom editor reports slow saves. Follow a prepared activity report, then decide whether you want a record of what happened or measurements over time.",
+    "decision": "What would you like to examine?",
+    "start": [
+      {
+        "topic": "logging",
+        "event": "provider",
+        "label": "Identify a producer",
+        "body": "The app can publish events to describe its work. Our example connects a provider, tracing infrastructure and a configured Windows event channel.",
+        "preset": "Record count"
+      },
+      {
+        "topic": "logging",
+        "event": "eventlog",
+        "label": "Locate the recorded activity",
+        "body": "Only records collected and retained by the configured system can appear in this viewer. The exercise supplies a small set of prepared examples.",
+        "preset": "Record count"
+      },
+      {
+        "topic": "logging",
+        "event": "viewer",
+        "label": "Choose a question",
+        "body": "The viewer can inspect one event or the log as a whole. A series of measurements can also describe a changing workload. None of these alone establishes the cause of a delay.",
+        "preset": "File size"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Read one event",
+        "steps": [
+          {
+            "topic": "event-batches",
+            "event": "event-next",
+            "label": "Retrieve a batch",
+            "body": "The sample viewer requests a batch of events. It uses the returned count to decide how many event handles it can inspect.",
+            "preset": "Two slots",
+            "operation": "takeEvents"
+          },
+          {
+            "topic": "event-fields",
+            "event": "event-render",
+            "label": "Read the selected fields",
+            "body": "A rendering context determines the order of the fields in the output. The example asks for a provider and event ID. The positions depend on what the viewer requested.",
+            "preset": "Provider + ID"
+          },
+          {
+            "topic": "event-messages",
+            "event": "event-format",
+            "label": "Format the description",
+            "body": "The viewer combines a prepared event with matching message resources to produce readable text. The linked example separates the message from the level and provider labels.",
+            "preset": "Event"
+          }
+        ]
+      },
+      {
+        "name": "Measure workload",
+        "steps": [
+          {
+            "topic": "counter-query",
+            "event": "pdh-collect",
+            "label": "Collect a sample",
+            "body": "A separate example uses performance counters. It collects a query before inspecting the counter values. The input observations are synthetic.",
+            "preset": "West absent",
+            "operation": "takeSample"
+          },
+          {
+            "topic": "counter-status",
+            "event": "pdh-status",
+            "label": "Check the sample status",
+            "body": "A successful API return can accompany an unusable counter value. An absent instance should stay missing on the chart. Treating it as zero would invent a measurement.",
+            "preset": "Missing"
+          },
+          {
+            "topic": "counter-rate",
+            "event": "pdh-pair",
+            "label": "Compare two observations",
+            "body": "The rate example compares cumulative completed jobs across a time interval. Choose different earlier samples to see how the calculated rate changes.",
+            "preset": "Six seconds"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "owner",
+    "title": "Follow a log entry",
+    "question": "Can two threads write under the same process ID?",
+    "premise": "A viewer’s log shows a progress message under PID 2400. You want to explain which worker wrote it and how a program could refer to its owner.",
+    "decision": "What do you want to learn from the row?",
+    "start": [
+      {
+        "topic": "current-process",
+        "event": "ep-pid",
+        "label": "Read the viewer’s ID",
+        "body": "The viewer asks Windows for its own process ID. Keep 2400 in mind as you compare the entries. Every number in this story belongs to a fictional log.",
+        "preset": "UI"
+      },
+      {
+        "topic": "current-process",
+        "event": "sc-pid",
+        "label": "Compare the worker",
+        "body": "The worker’s row also says 2400. Both rows belong to the same running viewer. That number alone cannot tell you which thread wrote the message.",
+        "preset": "Worker"
+      },
+      {
+        "topic": "current-process",
+        "event": "ep-log",
+        "label": "Check the helper row",
+        "body": "A separate helper logs 7600. It runs alongside the viewer. You can now follow the worker’s thread or use the viewer’s ID to request a real handle.",
+        "preset": "Helper"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Which thread wrote it?",
+        "steps": [
+          {
+            "topic": "current-thread",
+            "event": "thread",
+            "label": "Look inside the viewer",
+            "body": "A process can own more than one thread. In our snapshot the user interface runs on one thread and a worker writes progress on another.",
+            "preset": "Worker"
+          },
+          {
+            "topic": "current-thread",
+            "event": "ep-tid",
+            "label": "Ask the UI thread",
+            "body": "GetCurrentThreadId gives the caller’s own thread ID. Called on the UI thread it returns 3120. It does not look up another thread from a log.",
+            "preset": "UI"
+          },
+          {
+            "topic": "current-thread",
+            "event": "sc-tid",
+            "label": "Identify the writer",
+            "body": "The progress row records 3124. In this log that is the worker. The PID matches the viewer, while the thread ID differs from the one you just read.",
+            "preset": "Worker"
+          }
+        ]
+      },
+      {
+        "name": "Can I get a handle?",
+        "steps": [
+          {
+            "topic": "process-handles",
+            "event": "open-viewer",
+            "label": "Ask for limited access",
+            "body": "The example viewer calls OpenProcess with PID 2400 and limited query access. This exercise uses a real-handle contract. A current-process pseudo handle would also suit many tasks.",
+            "preset": "Viewer · 2400",
+            "operation": "openViewer"
+          },
+          {
+            "topic": "process-handles",
+            "event": "access-checks",
+            "label": "Compare a denied request",
+            "body": "As a comparison, the same request for helper 7600 returns NULL. Its permissions deny the query in this example. GetLastError reports access denied. There is no helper handle to close.",
+            "preset": "Helper · 7600",
+            "operation": "openViewer"
+          },
+          {
+            "topic": "process-handles",
+            "event": "object-handle",
+            "label": "See the viewer’s handle",
+            "body": "Back at PID 2400, the request succeeds. The caller receives the handle 0x40. This number identifies an entry in the caller’s table. The process ID is still 2400.",
+            "preset": "Viewer · 2400",
+            "operation": "readViewerPid"
+          },
+          {
+            "topic": "process-handles",
+            "event": "handle-close",
+            "label": "Close the reference",
+            "body": "The viewer closes the handle it obtained. The entry disappears from its handle table. The viewer continues working and both threads can still write to the log.",
+            "preset": "Viewer · 2400",
+            "operation": "closeViewer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "preference",
+    "title": "Read a saved preference",
+    "question": "Why does one setting take two attempts to read?",
+    "premise": "A 32-bit viewer on x64 Windows reads its Settings key. First choose the Registry view. Then decide whether to read the current value or watch for an edit.",
+    "decision": "What should the viewer do with the key?",
+    "start": [
+      {
+        "topic": "registry-views",
+        "event": "wow",
+        "label": "Locate the 32-bit viewer",
+        "body": "The viewer runs under WOW64 and uses a path that Windows redirects. Another edition of the same app can open the same spelling and see another view.",
+        "preset": "Default"
+      },
+      {
+        "topic": "registry-views",
+        "event": "reg-view-flags",
+        "label": "Make the view explicit",
+        "body": "In this example the viewer uses the 32-bit view. The preset includes the 32-bit selection flag. The alternate preset lets you compare the 64-bit view.",
+        "preset": "Force 32"
+      },
+      {
+        "topic": "registry-views",
+        "event": "reg-handle",
+        "label": "Keep track of the key",
+        "body": "The viewer now knows which branch contains Settings. The opening exercise grants query access. A notification would require its own appropriately opened key.",
+        "preset": "Force 32"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Read the scale now",
+        "steps": [
+          {
+            "topic": "registry-info",
+            "event": "reg-values",
+            "label": "Count immediate values",
+            "body": "This Settings key has two direct values. Its Editor and Print subkeys are separate keys. Including the value under Editor would overcount the parent.",
+            "preset": "Settings"
+          },
+          {
+            "topic": "registry",
+            "event": "regdata",
+            "label": "Find FontScale",
+            "body": "FontScale holds a REG_DWORD. The viewer has four bytes of actual storage, but the first attempt tells RegGetValueW that only two are available.",
+            "preset": "2 bytes"
+          },
+          {
+            "topic": "registry",
+            "event": "regbuffer",
+            "label": "Read the required size",
+            "body": "The call reports ERROR_MORE_DATA. The required size is four bytes. The value is not ready for the viewer to use.",
+            "preset": "2 bytes"
+          },
+          {
+            "topic": "registry",
+            "event": "reg-api",
+            "label": "Retry with enough room",
+            "body": "The caller resets the capacity to four bytes and retries. This time the operation succeeds with 125. The number is small, but its stored type still needs four bytes.",
+            "preset": "4 bytes"
+          }
+        ]
+      },
+      {
+        "name": "Watch for the next edit",
+        "steps": [
+          {
+            "topic": "settings-notify",
+            "event": "reg-notify",
+            "label": "Register a notification",
+            "body": "Use a separate handle with notification rights. The viewer asks Windows to signal an event when a value in the selected subtree changes.",
+            "preset": "Subtree values"
+          },
+          {
+            "topic": "settings-notify",
+            "event": "reg-scope",
+            "label": "Compare a narrower watch",
+            "body": "The first edit changes Font inside Editor. A watch limited to the parent’s own values skips that edit. Its first match would be the later Mode change on Settings.",
+            "preset": "Parent values"
+          },
+          {
+            "topic": "settings-notify",
+            "event": "event",
+            "label": "Catch the first edit",
+            "body": "The subtree watch does include Editor, so the first edit signals the event. The event tells the viewer that something changed, without identifying the new value.",
+            "preset": "Subtree values"
+          },
+          {
+            "topic": "settings-notify",
+            "event": "reg-rescan",
+            "label": "Arrange the next alert",
+            "body": "The viewer must renew the registration to hear about another change. It can read the settings again to find the updated data. A single signal cannot supply a complete change log.",
+            "preset": "Subtree values"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "printer",
+    "title": "Find the studio printer",
+    "question": "Is a printer at its old directory path still the same object?",
+    "premise": "A team moves a print queue from Design to Studio. A later queue reuses the original name. Follow the directory evidence to check identity or available paper sizes.",
+    "decision": "What do you need to verify?",
+    "start": [
+      {
+        "topic": "directory-names",
+        "event": "queue-entry",
+        "label": "Meet the Plotter queue",
+        "body": "The directory publishes a print queue called Plotter. This story tracks the directory object. It does not send a job to a physical printer.",
+        "preset": "Original"
+      },
+      {
+        "topic": "directory-names",
+        "event": "distinguished-name",
+        "label": "Locate Design in the name",
+        "body": "The distinguished name places Plotter in the Design organizational unit. It describes the current location. That location can change.",
+        "preset": "Original"
+      },
+      {
+        "topic": "directory-names",
+        "event": "ad-entry",
+        "label": "Move to Studio",
+        "body": "After the move, the name now includes Studio. A different queue later appears at the old path. The two objects need more than a path comparison.",
+        "preset": "Moved"
+      }
+    ],
+    "paths": [
+      {
+        "name": "The original queue",
+        "steps": [
+          {
+            "topic": "directory-names",
+            "event": "object-guid",
+            "label": "Save identifier A",
+            "body": "The directory assigned the first object an identifier. Here A represents its entire GUID. Its value remains with this object during the move in our example.",
+            "preset": "Original"
+          },
+          {
+            "topic": "directory-names",
+            "event": "iads",
+            "label": "Check the moved record",
+            "body": "The IADs interface exposes object information. The entry in Studio still reports identifier A. The change in location did not make it a new object.",
+            "preset": "Moved"
+          },
+          {
+            "topic": "directory-names",
+            "event": "guid-property",
+            "label": "Recognize the replacement",
+            "body": "The queue now at the original Design path has identifier B. It is a new directory object despite using the same distinguished name that A once had.",
+            "preset": "Replacement"
+          }
+        ]
+      },
+      {
+        "name": "Its supported paper sizes",
+        "steps": [
+          {
+            "topic": "catalog-replicas",
+            "event": "global-catalog",
+            "label": "Look in the global catalog",
+            "body": "The cross-domain catalog in this example can identify Plotter. Its replica contains only a selection of the queue’s properties.",
+            "preset": "Media"
+          },
+          {
+            "topic": "catalog-replicas",
+            "event": "partial-attributes",
+            "label": "Notice the missing attribute",
+            "body": "Paper sizes are outside that selection in our sample. Their absence here does not tell you which paper the printer supports.",
+            "preset": "Media"
+          },
+          {
+            "topic": "directory-values",
+            "event": "ads-getex",
+            "label": "Read a populated entry",
+            "body": "Now use the prepared ADSI entry with the full media property in its cache. GetEx returns the values as an array. A different attribute could give a single item in an array.",
+            "preset": "Media"
+          },
+          {
+            "topic": "directory-values",
+            "event": "ads-values",
+            "label": "Inspect the two sizes",
+            "body": "The directory entry lists A4 and A3. These are the advertised media sizes in this example. The directory has not told us what is physically loaded in the trays.",
+            "preset": "Media"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "launch",
+    "title": "Launch a document helper",
+    "question": "How can a viewer tell a worker thread from a separate helper?",
+    "premise": "A viewer already has an interface thread and a renderer. It asks a separate process to prepare a document. Follow the identities and handles on the caller’s side.",
+    "decision": "Which question does the viewer need to answer?",
+    "start": [
+      {
+        "topic": "startup-info",
+        "event": "ep-startup",
+        "label": "Prepare the launch record",
+        "body": "The viewer fills in startup information for a new process. A show setting can describe how the new application should first display its window. This is a request, separate from the actual window size.",
+        "preset": "Show"
+      },
+      {
+        "topic": "startup-info",
+        "event": "ep-creation",
+        "label": "Create the helper process",
+        "body": "In this example CreateProcessW succeeds. The helper starts with a primary thread of its own. It can still be initializing when the viewer gets control back.",
+        "preset": "Show",
+        "operation": "startChild"
+      },
+      {
+        "topic": "lifetime",
+        "event": "process-info",
+        "label": "Separate the returned handles",
+        "body": "The viewer receives hProcess and hThread. It can use the first to follow the whole helper or the second to identify its first thread. Keep track of the two references separately.",
+        "preset": "Running",
+        "operation": "startChild"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Which threads share an owner?",
+        "steps": [
+          {
+            "topic": "thread-owner",
+            "event": "thread",
+            "label": "Start a local worker",
+            "body": "The interface has thread ID 6100. The viewer can start a renderer with CreateThread in its own process. Use the worker lab to see the handle and the new thread’s ID separately.",
+            "preset": "UI",
+            "operation": "startWorker"
+          },
+          {
+            "topic": "thread-owner",
+            "event": "sc-tid",
+            "label": "Compare the renderer",
+            "body": "The renderer is thread 6104. Two different thread IDs leave open the question of which process owns them. Use GetProcessIdOfThread on each suitable handle.",
+            "preset": "Renderer",
+            "operation": "idWorker"
+          },
+          {
+            "topic": "thread-owner",
+            "event": "sc-owner",
+            "label": "Match the viewer’s PID",
+            "body": "Both threads belong to PID 4200. The renderer shares this process with the interface. Starting another local thread does not create a second viewer process.",
+            "preset": "Renderer",
+            "operation": "ownerWorker"
+          },
+          {
+            "topic": "thread-owner",
+            "event": "sc-map",
+            "label": "Find the separate helper",
+            "body": "The helper’s primary thread, 7160, belongs to PID 5020. That distinguishes this other process from both viewer threads. Release the returned handles when you finish using them.",
+            "preset": "Helper",
+            "operation": "ownerWorker"
+          }
+        ]
+      },
+      {
+        "name": "Has the helper finished?",
+        "steps": [
+          {
+            "topic": "lifetime",
+            "event": "process-object",
+            "label": "Recognize unfinished work",
+            "body": "While the helper is running, a status query can succeed with STILL_ACTIVE. This says nothing yet about whether the helper accepts the document. The viewer keeps the process handle.",
+            "preset": "Running",
+            "operation": "statusChild"
+          },
+          {
+            "topic": "lifetime",
+            "event": "wait",
+            "label": "Wait on the process",
+            "body": "A background caller waits until the process object signals. It can now use the same handle to read a final code. The thread handle can be released independently.",
+            "preset": "Completed",
+            "operation": "waitChild"
+          },
+          {
+            "topic": "lifetime",
+            "event": "exit-api",
+            "label": "Separate two results",
+            "body": "In the sample’s Declined case the query succeeds. Its output is 5. The helper chose this value to mean that it declined this particular input.",
+            "preset": "Declined",
+            "operation": "statusChild"
+          },
+          {
+            "topic": "lifetime",
+            "event": "exit-code",
+            "label": "Retain the final answer",
+            "body": "The viewer copies the result and closes its last handle. Compare Completed in the lab. Both queries succeed, yet only one document was accepted.",
+            "preset": "Completed",
+            "operation": "closeChild"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "delivery",
+    "title": "Watch a service start",
+    "question": "Does automatic startup guarantee that a service is running?",
+    "premise": "A dashboard monitors Atlas Renderer. It first resolves a name, then looks up configuration and checks what the service is doing now.",
+    "decision": "Which part should the dashboard explain?",
+    "start": [
+      {
+        "topic": "service-names",
+        "event": "svc-label-query",
+        "label": "Resolve the service name",
+        "body": "The machine uses the service name AtlasRender. A lookup through the Service Control Manager gives the display name Atlas Renderer for the dashboard.",
+        "preset": "AtlasRender"
+      },
+      {
+        "topic": "service-start",
+        "event": "svc-start-kind",
+        "label": "Check the start type",
+        "body": "Type 2 means automatic. This describes the startup policy. The service might still be starting or might already have stopped.",
+        "preset": "AtlasRender"
+      },
+      {
+        "topic": "services",
+        "event": "service-query",
+        "label": "Ask for live status",
+        "body": "QueryServiceStatusEx gives the current state. During startup, the process ID can be unreliable. Keep the phase visible instead of relying on a process number alone.",
+        "preset": "Starting",
+        "operation": "seeStatus"
+      }
+    ],
+    "paths": [
+      {
+        "name": "How far has startup progressed?",
+        "steps": [
+          {
+            "topic": "service-checkpoints",
+            "event": "svc-report",
+            "label": "Open the data",
+            "body": "The service uses SetServiceStatus to report that it opened the data. It is still start-pending with checkpoint 1 and an estimated wait of 3,000 ms.",
+            "preset": "Data opened",
+            "operation": "sendStatus"
+          },
+          {
+            "topic": "service-checkpoints",
+            "event": "svc-progress",
+            "label": "Advance the checkpoint",
+            "body": "The index is ready. Checkpoint 2 and an estimate of 1,000 ms show progress while the state is still start-pending. A wait hint is an estimate.",
+            "preset": "Index ready",
+            "operation": "sendStatus"
+          },
+          {
+            "topic": "service-checkpoints",
+            "event": "scm",
+            "label": "Report running",
+            "body": "The service reports running and clears both checkpoint and wait hint. The dashboard can now show the new state.",
+            "preset": "Ready",
+            "operation": "sendStatus"
+          },
+          {
+            "topic": "service-controls",
+            "event": "svc-accepted",
+            "label": "Enable supported controls",
+            "body": "The renderer’s controls mask is 0x03. The panel can offer stop and pause. A different running service can support fewer controls.",
+            "preset": "Renderer"
+          }
+        ]
+      },
+      {
+        "name": "What if it fails repeatedly?",
+        "steps": [
+          {
+            "topic": "services",
+            "event": "service-state",
+            "label": "Notice the stopped state",
+            "body": "In this branch the service has stopped. Ignore the process ID. To explain recovery, examine the separate failure policy for this example.",
+            "preset": "Stopped"
+          },
+          {
+            "topic": "service-recovery",
+            "event": "failure-actions",
+            "label": "Find the first action",
+            "body": "Assume each failure counts and the count has yet to reset. The first action asks for a restart after one second. The dashboard only reads the policy.",
+            "preset": "First"
+          },
+          {
+            "topic": "service-recovery",
+            "event": "service-action",
+            "label": "Read the second delay",
+            "body": "A second failure selects the next entry. The delay is five seconds. This is a new configured delay, independent of any earlier startup wait hint.",
+            "preset": "Second"
+          },
+          {
+            "topic": "service-recovery",
+            "event": "action-choice",
+            "label": "Look beyond the last entry",
+            "body": "Failure three selects no action. Failure six lands on the same choice because the last action repeats once the count exceeds the list.",
+            "preset": "Sixth"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "console",
+    "title": "Read a queue from the command line",
+    "question": "When a read returns nothing, is the producer finished?",
+    "premise": "Two tools show recent activity. One is a console application, and the other hosts a PowerShell pipeline. Compare the records and objects that are ready to read.",
+    "decision": "Which tool do you want to inspect?",
+    "start": [
+      {
+        "topic": "console",
+        "event": "shell",
+        "label": "Start at the command line",
+        "body": "The terminal displays the session. A shell can interpret a command, and a program can read its own inputs. Each of these roles answers a different question.",
+        "preset": "Processed"
+      },
+      {
+        "topic": "command-arguments",
+        "event": "cmd-parser",
+        "label": "Group two words",
+        "body": "For the native example, quoting “deep blue” gives CommandLineToArgvW one argument after the executable name. The tokens passed to a parser depend on its own rules.",
+        "preset": "Quoted words"
+      },
+      {
+        "topic": "standard-streams",
+        "event": "standard-result",
+        "label": "Find the input channel",
+        "body": "In this example the native program’s standard input is a console input buffer. Standard output can go to a pipe. The PowerShell host in the other example reads pipeline objects separately.",
+        "preset": "Input"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Peek at console records",
+        "steps": [
+          {
+            "topic": "console-peek",
+            "event": "console-peek",
+            "label": "Copy two records",
+            "body": "Four input records are waiting. PeekConsoleInputW copies the first two into a small destination. The source still holds four.",
+            "preset": "Two records",
+            "operation": "peek"
+          },
+          {
+            "topic": "console-peek",
+            "event": "input-record",
+            "label": "Distinguish records from text",
+            "body": "A record describes an input event. Even a key event can have its own repeat count. Do not treat the number of records as a count of displayed characters.",
+            "preset": "One record"
+          },
+          {
+            "topic": "console-read",
+            "event": "input-batch",
+            "label": "Consume two entries",
+            "body": "From the same four-record starting point a read of two consumes two. Now only two records remain for the next caller.",
+            "preset": "Two records",
+            "operation": "pop"
+          },
+          {
+            "topic": "console-read",
+            "event": "input-remaining",
+            "label": "Try a larger capacity",
+            "body": "Reset to four records. This time the destination has six slots. The read takes four and leaves zero. An empty queue can receive more input later.",
+            "preset": "Up to six",
+            "operation": "count"
+          }
+        ]
+      },
+      {
+        "name": "Drain PowerShell objects",
+        "steps": [
+          {
+            "topic": "ps-objects",
+            "event": "ps-pipeline",
+            "label": "Follow an object",
+            "body": "Consider a hosted PowerShell command producing objects. A result that looks like a number can still have a type and properties. Formatting for display is a separate task.",
+            "preset": "Number"
+          },
+          {
+            "topic": "ps-buffer",
+            "event": "ps-count",
+            "label": "Count the current contents",
+            "body": "The host has two unread objects named A and B. Count measures this snapshot. It does not add previously consumed results.",
+            "preset": "Before read"
+          },
+          {
+            "topic": "ps-read",
+            "event": "ps-read-all",
+            "label": "Take what is waiting",
+            "body": "ReadAll copies A and B out of the collection. A second immediate call can find nothing. Empty alone cannot prove that the producer is finished.",
+            "preset": "A and B",
+            "operation": "drainObjects"
+          },
+          {
+            "topic": "ps-read",
+            "event": "ps-consumer",
+            "label": "Catch a later arrival",
+            "body": "The producer adds C. The next call collects C and empties the buffer again. To know when to finish, track whether the producer can still add results.",
+            "preset": "C only",
+            "operation": "pushObject"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "message",
+    "title": "Pass a message between applications",
+    "question": "How much can a receiver keep after a call returns?",
+    "premise": "A viewer exchanges small messages with a local companion. Compare the bytes a pipe reader can consume with the data a receiving window can keep.",
+    "decision": "Which kind of receiver should we study?",
+    "start": [
+      {
+        "topic": "ipc",
+        "event": "pipe-writer",
+        "label": "Send the word PLANET",
+        "body": "The writer supplies six bytes to a local named pipe. Treat this example as a snapshot, with a single reader and no further writes.",
+        "preset": "2 bytes"
+      },
+      {
+        "topic": "ipc",
+        "event": "pipe-peek",
+        "label": "Look at the first two bytes",
+        "body": "A two-byte preview yields PL. PeekNamedPipe also reports six bytes available. The preview leaves the data in the pipe.",
+        "preset": "2 bytes",
+        "operation": "previewPipe"
+      },
+      {
+        "topic": "ipc",
+        "event": "pipe-preview",
+        "label": "Widen the preview",
+        "body": "Try an eight-byte destination. Six bytes yield PLANET with no extra data. Now compare two ways a receiver can keep the data it needs.",
+        "preset": "8 bytes"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Read one pipe message",
+        "steps": [
+          {
+            "topic": "pipe-messages",
+            "event": "pipe-record",
+            "label": "Switch to message boundaries",
+            "body": "In a separate example two messages are waiting, HELLO and OK. Read the pipe in message mode so that one read does not mix the messages.",
+            "preset": "2 bytes",
+            "operation": "previewPipe"
+          },
+          {
+            "topic": "pipe-messages",
+            "event": "file-read",
+            "label": "Fill a short buffer",
+            "body": "Two slots can hold HE. This read reports ERROR_MORE_DATA. The caller can keep those two bytes and continue reading the same message.",
+            "preset": "2 bytes",
+            "operation": "readPiece"
+          },
+          {
+            "topic": "pipe-messages",
+            "event": "pipe-suffix",
+            "label": "Recover the rest of HELLO",
+            "body": "The next read has three bytes of HELLO left to collect. Compare a fresh five-byte read with an eight-byte one. Both finish HELLO and leave OK for later.",
+            "preset": "8 bytes",
+            "operation": "readPiece"
+          }
+        ]
+      },
+      {
+        "name": "Copy a window message",
+        "steps": [
+          {
+            "topic": "copy-data",
+            "event": "copy-message",
+            "label": "Deliver WM_COPYDATA",
+            "body": "Here the sender supplies a tag and a size with a small block. SendMessageW lets the receiver process the message before the sender continues.",
+            "preset": "Tag 7 · 6 B"
+          },
+          {
+            "topic": "copy-data",
+            "event": "copy-view",
+            "label": "Check the size",
+            "body": "The receiver recognizes tag 7 and expects six bytes. A four-byte version fails the size check, so the viewer saves nothing.",
+            "preset": "Tag 7 · 4 B"
+          },
+          {
+            "topic": "copy-data",
+            "event": "copy-owned",
+            "label": "Keep an independent copy",
+            "body": "Try tag 7 with six bytes. The window procedure copies the accepted data into its own storage while processing the message.",
+            "preset": "Tag 7 · 6 B"
+          },
+          {
+            "topic": "copy-data",
+            "event": "copy-reply",
+            "label": "Return to the sender",
+            "body": "After the procedure returns the receiver can read its own copy. It must leave the original pointer behind. Changing the tag to 8 would also have prevented a copy.",
+            "preset": "Tag 8 · 6 B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "frames",
+    "title": "Draw a textured scene",
+    "question": "Why can one draw cover different parts of the screen?",
+    "premise": "A small 3D viewer can vary texture detail, sample settings and the area it draws into. Use separate measurements to predict the effect of each change.",
+    "decision": "What should change for the next frame?",
+    "start": [
+      {
+        "topic": "direct3d",
+        "event": "graphics-adapter",
+        "label": "Choose the rendering adapter",
+        "body": "The viewer starts with an adapter and creates a Direct3D device. The device exposes a set of capabilities that will guide the rendering choices.",
+        "preset": "11_0"
+      },
+      {
+        "topic": "direct3d",
+        "event": "d3d-level",
+        "label": "Check the feature level",
+        "body": "This device reports 11_0. The viewer can select its richer path. A feature level does not predict how many frames it can draw each second.",
+        "preset": "11_0"
+      },
+      {
+        "topic": "triangle-list",
+        "event": "dx-assembler",
+        "label": "Assemble two triangles",
+        "body": "Drawing six consecutive vertices as a triangle list produces two triangles here. Starting at vertex 3 instead of 0 replaces A and B with B and C.",
+        "preset": "Start 3"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Inspect texture and sample detail",
+        "steps": [
+          {
+            "topic": "texture-levels",
+            "event": "dx-texel",
+            "label": "Count the base texels",
+            "body": "An 8 by 4 texture has 32 texels at the base level. That count covers only the original image.",
+            "preset": "8 × 4 base"
+          },
+          {
+            "topic": "texture-levels",
+            "event": "dx-mip",
+            "label": "Add the smaller levels",
+            "body": "Add levels of 4 by 2, 2 by 1 and 1 by 1. Eight plus two plus one brings the total to 43 texels. The byte size still depends on how data is stored.",
+            "preset": "8 × 4 full"
+          },
+          {
+            "topic": "sample-quality",
+            "event": "dx-levels",
+            "label": "Ask about four samples",
+            "body": "Multisampling asks a different question. For this render target format the device reports two regular quality levels at four samples. The indices start at zero.",
+            "preset": "4 samples"
+          },
+          {
+            "topic": "sample-quality",
+            "event": "dx-index",
+            "label": "Choose an available index",
+            "body": "At eight samples the same example offers one quality level. The only regular index is zero. More samples need not mean more quality choices.",
+            "preset": "8 samples"
+          }
+        ]
+      },
+      {
+        "name": "Change the visible area",
+        "steps": [
+          {
+            "topic": "viewport-transform",
+            "event": "dx-map",
+            "label": "Place a point",
+            "body": "The viewport maps the sample point into the target. The vertical coordinate increases down the target. The full viewport puts the point at x 240, y 45.",
+            "preset": "Full target"
+          },
+          {
+            "topic": "viewport-transform",
+            "event": "dx-point",
+            "label": "Narrow the viewport",
+            "body": "Choose the left half of the target. The same point lands at x 120, y 45. This change moves the point.",
+            "preset": "Left half"
+          },
+          {
+            "topic": "raster-clip",
+            "event": "dx-coverage",
+            "label": "Restrict pixel coverage",
+            "body": "Now study a tiny patch with 48 candidate pixels. An enabled scissor rectangle keeps 16 of them. The viewport mapping stays the same.",
+            "preset": "Inset"
+          },
+          {
+            "topic": "raster-clip",
+            "event": "dx-clip-total",
+            "label": "Make the rectangle empty",
+            "body": "A zero-width scissor rectangle rejects all 48. The viewer can submit a draw and still see nothing from that patch.",
+            "preset": "Zero width"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "net",
+    "title": "Follow a socket connection",
+    "question": "Do two bytes in a four-byte buffer mean the stream ended?",
+    "premise": "A desktop client looks up a service and uses a TCP stream. Compare the numbers in a socket address with the values returned by a receive. All addresses and responses are examples.",
+    "decision": "Which part of the connection should we unpack?",
+    "start": [
+      {
+        "topic": "winsock-version",
+        "event": "ws-start",
+        "label": "Agree on a Winsock version",
+        "body": "The client requests version 2.2. This provider reports 2.2 for the caller and as its highest supported version. The program will owe a matching cleanup.",
+        "preset": "2.2",
+        "operation": "openWinsock"
+      },
+      {
+        "topic": "dns",
+        "event": "addr-list",
+        "label": "Collect address candidates",
+        "body": "The sample name has two candidates. With the family unspecified the caller can receive both IPv4 and IPv6. A name lookup alone cannot establish reachability.",
+        "preset": "Any family"
+      },
+      {
+        "topic": "network",
+        "event": "endpoint",
+        "label": "Choose a stream socket",
+        "body": "The viewer chooses TCP in this example. A stream carries ordered bytes. Boundaries between writes can disappear on the way to the receiving program.",
+        "preset": "Stream · 1"
+      }
+    ],
+    "paths": [
+      {
+        "name": "How is an address represented?",
+        "steps": [
+          {
+            "topic": "addressing",
+            "event": "parse-address",
+            "label": "Parse a numeric address",
+            "body": "With an IPv4 literal the program can convert decimal text directly into bytes. A final field of 17 fits. Try 256 to see a field outside the byte range.",
+            "preset": "Ends in 17"
+          },
+          {
+            "topic": "format-address",
+            "event": "address-format",
+            "label": "Write an IPv6 address",
+            "body": "For a separate IPv6 example, formatting produces 2001:db8::7. The two consecutive colons compress zero groups. The binary address still has 128 bits.",
+            "preset": "IPv6"
+          },
+          {
+            "topic": "network-order",
+            "event": "host-port",
+            "label": "Keep the port separate",
+            "body": "The port is a separate 16-bit number. For port 443 the high byte is 1 and the low byte is 187, since 1 × 256 plus 187 equals 443.",
+            "preset": "443"
+          },
+          {
+            "topic": "network-order",
+            "event": "port-bytes",
+            "label": "Read the two network bytes",
+            "body": "Network order puts the high byte first. Use the 8080 case to check the calculation. Its bytes appear as 31 then 144.",
+            "preset": "8080"
+          }
+        ]
+      },
+      {
+        "name": "What does recv mean?",
+        "steps": [
+          {
+            "topic": "stream-reads",
+            "event": "stream-state",
+            "label": "Assume a connected stream",
+            "body": "For this branch, connection setup has succeeded. Compare three snapshots of a nonblocking stream. Each call has room for four bytes.",
+            "preset": "Two ready"
+          },
+          {
+            "topic": "stream-reads",
+            "event": "receive-buffer",
+            "label": "Observe a short receive",
+            "body": "Only O and K are ready. The count is two. Read only those two bytes. Two spare slots tell us nothing about whether the peer is finished.",
+            "preset": "Two ready"
+          },
+          {
+            "topic": "stream-reads",
+            "event": "receive-bytes",
+            "label": "Recognize a quiet connection",
+            "body": "On an idle nonblocking stream, no bytes are ready. This case reports WSAEWOULDBLOCK. The program can wait for readiness.",
+            "preset": "Idle"
+          },
+          {
+            "topic": "stream-reads",
+            "event": "receive-count",
+            "label": "Recognize an orderly end",
+            "body": "The peer has finished sending and the receiver has drained the stream. A receive for four bytes now returns zero. That is different from the earlier short read.",
+            "preset": "Drained"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "identity",
+    "title": "Understand a permissions panel",
+    "question": "Can a name or group membership explain every access decision?",
+    "premise": "A read-only viewer explains the fields of sample Windows security descriptors. Compare what it knows about the caller with what the document records.",
+    "decision": "Which details would make the panel clearer?",
+    "start": [
+      {
+        "topic": "account-names",
+        "event": "id-style",
+        "label": "Display a friendly name",
+        "body": "The thread’s principal can appear as Mira West or in an account-name format. A different display style alone tells you nothing about what the principal can do.",
+        "preset": "Display name"
+      },
+      {
+        "topic": "token-groups",
+        "event": "id-member",
+        "label": "Check an enabled group",
+        "body": "In this sample, Editors is enabled for the token. The membership check reports true. A disabled group would give a different result.",
+        "preset": "Editors"
+      },
+      {
+        "topic": "generic-rights",
+        "event": "sd-expanded",
+        "label": "Translate the request",
+        "body": "The application requests generic read. A file-specific mapping expands that request into a set of rights. The translation alone grants nothing.",
+        "preset": "Read"
+      }
+    ],
+    "paths": [
+      {
+        "name": "What does the document record?",
+        "steps": [
+          {
+            "topic": "descriptor-owner",
+            "event": "sd-owner",
+            "label": "Show the owner",
+            "body": "The sample report’s owner field identifies Mira. The owner and the caller answer different questions, even when their names match.",
+            "preset": "Report"
+          },
+          {
+            "topic": "descriptor-owner",
+            "event": "sd-source",
+            "label": "Compare a partial record",
+            "body": "A successful lookup on a partial descriptor can return no owner. The panel leaves out the defaulted flag when that flag has no defined value.",
+            "preset": "Partial"
+          },
+          {
+            "topic": "descriptor-dacl",
+            "event": "sd-present",
+            "label": "Check for a list field",
+            "body": "The panel checks the presence flag before using the pointer to a discretionary access control list. With the field absent, the viewer skips the pointer.",
+            "preset": "Absent"
+          },
+          {
+            "topic": "descriptor-dacl",
+            "event": "sd-list-summary",
+            "label": "Distinguish empty from null",
+            "body": "An empty list is present and contains zero entries. A present field with a null pointer has a different meaning. The panel should never give these two cases the same label.",
+            "preset": "Empty"
+          }
+        ]
+      },
+      {
+        "name": "How are the rules organized?",
+        "steps": [
+          {
+            "topic": "acl-size",
+            "event": "acl-inspect",
+            "label": "Count the entries",
+            "body": "For a concrete list the viewer asks for size information. This one has three entries and uses 80 bytes. Bytes and entry counts need distinct labels.",
+            "preset": "Three rules"
+          },
+          {
+            "topic": "acl-size",
+            "event": "acl-capacity",
+            "label": "Account for the header",
+            "body": "Another list has no entries yet uses eight bytes for its header. Space left in the allocation tells us nothing about which rights it grants.",
+            "preset": "No rules"
+          },
+          {
+            "topic": "acl-entries",
+            "event": "acl-at",
+            "label": "Look at index zero",
+            "body": "Return to the list with three rules. Index zero retrieves the first entry. The viewer displays it as an explicit denial for Guests.",
+            "preset": "Index 0"
+          },
+          {
+            "topic": "acl-entries",
+            "event": "acl-entry-result",
+            "label": "Read one rule in context",
+            "body": "The next entry explicitly allows rights for Editors. A single rule cannot tell you the result of the complete access check. The caller and requested rights matter too.",
+            "preset": "Index 1"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "platform",
+    "title": "Look inside a .NET viewer",
+    "question": "Can two types with identical names be different at runtime?",
+    "premise": "A .NET desktop viewer loads map extensions and calls a native Windows function. Trace a method, then investigate either matching type names or the amount of memory a thread allocates.",
+    "decision": "Which observation needs an explanation?",
+    "start": [
+      {
+        "topic": "managed",
+        "event": "cil",
+        "label": "Start with intermediate code",
+        "body": "The viewer contains method bodies in intermediate language and metadata that describes the types. The runtime uses these descriptions when executing the program.",
+        "preset": "CAT"
+      },
+      {
+        "topic": "managed",
+        "event": "clr",
+        "label": "Follow a compiled method",
+        "body": "This example takes the just-in-time path. The runtime compiles a method for the CPU before running its instructions. Other deployment models can prepare code earlier.",
+        "preset": "CAT"
+      },
+      {
+        "topic": "managed",
+        "event": "pinvoke",
+        "label": "Reach a native function",
+        "body": "The method passes the word CAT to a Unicode import. Three letters and a terminating zero occupy four UTF-16 elements in this example. The native length call returns three.",
+        "preset": "CAT"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Match the names of two types",
+        "steps": [
+          {
+            "topic": "assembly-names",
+            "event": "assembly-name",
+            "label": "Check the assembly name",
+            "body": "The preview extension uses an assembly called Maps. Its version is 2.4.7.1. The simple name is only part of its identity.",
+            "preset": "Maps"
+          },
+          {
+            "topic": "assembly-names",
+            "event": "assembly-version",
+            "label": "Read the updated version",
+            "body": "The print extension also uses Maps. This time the version is 2.4.9.0. A list showing only the name would hide this difference.",
+            "preset": "Update"
+          },
+          {
+            "topic": "load-contexts",
+            "event": "context-map",
+            "label": "Locate the loading contexts",
+            "body": "Preview and Print have separate assembly load contexts. Each context in this example holds a different Maps assembly instance.",
+            "preset": "Preview"
+          },
+          {
+            "topic": "load-contexts",
+            "event": "type-instance",
+            "label": "Compare the Tile types",
+            "body": "Both extensions can display the type name Maps.Tile. Their defining assembly instances differ, so the two type objects have distinct identities here.",
+            "preset": "Print"
+          }
+        ]
+      },
+      {
+        "name": "Interpret the memory figures",
+        "steps": [
+          {
+            "topic": "thread-bytes",
+            "event": "alloc-delta",
+            "label": "Sample a thread counter",
+            "body": "Subtracting the worker’s allocation readings yields 1,024 bytes for the interval. This counter measures allocation on one thread.",
+            "preset": "Start"
+          },
+          {
+            "topic": "thread-bytes",
+            "event": "live-bytes",
+            "label": "Separate allocations from use",
+            "body": "Only 320 bytes are still reachable in the sample. Allocations remain counted even when the program drops references to the new objects.",
+            "preset": "Start"
+          },
+          {
+            "topic": "object-generations",
+            "event": "object-reach",
+            "label": "Follow a reachable object",
+            "body": "A live reference keeps the palette reachable. Losing the last strong reference can make an object eligible for collection. It need not disappear immediately.",
+            "preset": "Palette"
+          },
+          {
+            "topic": "gc-counts",
+            "event": "gc-sample",
+            "label": "Avoid counting a collection twice",
+            "body": "The sample has counts of five, two and one by generation. Collections of older generations include younger ones. Adding all three values would count some events more than once.",
+            "preset": "Gen 0"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "objects",
+    "title": "Ask a COM object for a preview",
+    "question": "What does the caller own after a successful query?",
+    "premise": "The desktop viewer talks to a separate preview server. Follow a call across the process boundary and compare two results that each carry their own kind of length.",
+    "decision": "What did the preview server supply?",
+    "start": [
+      {
+        "topic": "com",
+        "event": "apartment",
+        "label": "Respect the apartment model",
+        "body": "The calling thread is already in a single-threaded apartment. Another compatible initialization succeeds and needs a balancing call. Switching the model on this thread would fail.",
+        "preset": "STA · 2",
+        "operation": "sta"
+      },
+      {
+        "topic": "com",
+        "event": "proxy",
+        "label": "Cross into the server",
+        "body": "In this example a proxy uses RPC to pass a request to a stub in the other process. The stub invokes the object and the reply travels back.",
+        "preset": "STA · 2"
+      },
+      {
+        "topic": "interfaces",
+        "event": "query-interface",
+        "label": "Request a preview interface",
+        "body": "A successful QueryInterface for IPreview brings the viewer one new reference. Keep track of it for release. This sample object has no Export interface.",
+        "preset": "Preview",
+        "operation": "getView"
+      },
+      {
+        "topic": "interfaces",
+        "event": "interface-pointer",
+        "label": "Account for the reference",
+        "body": "An interface pointer lets the caller work with the object. Releasing an acquired reference and releasing storage for returned data can be separate tasks.",
+        "preset": "Preview",
+        "operation": "keepView"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Read a short preview stream",
+        "steps": [
+          {
+            "topic": "streams",
+            "event": "stream-position",
+            "label": "Start at the first byte",
+            "body": "The returned stream is positioned at the start of ATLAS. A three-byte request obtains ATL and leaves two bytes for a later read.",
+            "preset": "3 bytes"
+          },
+          {
+            "topic": "streams",
+            "event": "stream-read",
+            "label": "Try a longer request",
+            "body": "Start again at the first byte and ask for eight bytes. The stream holds just five, so the read reaches its end with three destination slots unused.",
+            "preset": "8 bytes"
+          },
+          {
+            "topic": "streams",
+            "event": "hresult",
+            "label": "Check the status and count",
+            "body": "S_FALSE in this example means the read could not supply the full request. The reported count of five still identifies valid data.",
+            "preset": "8 bytes"
+          },
+          {
+            "topic": "streams",
+            "event": "read-count",
+            "label": "Use the returned bytes",
+            "body": "Keep the five bytes ATLAS. Compare an exact request for five, then release the acquired interface references and balance successful initialization calls.",
+            "preset": "5 bytes"
+          }
+        ]
+      },
+      {
+        "name": "Read a string with an inner zero",
+        "steps": [
+          {
+            "topic": "bstr",
+            "event": "bstr-new",
+            "label": "Keep all three elements",
+            "body": "The result for this example is a BSTR containing A, a zero code unit and B. Its length includes the inner zero. The terminal zero is separate.",
+            "preset": "A + null + B",
+            "operation": "newText"
+          },
+          {
+            "topic": "bstr",
+            "event": "bstr-read",
+            "label": "Read the stored length",
+            "body": "SysStringLen reports three units. A scan that stops on the first zero would only see A, losing the rest of this value.",
+            "preset": "A + null + B",
+            "operation": "countText"
+          },
+          {
+            "topic": "bstr",
+            "event": "bstr-count",
+            "label": "Distinguish units from bytes",
+            "body": "The three UTF-16 code units here occupy six data bytes. The length count excludes the separate terminating zero.",
+            "preset": "A + null + B",
+            "operation": "countText"
+          },
+          {
+            "topic": "bstr",
+            "event": "bstr-free",
+            "label": "Free the returned string",
+            "body": "The example gives the caller ownership of the string. After copying what it needs the caller frees the BSTR, releases acquired interfaces and balances COM initialization.",
+            "preset": "A + null + B",
+            "operation": "freeText"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "clock",
+    "title": "Explain a missed scheduled run",
+    "question": "If a task was due at 10 am, did a second copy start?",
+    "premise": "A calendar shows the possible start times for a sample indexing task. Look at its trigger, then check the difference between a calendar prediction and a running instance.",
+    "decision": "What does the operator want to know?",
+    "start": [
+      {
+        "topic": "task-triggers",
+        "event": "trigger-list",
+        "label": "Inspect the trigger list",
+        "body": "The definition contains a single daily trigger. Even one rule can generate many planned starts.",
+        "preset": "Daily"
+      },
+      {
+        "topic": "repeat-interval",
+        "event": "repeat-read",
+        "label": "Read the repeat interval",
+        "body": "The first planned start is 09:00. The example uses PT1H, an interval of one hour, so the next scheduled marker falls at 10:00.",
+        "preset": "One hour"
+      },
+      {
+        "topic": "schedule",
+        "event": "run-times",
+        "label": "Request four times",
+        "body": "The selected time window contains three scheduled starts, 09:00, 10:00 and 11:00. The caller asked for at most four. The results describe the calendar.",
+        "preset": "Ask for 4"
+      }
+    ],
+    "paths": [
+      {
+        "name": "What if the first run is active?",
+        "steps": [
+          {
+            "topic": "task-overlap",
+            "event": "task-instance",
+            "label": "Watch a long first run",
+            "body": "Suppose the 09:00 instance remains active at 10:00. A calendar entry cannot resolve what happens next. The multiple-instance policy matters.",
+            "preset": "Parallel"
+          },
+          {
+            "topic": "task-overlap",
+            "event": "instances-policy",
+            "label": "Compare the overlap policies",
+            "body": "With Queue the new instance waits. With Ignore new the scheduler declines the new start. Changing policy changes the outcome for the same planned time.",
+            "preset": "Queue"
+          },
+          {
+            "topic": "task-overlap",
+            "event": "overlap-effect",
+            "label": "Allow a concurrent start",
+            "body": "Parallel permits a second instance to overlap the first. Review the four choices. To find out what actually ran, the operator needs execution history.",
+            "preset": "Parallel"
+          }
+        ]
+      },
+      {
+        "name": "Is the task available now?",
+        "steps": [
+          {
+            "topic": "task-state",
+            "event": "registered",
+            "label": "Inspect the registered task",
+            "body": "The viewer asks Task Scheduler for the state of the registered task. This is a current observation. The earlier calendar is a different source of information.",
+            "preset": "Available"
+          },
+          {
+            "topic": "task-state",
+            "event": "scheduler-state",
+            "label": "Read a ready snapshot",
+            "body": "In this sample the state is Ready. Other snapshots can report Queued or Running. None of these readings describes every earlier start.",
+            "preset": "Available"
+          },
+          {
+            "topic": "task-state",
+            "event": "task-snapshot",
+            "label": "Handle a disabled result",
+            "body": "A state query can succeed and return Disabled. In this snapshot the scheduler is not starting the task. The successful query simply gave the viewer a valid answer.",
+            "preset": "Inactive"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sleep",
+    "title": "Explain a dimmed display",
+    "question": "Did the entire computer go to sleep when the display dimmed?",
+    "premise": "A presentation app runs on battery power. Its status panel separates the machine’s sleep capabilities, the saved display timeout and what Windows actually reports.",
+    "decision": "Which signal should the panel follow?",
+    "start": [
+      {
+        "topic": "sleep-models",
+        "event": "standby-s0",
+        "label": "Identify the sleep model",
+        "body": "The sample laptop supports low-power idle in S0. A different computer might use S3 for sleep. A dim display alone cannot tell the two states apart.",
+        "preset": "Atlas"
+      },
+      {
+        "topic": "power-plans",
+        "event": "active-plan",
+        "label": "Match the active plan",
+        "body": "Of three example plans, Travel is active. The panel matches identifiers to find it. The first item in the list happens to be Desk.",
+        "preset": "Travel"
+      },
+      {
+        "topic": "display-idle",
+        "event": "dc-index",
+        "label": "Read the battery timeout",
+        "body": "The Travel setting for the display on battery power is 60 seconds. This is a saved interval. Activity, requests and other policies can affect what happens.",
+        "preset": "Travel"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Track a presentation request",
+        "steps": [
+          {
+            "topic": "idle-requests",
+            "event": "set-power",
+            "label": "Separate display and system",
+            "body": "The presentation object holds two system requests and one display request in this snapshot. A request for one purpose does not count as the other.",
+            "preset": "Display",
+            "operation": "claimPower"
+          },
+          {
+            "topic": "idle-requests",
+            "event": "request-counts",
+            "label": "Clear the display request",
+            "body": "Finishing display work and clearing that request takes the display count to zero. Two requests of the other type remain.",
+            "preset": "Display",
+            "operation": "dropPower"
+          },
+          {
+            "topic": "idle-requests",
+            "event": "clear-power",
+            "label": "Clear one system request",
+            "body": "Go back to the original three requests. Clear one system request instead. One system request and one display request are still held on the object.",
+            "preset": "System",
+            "operation": "dropPower"
+          },
+          {
+            "topic": "idle-requests",
+            "event": "outstanding-power",
+            "label": "Find a balanced example",
+            "body": "Compare a second object with one system request. A successful clear leaves both counts at zero. Each request needs its own matching release.",
+            "preset": "Last request",
+            "operation": "closePower"
+          }
+        ]
+      },
+      {
+        "name": "Interpret a notification",
+        "steps": [
+          {
+            "topic": "power-events",
+            "event": "power-notify",
+            "label": "Register the window",
+            "body": "The window registers to receive a setting change. The returned handle represents the registration. A later message supplies the data to interpret.",
+            "preset": "Display"
+          },
+          {
+            "topic": "power-events",
+            "event": "power-event-data",
+            "label": "Match the setting identifier",
+            "body": "The panel checks the identifier and payload size. The number 2 for the display setting means that the display dimmed.",
+            "preset": "Display"
+          },
+          {
+            "topic": "power-events",
+            "event": "power-meaning",
+            "label": "Reuse the number carefully",
+            "body": "For a power-source setting, 2 means a short-term power source such as a UPS. Identical numbers can have different meanings.",
+            "preset": "Source"
+          },
+          {
+            "topic": "power-events",
+            "event": "power-unregister",
+            "label": "Finish receiving changes",
+            "body": "A battery message can carry a percentage such as 37. The viewer labels it by setting and unregisters the notification when it is finished.",
+            "preset": "Battery"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wsl",
+    "title": "Find a Windows folder in WSL",
+    "question": "Why does the same drive have a different path in Linux?",
+    "premise": "An art tool passes a project folder from Windows to a Linux distribution. Compare the distribution’s view of the drive with the path a program puts in its environment.",
+    "decision": "How should the art tool find the folder?",
+    "start": [
+      {
+        "topic": "wsl-registration",
+        "event": "wsl-registered",
+        "label": "Find a registered distribution",
+        "body": "The sample distribution Birch is registered for this user. This check says nothing about whether it is running, what its version is or where its drives appear.",
+        "preset": "Birch"
+      },
+      {
+        "topic": "wsl-version",
+        "event": "wsl-generation",
+        "label": "Identify the WSL architecture",
+        "body": "Birch uses WSL 2 and can share a managed virtual machine with Fir. Cedar uses WSL 1 in this example. The distributions keep their own settings.",
+        "preset": "Birch"
+      },
+      {
+        "topic": "wsl-settings",
+        "event": "wsl-scope",
+        "label": "Separate two settings files",
+        "body": "A processor setting in .wslconfig applies to the WSL 2 virtual machine. The mount settings in the distribution’s wsl.conf affect that particular distribution.",
+        "preset": "Fir mounts"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Look up a mounted drive",
+        "steps": [
+          {
+            "topic": "wsl-mounts",
+            "event": "wsl-automount",
+            "label": "Start with automatic mounts",
+            "body": "The drawing file lives on drive C in the Atlas folder. The default profile mounts the drive under /mnt so a Linux program can use /mnt/c/Atlas/art.txt.",
+            "preset": "Default root"
+          },
+          {
+            "topic": "wsl-mounts",
+            "event": "wsl-mount-point",
+            "label": "Compare a different mount root",
+            "body": "Under the second profile the root becomes /windir. The same Windows file appears as /windir/c/Atlas/art.txt. The file has stayed in its original folder.",
+            "preset": "Custom root"
+          },
+          {
+            "topic": "wsl-mounts",
+            "event": "wsl-linux-path",
+            "label": "Remove the automatic mapping",
+            "body": "The third sample disables automatic drive mounting and has no manual mounts. There is no automatic Linux path to the drawing in that profile.",
+            "preset": "Disabled"
+          }
+        ]
+      },
+      {
+        "name": "Follow an environment variable",
+        "steps": [
+          {
+            "topic": "wsl-environment",
+            "event": "env-value-w",
+            "label": "Read the rule on Windows",
+            "body": "In the standard mount profile ART_DIR points to the project folder. The Windows program looks up WSLENV, whose value ART_DIR/p describes how to pass the other variable.",
+            "preset": "10 slots"
+          },
+          {
+            "topic": "wsl-environment",
+            "event": "env-block",
+            "label": "Allow for the terminator",
+            "body": "The rule occupies nine code units. A buffer with only nine slots is too small for the terminating zero. This call reports that it needs ten.",
+            "preset": "9 slots"
+          },
+          {
+            "topic": "wsl-environment",
+            "event": "wsl-env",
+            "label": "Recognize a path setting",
+            "body": "The slash and p mark ART_DIR for path translation. A successful lookup of the rule returns nine, excluding the terminator. Reading the rule does not launch Linux.",
+            "preset": "10 slots"
+          },
+          {
+            "topic": "wsl-environment",
+            "event": "wsl-env-out",
+            "label": "Read the translated folder",
+            "body": "In a later launch into this distribution the translated project directory is /mnt/c/Atlas. The folder path and the rule that produced it are different values.",
+            "preset": "12 slots"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "installer",
+    "title": "Recognize an updated app",
+    "question": "Can two packaged apps have the same name on screen?",
+    "premise": "A library shows two entries titled Field Notes and an update titled Carnet. Look behind the titles to distinguish package identity, build information and the application launched by a shortcut.",
+    "decision": "Which details should the library compare?",
+    "start": [
+      {
+        "topic": "manifest-name",
+        "event": "manifest-name-get",
+        "label": "Read a technical name",
+        "body": "The package displayed as Field Notes has the identity name Atlas.Notes. Reading that name answers a different question from looking up translated text.",
+        "preset": "Original"
+      },
+      {
+        "topic": "manifest-name",
+        "event": "manifest-name-value",
+        "label": "Compare two editions",
+        "body": "Another package has the same display title but uses Atlas.Field. In a third example the title changes to Carnet while the name stays Atlas.Notes.",
+        "preset": "Other edition"
+      },
+      {
+        "topic": "package-family",
+        "event": "identity-publisher",
+        "label": "Add the publisher",
+        "body": "Group the packages by their name and publisher identity. A family can contain versions for different builds and architectures.",
+        "preset": "Original"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Which build is this?",
+        "steps": [
+          {
+            "topic": "manifest-version",
+            "event": "version-words",
+            "label": "Unpack the version",
+            "body": "The manifest version is a packed value. Split the hexadecimal form into four groups of four digits. The group for the build is third from the left.",
+            "preset": "Small values"
+          },
+          {
+            "topic": "manifest-version",
+            "event": "decoded-package-version",
+            "label": "Recognize build 256",
+            "body": "The build group reads 0100 in hexadecimal. That is 256 in decimal. The other groups describe major, minor and revision numbers.",
+            "preset": "Build 256"
+          },
+          {
+            "topic": "manifest-cpu",
+            "event": "manifest-target",
+            "label": "Check the package target",
+            "body": "This package declares x64. The architecture query describes the package, separate from the processor on the computer running the library.",
+            "preset": "Desktop build"
+          },
+          {
+            "topic": "manifest-cpu",
+            "event": "package-cpu-report",
+            "label": "Compare resource content",
+            "body": "The resource example has no architecture declaration and reports the neutral category. A separate ARM build in the list reports ARM64.",
+            "preset": "Resources"
+          }
+        ]
+      },
+      {
+        "name": "Which app does a shortcut mean?",
+        "steps": [
+          {
+            "topic": "package-family",
+            "event": "family-match",
+            "label": "Keep the family across builds",
+            "body": "The updated Atlas.Notes package retains the same name and publisher identity. The family is unchanged. A change of publisher would make a different family.",
+            "preset": "New build"
+          },
+          {
+            "topic": "packaged-app",
+            "event": "manifest-apps",
+            "label": "Find the application entries",
+            "body": "The example manifest includes an editor and a viewer. A family label alone leaves both possibilities.",
+            "preset": "Editor"
+          },
+          {
+            "topic": "packaged-app",
+            "event": "relative-app-id",
+            "label": "Select the viewer entry",
+            "body": "The viewer’s local application ID is Viewer. The packaged app identifier combines the family name with an exclamation mark and this ID.",
+            "preset": "Viewer"
+          },
+          {
+            "topic": "packaged-app",
+            "event": "app-model-id",
+            "label": "Distinguish the other editor",
+            "body": "Two applications can both use Editor as their local ID. The other family changes the first part, giving each application its own identifier.",
+            "preset": "Other Editor"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "events",
+    "title": "Share a readiness signal",
+    "question": "Do two signaled event handles identify the same object?",
+    "premise": "A viewer uses event objects to coordinate work. Compare names, handles and signal state, then follow one of two independent snapshots of a wait or a cleanup.",
+    "decision": "Which observation should we explain?",
+    "start": [
+      {
+        "topic": "event-create",
+        "event": "ob-create",
+        "label": "Request an event",
+        "body": "The caller requests a manual-reset event that starts nonsignaled. With the unused name Draft, the system creates one with those settings.",
+        "preset": "Draft"
+      },
+      {
+        "topic": "event-create",
+        "event": "ob-new",
+        "label": "Recognize an existing name",
+        "body": "Try Ready. That name already belongs to a signaled auto-reset event. The caller obtains a handle to the existing object and its settings stay intact.",
+        "preset": "Ready"
+      },
+      {
+        "topic": "event-open",
+        "event": "ob-find",
+        "label": "Find the exact name",
+        "body": "A second open for Ready can obtain the requested wait access. Lowercase ready is a different name here. Compare the two requests in the lab.",
+        "preset": "Ready"
+      },
+      {
+        "topic": "handle-identity",
+        "event": "ob-same",
+        "label": "Compare object identity",
+        "body": "Handles A and B both lead to Ready. A and C also have matching signal state, yet refer to different objects. Matching state alone proves little.",
+        "preset": "A and C"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Which handle wins a wait?",
+        "steps": [
+          {
+            "topic": "wait-array",
+            "event": "ob-set",
+            "label": "Set up a separate wait test",
+            "body": "Start a new example with three distinct manual-reset events. Preview and Export are signaled. The caller asks whether any event is signaled, using a zero timeout.",
+            "preset": "Original"
+          },
+          {
+            "topic": "wait-array",
+            "event": "ob-any",
+            "label": "Check the first ready slot",
+            "body": "In the original array, Preview is the first signaled entry at index 1. The return value includes that index.",
+            "preset": "Original"
+          },
+          {
+            "topic": "wait-array",
+            "event": "ob-index",
+            "label": "Change the array order",
+            "body": "Move Export to slot 0. Both signals are still present and now the returned index is zero. Array order alone changed the result.",
+            "preset": "Reordered"
+          }
+        ]
+      },
+      {
+        "name": "When does an event disappear?",
+        "steps": [
+          {
+            "topic": "event-lifetime",
+            "event": "handle-close",
+            "label": "Close one shared reference",
+            "body": "Go back to handles A and B, with no wait in progress. Closing A leaves B available. The temporary event still has a name.",
+            "preset": "Close A"
+          },
+          {
+            "topic": "event-lifetime",
+            "event": "ob-count",
+            "label": "Close a sole handle",
+            "body": "C is the only handle to another temporary event. In this snapshot no other reference keeps it alive. The example shows the name disappearing and the object being freed.",
+            "preset": "Close C"
+          },
+          {
+            "topic": "event-lifetime",
+            "event": "ob-life",
+            "label": "Observe a remaining reference",
+            "body": "D is the last handle to a third event. The name goes away, yet an internal reference keeps the object live here. Handle count and reference count answer different questions.",
+            "preset": "Close D"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "desktop",
+    "title": "View a remote desktop",
+    "question": "Does a smaller picture mean the remote desktop changed size?",
+    "premise": "Two copies of a viewer use different sessions. Follow the distinction between a desktop object assigned to a thread and an image fitted into a Remote Desktop window.",
+    "decision": "Which meaning of desktop should we follow?",
+    "start": [
+      {
+        "topic": "process-session",
+        "event": "ds-session-id",
+        "label": "Locate the local viewer",
+        "body": "Viewer process 4200 belongs to session 2. A second process can have a different process ID and still be part of that same session.",
+        "preset": "Viewer"
+      },
+      {
+        "topic": "process-session",
+        "event": "ds-group",
+        "label": "Locate the remote copy",
+        "body": "The remote viewer has process ID 8500 and belongs to session 7. The session ID groups applications that can share an interactive environment.",
+        "preset": "Remote"
+      },
+      {
+        "topic": "window-station",
+        "event": "ds-station-view",
+        "label": "Check the station scope",
+        "body": "Both interactive sessions have a window station called WinSta0. The shared spelling does not make those stations the same object.",
+        "preset": "Remote"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Which desktop is assigned?",
+        "steps": [
+          {
+            "topic": "thread-desktop",
+            "event": "ds-thread-query",
+            "label": "Ask about the UI thread",
+            "body": "Back in the local viewer, the UI thread with ID 6100 is assigned to the Default desktop. This assignment is separate from identifying the current input desktop.",
+            "preset": "UI"
+          },
+          {
+            "topic": "thread-desktop",
+            "event": "ds-view",
+            "label": "Compare the layout thread",
+            "body": "A layout worker uses Studio, a second desktop in the same station. The renderer in this example shares Default with the interface.",
+            "preset": "Layout"
+          },
+          {
+            "topic": "desktop-name",
+            "event": "ds-buffer",
+            "label": "Measure a desktop name",
+            "body": "Reading the name Default needs seven UTF-16 code units plus a terminator, or sixteen bytes. A fourteen-byte buffer is too small.",
+            "preset": "14 bytes"
+          },
+          {
+            "topic": "desktop-name",
+            "event": "ds-needed",
+            "label": "Supply the required bytes",
+            "body": "With sixteen bytes the name and its terminator fit exactly. This property describes an object. Screen dimensions are a different question.",
+            "preset": "16 bytes"
+          }
+        ]
+      },
+      {
+        "name": "Did the remote image resize?",
+        "steps": [
+          {
+            "topic": "rd-dimensions",
+            "event": "rd-surface",
+            "label": "Request a desktop width",
+            "body": "In a separate viewer control the client asks for a 1600 by 900 desktop. The space in which it displays that image can be smaller.",
+            "preset": "1600 px"
+          },
+          {
+            "topic": "rd-state",
+            "event": "rd-value",
+            "label": "Distinguish connecting from ready",
+            "body": "While the client connects its state code is 2. Once connected it reports 1. Treating every nonzero value as connected would hide the transition.",
+            "preset": "During setup"
+          },
+          {
+            "topic": "rd-scaling",
+            "event": "rd-fit",
+            "label": "Fit the same remote image",
+            "body": "Fitting the 1600 by 900 image into 960 by 540 scales both dimensions to 60 percent. The remote desktop can retain its original dimensions.",
+            "preset": "960 · fit"
+          },
+          {
+            "topic": "rd-resize",
+            "event": "rd-difference",
+            "label": "Check both dimensions",
+            "body": "Now an actual size event reports 1600 by 1000. The width difference is zero but the height has grown. Compare both before dismissing the event.",
+            "preset": "Taller"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "input",
+    "title": "Trace a click in a window",
+    "question": "Which control gets a point on the edge between two buttons?",
+    "premise": "A pointer moves across two adjacent targets. Convert its screen position, test the shared edge and then explore the messages or the controls in a small dialog.",
+    "decision": "What should we examine after the hit test?",
+    "start": [
+      {
+        "topic": "cursor-space",
+        "event": "cursor-snapshot",
+        "label": "Take a screen snapshot",
+        "body": "GetCursorPos reports (145, 85) in screen coordinates. Even a negative position can be valid on a display to the left of the primary one.",
+        "preset": "Client area"
+      },
+      {
+        "topic": "screen-client",
+        "event": "client-offset",
+        "label": "Convert to client pixels",
+        "body": "The client area starts at (100, 60). In this left-to-right, single-scale setup the same pointer is at (45, 25) in the window. Both numbers are now relative to the client origin.",
+        "preset": "Inside",
+        "operation": "toLocal"
+      },
+      {
+        "topic": "point-hit",
+        "event": "hit-edge",
+        "label": "Move onto the shared edge",
+        "body": "The first target ends at x 60 and the second begins there. At that seam, with y inside both ranges, the point is in B. PtInRect excludes the right edge of A.",
+        "preset": "On seam"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Which messages arrive?",
+        "steps": [
+          {
+            "topic": "click-timing",
+            "event": "click-gap",
+            "label": "Time two button presses",
+            "body": "Two presses at the same position are 480 ms apart. That is inside the configured 500 ms interval. The window class and other input conditions matter too.",
+            "preset": "480 ms"
+          },
+          {
+            "topic": "click-timing",
+            "event": "dbl-msg",
+            "label": "Follow the second press",
+            "body": "With the window class set up for double clicks and both clicks qualifying, the second press produces WM_LBUTTONDBLCLK. Its release still follows.",
+            "preset": "480 ms"
+          },
+          {
+            "topic": "cursor-hover",
+            "event": "mouse-stay",
+            "label": "Leave the pointer still",
+            "body": "On another visit the window requests hover and leave tracking. The pointer stays still for 600 ms, beyond the requested 400 ms. Delivery of the hover message ends hover tracking.",
+            "preset": "Both · 3"
+          },
+          {
+            "topic": "cursor-hover",
+            "event": "mouse-renew",
+            "label": "Start another visit",
+            "body": "The pending leave request remains active after hover. Leaving the area ends tracking. The window needs a fresh request to receive those notifications on a later visit.",
+            "preset": "Both · 3"
+          }
+        ]
+      },
+      {
+        "name": "How can I find a control?",
+        "steps": [
+          {
+            "topic": "window-parent",
+            "event": "wr-parent",
+            "label": "Follow the edit field’s parent",
+            "body": "In a Find dialog example the edit field Term belongs to Panel. GetParent applied to a child returns its immediate parent.",
+            "preset": "Term"
+          },
+          {
+            "topic": "window-ancestors",
+            "event": "wr-root",
+            "label": "Distinguish a popup from its owner",
+            "body": "From Term the chain of parents reaches the Find popup. A query that also follows ownership reaches the application’s Frame.",
+            "preset": "GA_ROOT"
+          },
+          {
+            "topic": "window-descendant",
+            "event": "wr-match",
+            "label": "Test an indirect child",
+            "body": "Term counts as a child of Find through Panel. The owner link to Frame lies outside the parent chain, so the same child test against Frame is false.",
+            "preset": "Frame"
+          },
+          {
+            "topic": "window-controls",
+            "event": "wr-reply",
+            "label": "Give the ID its scope",
+            "body": "The number 101 can identify Term in Panel and Help in Frame. GetDlgItem uses the supplied parent to look for the requested child in the right place.",
+            "preset": "Term"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "repair",
+    "title": "Check what is really installed",
+    "question": "Can a feature be listed before its files are ready?",
+    "premise": "A support dashboard has pages for application features, Windows features and updates. Each page asks a different service. Read the states without changing the sample system.",
+    "decision": "Which page should we check next?",
+    "start": [
+      {
+        "topic": "msi",
+        "event": "msi-feature",
+        "label": "Select an application feature",
+        "body": "The application lists Editor, Templates and Examples as Windows Installer features. Each has its own state within the product.",
+        "preset": "Editor"
+      },
+      {
+        "topic": "msi",
+        "event": "msi-state",
+        "label": "Confirm the editor is local",
+        "body": "The example’s Editor feature is installed locally. This tells us about one feature, leaving the status of Templates and Examples open.",
+        "preset": "Editor"
+      },
+      {
+        "topic": "msi",
+        "event": "msi-advertise",
+        "label": "Read an advertised entry",
+        "body": "Templates is advertised for later installation. The dashboard can list it without assuming the files are already local. Compare the absent Examples feature as well.",
+        "preset": "Templates"
+      }
+    ],
+    "paths": [
+      {
+        "name": "Inspect a Windows image",
+        "steps": [
+          {
+            "topic": "servicing",
+            "event": "dism-session",
+            "label": "Identify the image",
+            "body": "For an optional Windows feature the sample uses a DISM session for a particular image. A Windows Installer feature state cannot describe this other list.",
+            "preset": "Tools"
+          },
+          {
+            "topic": "servicing",
+            "event": "dism-query",
+            "label": "Read a pending feature",
+            "body": "The feature named Viewer reports installation pending. The caller obtained feature information even though the feature is still in transition.",
+            "preset": "Viewer"
+          },
+          {
+            "topic": "servicing",
+            "event": "dism-detail",
+            "label": "Explain a remaining description",
+            "body": "The Extras payload was removed, yet the image retains metadata. Its description can still appear in the viewer.",
+            "preset": "Extras"
+          },
+          {
+            "topic": "servicing",
+            "event": "feature-state",
+            "label": "Compare installed tools",
+            "body": "Tools has the installed state in this image. The dashboard shows that state beside the feature name and keeps the pending and removed entries distinct.",
+            "preset": "Tools"
+          }
+        ]
+      },
+      {
+        "name": "Inspect a Windows update",
+        "steps": [
+          {
+            "topic": "updates",
+            "event": "update-scan",
+            "label": "Detect an update",
+            "body": "A scan finds an update. At this point the content has yet to arrive. The illustration separates detection, download and installation.",
+            "preset": "Detected"
+          },
+          {
+            "topic": "updates",
+            "event": "installer",
+            "label": "Recognize a completed download",
+            "body": "The second example has the content ready. The user still needs the installation result to tell whether it has been applied.",
+            "preset": "Downloaded"
+          },
+          {
+            "topic": "update-results",
+            "event": "operation-code",
+            "label": "Check the overall result",
+            "body": "In a partial result the operation finished with errors. A false restart flag does not imply success. Look at the individual results as well.",
+            "preset": "Partial"
+          },
+          {
+            "topic": "update-results",
+            "event": "restart-indicator",
+            "label": "Check restart independently",
+            "body": "Another result reports success and a required restart. Both fields belong on the dashboard. A completed download alone would establish neither.",
+            "preset": "Restart"
+          }
+        ]
+      }
+    ]
+  }
+]

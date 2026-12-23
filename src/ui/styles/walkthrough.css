@@ -1,0 +1,116 @@
+.shell dialog:has(.walkthrough) { width:min(970px,calc(100% - 24px)); max-height:94dvh; padding:16px 20px; }
+.walk-stages .bar { padding:12px 16px; border-bottom:1px solid var(--subtle); font-size:14px; }
+.shell dialog:has(.walkthrough) > .bar { flex-wrap:nowrap; margin:0; }
+.walkthrough { --lines:color-mix(in srgb,var(--border) 65%,var(--panel)); }
+.walk-title { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:3px 12px; margin:8px 0 14px; }
+.walk-title b,.walk-conditions span { display:flex; align-items:center; gap:7px; color:var(--link); }
+.walk-title small { font-size:12px; color:var(--driver); }
+.walk-body { display:grid; grid-template-columns:clamp(205px,25%,245px) minmax(0,1fr); border:1px solid var(--lines); border-radius:9px; overflow:hidden; }
+.walk-stages { min-width:0; display:grid; grid-template-rows:auto minmax(0,1fr); border-right:1px solid var(--lines); background:var(--bench); }
+.walk-stages select { display:none; }
+.walk-stages ol { list-style:none; padding:4px 5px; height:0; min-height:100%; overflow:auto; scrollbar-width:thin; scrollbar-color:var(--border) transparent; }
+.walk-stages li { position:relative; }
+.walk-stages li:not(:last-child)::before { content:""; position:absolute; width:1px; background:var(--lines); height:100%; top:50%; left:22px; }
+.player-controls button { white-space:nowrap; }
+.walk-stages li button { position:relative; width:100%; text-align:left; justify-content:start; gap:10px; padding:4px 10px; background:transparent; border-color:transparent; }
+.walk-stages li button span { width:23px; height:23px; flex-shrink:0; display:grid; place-items:center; background:var(--panel); font:12px var(--mono); color:var(--layer); border:1px solid var(--layer); border-radius:var(--full); }
+.walk-stages li button[aria-current=step] { background:color-mix(in srgb,var(--layer) 10%,var(--bench)); color:var(--ink); border:1px solid var(--layer); }
+.walk-stages li button[aria-current=step] span { color:var(--canvas); background:var(--layer); font-weight:700; }
+.walk-stages li button:hover { color:var(--layer); border-color:var(--layer); }
+.walk-stages button:focus-visible { outline-offset:-3px; }
+.walk-player { display:grid; grid-template-rows:auto 1fr; min-width:0; }
+.walk-stage { display:grid; grid-template-columns:minmax(0,1fr) minmax(95px,.76fr) minmax(0,1fr); gap:0; align-items:center;
+  padding:12px clamp(12px,2vw,36px) 14px; min-height:244px;
+  background:radial-gradient(ellipse at 50% 90%,color-mix(in srgb,var(--layer) 8%,transparent),transparent 78%),
+    radial-gradient(var(--subtle) .9px,transparent 1px) center/17px 17px,var(--code);
+  border-bottom:1px solid var(--lines);
+}
+.walk-stage .participant,.walk-stage .bridge { min-width:0; display:grid; justify-items:center; align-content:center; text-align:center; color:var(--layer); width:100%;
+  background:transparent; border:1px solid transparent; padding:2px; gap:3px; font:600 15px/1.3 var(--font); }
+.walk-stage .participant { position:relative; min-height:195px; }
+.walk-stage .participant span { color:var(--ink); word-break:normal; overflow-wrap:anywhere; }
+.walk-stage .participant small { font-size:12px; color:var(--layer); }
+.machine { display:block; width:100%; max-width:180px; overflow:visible; }
+.machine-unit { filter:drop-shadow(0 0 9px color-mix(in srgb,currentColor 20%,transparent)); }
+.walk-stage .bridge { position:relative; height:92px; display:flex; align-items:center; justify-content:space-around; flex-direction:column; padding-inline:0; color:var(--link); }
+.walk-conditions span:first-child { color:var(--layer); text-transform:capitalize; }
+.walk-stage .bridge > span:first-child { margin-bottom:32px; font:600 13px/1.2 var(--mono); overflow-wrap:anywhere; }
+.walk-stage button:is(.participant,.bridge):hover { border-color:currentColor; background:color-mix(in srgb,currentColor 6%,transparent); color:var(--layer); }
+.track { position:absolute; width:calc(100% + 20px); display:flex; align-items:center; top:calc(50% + 4px); pointer-events:none; }
+.track > i:first-child { width:100%; height:2px; background:currentColor; opacity:.7; }
+.track svg { margin-left:-15px; }
+.track .pulse { position:absolute; width:13px; height:13px; border:2px solid var(--focus); background:var(--link); transform:translateX(-50%) rotate(45deg);
+  border-radius:3px; box-shadow:0 0 16px 3px color-mix(in srgb,var(--link) 60%,transparent); }
+.walk-caption { display:flex; flex-direction:column; align-items:start; padding:15px clamp(12px,2vw,24px) 7px; min-height:193px; }
+.walk-conditions { display:flex; gap:2px 12px; align-items:center; flex-wrap:wrap; font-size:12px; margin-bottom:7px; }
+.walk-conditions span { color:var(--muted); }
+.walk-caption h3 { color:var(--ink); font-size:19px; }
+.walk-caption p { font-size:15px; margin:5px 0; }
+.walk-caption .actions { margin-top:auto; gap:2px 16px; }
+.walk-caption .actions button { padding-inline:0; }
+.walk-caption .actions button:hover { text-decoration:underline; }
+.player-controls { margin:14px 0 0; flex-wrap:nowrap; padding-inline:2px; }
+.player-controls .actions { gap:6px; }
+.player-controls select { width:auto; font-size:13px; }
+.player-controls strong { font:600 14px var(--mono); color:var(--link); white-space:nowrap; }
+.player-controls .primary { min-width:125px; }
+.walkthrough .manual-help { color:var(--ink2); font-size:13px; margin-bottom:0; }
+@keyframes glide {
+  0%,9% { left:0; opacity:0; }
+  16%,76% { opacity:1; }
+  86%,100% { left:96%; opacity:0; }
+}
+@keyframes send { 0%,56%,100% { transform:translateY(0); } 20% { transform:translateY(-6px); } }
+@keyframes receive { 0%,61%,100% { transform:translateY(0); } 80% { transform:translateY(-6px); } }
+@media(prefers-reduced-motion:no-preference) {
+  .walk-player[data-playing=true] .track .pulse { animation:glide var(--transfer-time) ease-in-out both; }
+  .walk-player[data-playing=true] .participant:first-child .machine-unit { animation:send var(--transfer-time) ease-in-out infinite; }
+  .walk-player[data-playing=true] .participant:last-child .machine-unit { animation:receive var(--transfer-time) ease-in-out infinite; }
+}
+@media(max-height:710px), (max-width:850px) {
+  .shell dialog:has(.walkthrough) { padding:8px 14px 12px; }
+  .walk-title { margin:3px 0 8px; }
+  .walk-stage { min-height:182px; padding:4px 9px; }
+  .walk-stage .participant { min-height:170px; }
+  .machine { max-width:128px; }
+  .walk-caption { min-height:172px; padding:9px 14px 4px; }
+  .walk-caption p { font-size:14px; }
+  .player-controls { margin-top:9px; }
+}
+@media(max-width:735px) {
+  .walk-body { display:block; }
+  .walk-stages { display:block; padding:6px; border-right:none; border-bottom:1px solid var(--lines); }
+  .walk-stages .bar,.walk-stages ol,.player-controls button[title] > span { display:none; }
+  .walk-stages select { display:block; font-size:14px; }
+  .walk-stage .participant { min-height:150px; font-size:14px; }
+  .walk-stage .bridge > span:first-child { font-size:12px; }
+  .walk-stage { grid-template-columns:minmax(0,1fr) minmax(62px,.67fr) minmax(0,1fr); min-height:0; }
+  .player-controls .actions { justify-content:center; width:100%; gap:4px; }
+  .player-controls strong { display:none; }
+  .player-controls .primary { min-width:90px; padding-inline:7px; }
+  .player-controls button[title] { padding-inline:0; }
+}
+@media(max-width:460px) {
+  .shell dialog:has(.walkthrough) { width:calc(100% - 12px); max-width:calc(100% - 12px); padding:6px 8px 10px; }
+  .walk-title b { font-size:14px; }
+  .walk-stage { padding-inline:2px; }
+  .walk-caption { padding:10px 10px 4px; }
+  .walk-caption h3 { font-size:16px; }
+  .walk-caption .actions { gap:1px 10px; }
+  .walk-caption .actions button { font-size:12px; }
+  .walk-stage .participant { min-height:138px; font-size:13px; }
+  .walk-stage .bridge > span:first-child { font-size:11px; }
+  .walk-stage .participant small { font-size:11px; }
+  .player-controls select { padding-inline:2px; }
+  .player-controls .primary { min-width:44px; padding-inline:5px; }
+}
+@media (max-width:352px) {
+  .player-controls .actions { gap:2px; }
+  .player-controls .primary svg { display:none; }
+}
+@media (forced-colors:active) {
+  .machine-unit { filter:none; }
+  .walk-stage .track > i { background:CanvasText; }
+  .walk-stage .machine * { stroke:currentColor; }
+  .walk-stages li button[aria-current=step] { outline:2px solid Highlight; outline-offset:-3px; }
+}

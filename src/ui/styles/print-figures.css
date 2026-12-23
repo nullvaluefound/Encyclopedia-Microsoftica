@@ -1,0 +1,31 @@
+.print-figure { display:grid; gap:9px; grid-template-columns:minmax(0,1fr); font-size:13px; text-align:left; }
+.print-figure .chip-readout { display:grid; gap:4px; line-height:1.5; }
+.print-figure input[type=range] { margin:0; min-width:0; accent-color:var(--driver); width:100%; min-height:44px; }
+.print-figure input[type=range]:focus-visible { outline-offset:-2px; }
+.print-lists,.printer-record { display:grid; gap:5px; }
+.print-lists > div,.printer-record,.print-orders > div { border:1px solid var(--border); border-radius:5px; color:var(--ink2); background:var(--bench); padding:6px; }
+.print-lists b,.printer-record b { font-size:12px; font-family:var(--mono); overflow-wrap:anywhere; }
+.print-lists > div > div,.print-ids { display:flex; gap:5px; padding-block:3px; }
+.print-lists span,.print-ids span { flex:1; border-radius:4px; padding:3px; background:var(--panel); text-align:center; }
+.print-area { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:10px; max-width:355px; margin:auto; align-items:center; width:100%; }
+.print-area svg { width:100%; max-height:165px; }
+.print-area > div { display:grid; gap:4px; }
+.print-area span { padding:3px 6px; color:var(--ink2); border-left:2px solid var(--border); }
+.print-area [data-active=true] { color:var(--boundary); border-color:currentColor; }
+.print-jumps,.print-orders { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
+.print-jumps button { font-family:var(--mono); padding-inline:2px; }
+.print-jumps button[aria-pressed=true] { color:var(--driver); border-color:currentColor; }
+.print-orders { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.print-orders > div { display:grid; gap:7px; justify-items:center; font-size:12px; }
+.print-orders b { font:600 14px var(--mono); }
+.print-submission { display:grid; gap:3px; padding:0; margin:0; list-style:none; }
+.print-submission li { padding:5px; color:var(--muted); border:1px solid transparent; border-radius:4px; }
+.print-submission li span { display:inline-block; text-align:center; width:25px; margin-right:8px; font-family:var(--mono); }
+.print-submission li[data-phase=done] { color:var(--complete); }
+.print-lists [data-active=true],.print-figure .printer-record[data-active=true],.print-orders [data-included=true],.print-submission [data-phase=active] {
+  color:var(--link); background:var(--selected); border-color:currentColor;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .print-submission li[data-phase=active],.print-orders [data-included=true] b { animation:print-advance .25s ease-out; }
+}
+@keyframes print-advance { from { transform:translateY(-3px); } }

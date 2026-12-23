@@ -1,0 +1,95 @@
+.example-snippet { margin-block:6px; }
+.example-snippet > small { display:block; margin-bottom:4px; }
+.example-snippet pre { padding:9px; color:var(--ink); }
+.example-snippet code { color:inherit; }
+.example-snippet pre mark { color:var(--native); background:none; font-weight:600; border-bottom:1px dashed currentColor; }
+.example-snippet mark[data-mark=input] { color:var(--driver); border-bottom-style:solid; }
+.example-snippet .actions { gap:5px; margin-top:5px; }
+.example-snippet [data-jump] { flex:1 1 85px; gap:6px; color:var(--link); padding:3px 5px; }
+.example-snippet [data-jump] span { color:var(--native); border-bottom:1px dashed currentColor; overflow-wrap:anywhere; }
+.example-snippet [data-jump=input] span { color:var(--driver); border-bottom-style:solid; }
+@media (forced-colors:active) {
+  .example-snippet pre mark { color:MarkText; background:Mark; }
+}
+.example-context {
+  border:1px solid var(--panel-line);
+  border-inline-start:3px solid var(--layer);
+  border-radius:var(--sm);
+  background:var(--bench);
+  padding:9px;
+  margin-block:8px;
+  overflow-wrap:anywhere;
+}
+.example-relation { display:flex; align-items:center; column-gap:6px; row-gap:2px; flex-wrap:wrap; margin-bottom:6px; }
+.example-relation b { font:600 13px/1.3 var(--mono); }
+.example-relation small, .example-relation svg { color:var(--layer); }
+.example-relation small { margin-inline-start:auto; }
+.example-context select,.other-examples input { width:100%; min-width:0; font-size:13px; }
+.example-context .actions { gap:5px; margin-block:0; }
+.shell .dossier .example-context p { margin:6px 0; }
+.other-examples { border-block:1px solid var(--panel-line); margin-bottom:9px; }
+.other-examples summary { font-size:13px; font-weight:600; }
+.other-examples label { font-size:12px; display:grid; gap:4px; }
+.other-examples .example-list { display:grid; gap:5px; margin-block:6px 10px; }
+.example-list [data-code-topic] { justify-content:space-between; text-align:start; gap:6px; padding:6px 9px; }
+.example-list b,.example-list small { display:block; overflow-wrap:anywhere; }
+.example-list b { color:var(--link); font:600 13px/1.4 var(--mono); }
+.example-list small { font-size:12px; font-weight:400; }
+
+.shell .dossier { border-color:color-mix(in srgb,var(--native) 44%,var(--border)); }
+.shell .dossier[data-chapter=true] .dossier-head { order:1; padding:12px 14px 6px; background:none; border:0; display:grid;
+  grid-template-columns:minmax(0,1fr); }
+.shell .dossier[data-chapter=true] .dossier-head .bar { order:1; gap:5px; justify-content:start; margin-top:4px; }
+.shell .dossier[data-chapter=true] .dossier-head .eyebrow { text-transform:capitalize; letter-spacing:0; font-size:12px; }
+.shell .dossier[data-chapter=true] .dossier-head h2 { margin:0; font-size:19px; letter-spacing:-.025em; }
+.shell .dossier[data-chapter=true] .dossier-head small { display:none; }
+.shell .dossier .tabs { flex:none; background:var(--bench); gap:0; padding-inline:4px; border-color:var(--panel-line); }
+.diagram-actions button { flex:1; padding:3px 5px; }
+.quick-facts dt { color:var(--ink2); }
+.trial-note strong { font:600 13px/1.5 var(--mono); margin:4px 0; }
+.quick-facts dl { display:grid; grid-template-columns:30% minmax(0,1fr); margin:4px 0 0; row-gap:3px; line-height:1.31; font-size:12px; }
+.mini-flow > div { display:flex; align-items:center; flex:1; gap:2px; min-width:0; color:var(--layer); }
+.mini-relationships button { flex:1; border-color:transparent; background:transparent; padding:2px 4px; color:var(--ink2); }
+.shell .dossier-scroll button { font-size:12px; }
+.mini-flow > div:not(:first-child) { flex:1.15; }
+.shell .mini-flow button { flex:auto; min-width:44px; color:var(--ink); border:1px solid color-mix(in srgb,var(--layer) 65%,transparent);
+  font-size:11px; padding:3px; background:color-mix(in srgb,var(--layer) 8%,var(--bench)); }
+.shell .dossier .tabs button { padding:4px 3px; font-size:12px; font-weight:500; white-space:nowrap; }
+.shell .tabs button[aria-selected=true] { background:linear-gradient(0deg,color-mix(in srgb,var(--link) 10%,transparent),transparent);
+  color:var(--link); box-shadow:inset 0 -2px var(--link); }
+.shell .dossier[data-chapter=true] .dossier-scroll { order:2; padding:0 14px 12px; }
+.shell .dossier[data-chapter=true] .dossier-scroll p { font-size:13px; line-height:1.43; color:color-mix(in srgb,var(--ink2) 58%,var(--ink)); }
+.shell .dossier .dossier-scroll h3 { font-size:13.5px; font-weight:600; }
+.shell .dossier .dossier-scroll .trace-note { margin-block:8px; padding:8px 10px 0; }
+.trial-note { overflow-wrap:anywhere; }
+.quick-facts { border:1px solid var(--panel-line); border-radius:7px; background:var(--bench); padding:7px 10px; margin:9px 0; }
+.quick-facts dd { margin:0; }
+.quick-facts dd:first-of-type { text-transform:capitalize; }
+.fact-role { margin-block:6px; }
+.shell .dossier .inline-trace,.shell .dossier .open-diagram { justify-content:center; width:100%; background:var(--raised); color:var(--link); border:1px solid var(--subtle); }
+.shell .dossier .artifact { padding-block:3px 6px; }
+.shell .dossier .artifact button { padding:4px 8px; }
+.shell .dossier .neighbors,.shell .dossier .also-in { margin-bottom:12px; }
+.shell .dossier :is(.neighbors,.also-in) .actions { gap:4px; margin-top:5px; }
+.shell .dossier :is(.neighbors,.also-in) button { font-size:11.5px; padding:4px 7px; gap:3px; }
+.mini-relationships button:hover { color:var(--link); background:var(--raised); }
+.shell .dossier :is(.neighbors,.also-in) button:hover { color:var(--focus); border-color:currentColor; }
+.mini-diagram { margin:10px 0; }
+.mini-flow { display:flex; padding-block:7px; gap:3px; }
+.diagram-actions { display:flex; gap:6px; }
+.shell .mini-flow button[aria-pressed=true] { color:var(--layer); border-color:var(--layer); box-shadow:0 0 8px color-mix(in srgb,var(--layer) 18%,transparent); }
+.quick-facts .at-step { color:var(--complete); }
+.preview-wire { display:flex; align-items:center; color:var(--layer); }
+.preview-wire[data-kind="returns-to"] { color:var(--return); }
+.mini-relationships { display:flex; justify-content:center; gap:12px; margin:-8px 0 1px; }
+.preview-from,.preview-to { display:flex; align-items:center; flex:1; height:1px; background:var(--layer); }
+.preview-to { justify-content:end; }
+.preview-from::before,.preview-to::after { content:""; width:6px; height:6px; background:var(--layer); border-radius:50%; }
+.preview-to::after { width:8px; height:9px; border-radius:0; margin-right:-3px; clip-path:polygon(0 0,100% 50%,0 100%); }
+.preview-action { font:500 11.5px/1.15 var(--mono); }
+.shell .dossier[data-chapter=true] .artifact { border-block:1px solid var(--subtle); padding-block:4px; }
+.shell .dossier .artifact .actions { gap:4px; }
+.shell .dossier .artifact .actions button { flex:1; min-width:max-content; }
+.shell .dossier[data-chapter=true] .dossier-scroll { scroll-padding-block:8px; }
+.example-context .actions button { flex:auto; padding-inline:5px; }
+.example-snippet [data-jump] small { color:var(--ink2); white-space:nowrap; }

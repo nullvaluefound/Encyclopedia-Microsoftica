@@ -1,0 +1,44 @@
+.read-place {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center;
+  gap:clamp(6px,1vw,13px); background:var(--panel); padding:5px 8px 6px;
+  border-bottom:1px solid var(--border); border-radius:8px 8px 0 0;
+  margin-inline:-8px; position:sticky; top:0; z-index:10;
+}
+.read-place::after {
+  content:""; position:absolute; left:0; bottom:-1px; width:var(--read-through,0); height:2px;
+  background:var(--link); box-shadow:0 0 8px color-mix(in srgb,var(--link) 36%,transparent);
+}
+.read-place .bar { margin:0; }
+.read-place .text-link { white-space:nowrap; font-size:13px; }
+.read-place > .text-link { padding-inline:4px; }
+.read-place select { min-width:0; width:100%; text-overflow:ellipsis; color:var(--ink); font-size:14px; }
+.shell .reading { scroll-padding-block:calc(var(--menu-space,56px) + 12px) 12px; }
+.reading [data-reading-place]:focus-visible { outline-offset:-2px; }
+.reading [data-reading-place] { scroll-margin-block:6px; }
+.reading-header .reading-intro h2 { margin-top:6px; }
+@media(width < 1199.5px) {
+  .shell .reading { scroll-padding-block:0; }
+  .reading-body .read-place { top:var(--strip-space,125px); }
+  .reading .reading-body :is(button,a,input,textarea,h2,h3) { scroll-margin-top:calc(var(--menu-space,56px) + 10px); }
+}
+@media(max-width:610px) {
+  .read-place > .text-link span { display:none; }
+  .read-place .text-link { gap:4px; }
+  .read-place select { font-size:13px; padding-inline:6px; }
+  .read-place { gap:5px; }
+}
+@media(max-height:619px) {
+  .reading-body .read-place { position:relative; top:auto; }
+}
+@media(min-height:620px) and (width < 1199.5px) {
+  .shell .reading { isolation:isolate; }
+}
+.reading-header { container:article / inline-size; }
+.reading-intro > small.lookup-tip {
+  display:flex; gap:7px; align-items:center; color:var(--ink2); margin-block:10px;
+}
+.lookup-tip svg,.lookup-tip b { color:var(--link); }
+@container article (max-width:505px) {
+  .read-place > .text-link span { display:none; }
+  .read-place { gap:5px; }
+}

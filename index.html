@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07111d" />
+    <link rel="icon" type="image/svg+xml" href="/atlas.svg" />
+    <meta name="description" content="A sourced, interactive atlas for learning Microsoft Windows architecture." />
+    <title>Encyclopedia Microsoftica</title>
+  </head>
+  <body>
+    <div id="root">
+      <main class="atlas-load" aria-labelledby="atlas-load-title">
+        <div class="load-wordmark"><img alt="" src="/atlas.svg" width="38" height="38"><span><b>Micro</b>softica</span></div>
+        <div class="load-schematic" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <h1 id="atlas-load-title">Opening the Windows atlas</h1>
+        <p role="status">Loading the application…</p>
+        <small>If this screen stays here, check that JavaScript is enabled and reopen a complete copy.</small>
+      </main>
+    </div>
+    <noscript>
+      <h2>JavaScript is off</h2>
+      <p>Enable JavaScript to explore the interactive map, trace and local simulation.</p>
+      <p><a href="https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew" rel="noreferrer">Read the file-opening reference on Microsoft Learn</a></p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

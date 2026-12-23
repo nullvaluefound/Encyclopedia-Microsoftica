@@ -1,0 +1,37 @@
+.course-pager {
+  display:grid;
+  align-items:center;
+  grid-template-columns:44px minmax(0,1fr) 44px;
+  gap:5px;
+  margin-block:6px;
+  scroll-margin-block-start:12px;
+}
+.course-pager button { padding:0; }
+.course-pager button[aria-disabled=true] { cursor:default; color:var(--muted); background:transparent; }
+.course-pager :is(select,span) { font-size:13px; text-align:center; color:var(--ink); }
+.course-pager select { width:100%; text-align-last:center; }
+.course-browser .bar:has(> .course-pager) { margin:0; }
+.course-browser .course-pager { flex:1 1 240px; }
+.course-search { display:grid; gap:8px; margin-top:6px; }
+.course-search input[type=search] { width:100%; font-size:14px; }
+.course-search .bar { gap:2px 8px; }
+@media (max-width:520px) {
+  .course-browser .course-pager { flex-basis:100%; }
+  .course-pager :is(select,span) { padding-inline:2px; font-size:12px; }
+}
+.program-entry small { display:block; color:var(--ink2); font-weight:400; margin-top:3px; }
+.course-search .bar small { flex:0 1 auto; }
+.course-search .pending-only { font-size:13px; }
+.course-search .course-pager { margin:0; }
+.path-steps [data-match=true] { border-color:var(--link); }
+.course-result-count { margin:0; }
+.program-entry { width:100%; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:10px; padding:10px 12px; text-align:left; color:var(--link); border-color:var(--link); }
+.program-open.text-link { justify-content:start; text-align:left; white-space:normal; max-width:100%; }
+.program-links { display:grid; gap:10px; margin:12px 0; border-block:1px solid var(--border); padding-block:12px; }
+.program-links h3 { margin:0; }
+.program-links small { display:block; color:var(--ink2); line-height:1.4; font-weight:400; }
+.program-links > div > div { display:flex; flex-wrap:wrap; gap:5px; margin-top:4px; }
+.program-links button { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:6px; color:var(--link); padding:6px 9px; background:var(--bench); max-width:100%; white-space:normal; text-align:left; overflow-wrap:anywhere; }
+.dossier-scroll .program-links button { flex:1 0 100%; }
+.program-links button:hover { background:var(--selected); border-color:var(--link); }
+.path-card .path-steps .path-preview-open { display:flex; justify-content:center; gap:8px; color:var(--link); width:100%; background:var(--selected); border-color:var(--link); }

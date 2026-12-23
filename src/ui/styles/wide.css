@@ -1,0 +1,84 @@
+.rail-path,.shortcut-detail { display:none; }
+@media (width >= 1199.5px) and (height >= 1359.5px) {
+  .rail .rail-commands { grid-template-rows:auto minmax(0,1fr) auto auto; }
+  .rail-path { display:block; padding-block:8px; border-top:1px solid var(--panel-line); }
+  .rail-path .eyebrow { margin:0 8px 4px; color:var(--link); }
+  .rail-path h3 { font-size:14px; margin:0 8px 5px; }
+  .rail-path ol { list-style:none; padding:0; }
+  .rail .rail-path button { display:grid; grid-template-columns:22px 1fr auto; align-items:center; gap:7px; padding-inline:6px; text-align:left; font-size:13px; }
+  .rail-path button small { font:12px var(--mono); }
+  .path-sequence { display:grid; width:22px; height:22px; place-content:center; border-radius:50%; background:var(--raised);
+    color:var(--ink2); border:1px solid var(--control); font-size:12px; }
+  .rail-path button[aria-current] .path-sequence { background:var(--link); border-color:var(--link); color:var(--bench); }
+  .rail .path-sequence[data-complete=true],.rail .path-sequence[data-complete=true] svg { color:var(--complete); border-color:currentColor; }
+  .rail .rail-path button[aria-current] .path-sequence[data-complete=true] { background:var(--raised); }
+}
+@media(min-width:1720px) and (min-height:1024px){
+  .shell .shortcut { gap:12px; padding-inline:12px; }
+  .shortcut-detail { display:block; font-size:12px; color:var(--ink2); line-height:1.4; margin-block:3px; }
+  .shell .shortcut small { margin:0; color:var(--accent); font-weight:600; }
+  .shell .shortcut-chart .tile-icon { border-radius:50%; }
+}
+@media(min-width:1940px) and (min-height:1100px){
+  .shell .shortcut { font-size:14px; }
+  .shell .rail-topics :is(button,a) { font-size:14px; }
+  .shell .dossier[data-chapter=true] .dossier-scroll p { font-size:14px; }
+  .shell .dossier .dossier-scroll h3 { font-size:15px; }
+  .shell .dossier .tabs button,.shell .dossier-scroll button { font-size:13px; }
+  .shell .global-header,.shell .global-header button { font-size:14px; }
+}
+@container architecture (min-width:1220px) {
+  .platform-map .stratum > div { font-size:14px; gap:6px; padding-inline:8px 4px; }
+  .platform-map .diagram-node { font-size:15px; }
+  .platform-map .diagram-node small { font-size:13px; }
+}
+@media(min-width:2280px) and (min-height:1240px){
+  .shell { max-width:clamp(2160px,94vw,2860px); --rail:clamp(260px,11.5vw,318px); --bar-height:68px; }
+  .shell .global-header { grid-template-columns:var(--rail) minmax(280px,min(40vw,870px)) 1fr; }
+  .shell .global-header :is(button,input) { font-size:16px; }
+  .shell .brand { font-size:29px; }
+  .shell .rail-topics :is(button,a) { font-size:15px; min-height:48px; }
+  .shell .rail .rail-study button { font-size:15px; }
+  .shell .rail .rail-path button { font-size:14px; min-height:46px; }
+  .shell .rail-path h3 { font-size:16px; }
+  .shell .study-dock .shortcut { padding-inline:20px; gap:17px; font-size:16px; }
+  .shell .shortcut :is(small,.shortcut-detail) { font-size:14px; }
+  .shell main,.shell[data-lower=simulation] main {
+    grid-template-columns:minmax(0,1fr) clamp(360px,var(--inspector-size,clamp(444px,21vw,564px)),min(36vw,44%,calc(100% - 651px)));
+    grid-template-rows:auto minmax(0,1fr) clamp(180px,var(--pad-size,clamp(348px,29dvh,612px)),65%); }
+  .shell .dossier[data-chapter=true] .dossier-head h2 { font-size:23px; }
+  .shell .dossier[data-chapter=true] .dossier-scroll p { font-size:15px; line-height:1.54; }
+  .shell .dossier .dossier-scroll h3 { font-size:16px; }
+  .shell .dossier .tabs button,.shell .dossier-scroll button { font-size:14px; }
+  .shell .atlas-toolbar .tools button { font-size:15px; }
+  .shell .workpad .lab-output,.shell .workpad .result.lab-output p { font-size:15px; }
+  .shell .workpad .editor { --editor-font-size:15px; }
+  .shell .workpad .write-area > textarea { font-size:15px; }
+  .shell footer { font-size:12px; }
+}
+@container architecture (min-width:1500px){
+  .platform-map .stratum > div { font-size:16px; gap:10px; }
+  .platform-map .diagram-node { font-size:17px; }
+  .platform-map .diagram-node small { font-size:14px; }
+  .platform-map .diagram-node svg { width:21px; height:21px; }
+  .platform-map .wires g { stroke-width:1.5px; }
+  .platform-map .wires [data-weight=active] { stroke-width:2.5px; }
+  .journey-map .diagram-node { font-size:16px; }
+  .journey-map .journey-index,.journey-map .diagram-node small { font-size:13px; }
+}
+@media(min-width:2360px) and (min-height:1600px){
+  .shell .dossier[data-chapter=true] .dossier-scroll p,.shell .dossier .dossier-scroll h3 { font-size:17px; }
+  .shell .dossier :is(.dossier-scroll,.also-in,.neighbors) button,.shell .dossier .tabs button { font-size:15px; }
+  .shell .workpad .editor { --editor-font-size:18px; }
+  .shell .workpad .write-area > textarea { font-size:18px; }
+  .shell .workpad .lab-output,.shell .workpad .result.lab-output p { font-size:16px; }
+  .shell .workpad .lab-output button,.shell .workpad .editor-tabs button,.shell .workpad [role=tab] { font-size:15px; }
+  .shell .study-dock .shortcut { font-size:17px; }
+  .shell .rail-commands .eyebrow,.shell .context-strip :is(button,b,small,span),.shell .dossier .quick-facts { font-size:15px; }
+  .shell .rail .rail-topics :is(button,a),.shell .rail .rail-path button,.shell .rail .rail-study button { min-height:clamp(48px,3.6dvh,74px); font-size:16px; }
+  .shell .rail .rail-topics svg { width:20px; height:20px; }
+  .shell .rail .ring { width:82px; }
+  .shell .rail .progress { padding-block:22px; }
+  .shell .rail .progress :is(b,.text-link,.next-goal) { font-size:16px; }
+  .shell .rail .progress small { font-size:14px; }
+}

@@ -1,0 +1,46 @@
+.walk-conditions .text-link { margin-inline-start:auto; padding-block:3px; }
+.shell dialog:has(> .conditions) {
+  width:min(680px,calc(100% - 20px)); padding:0 20px 16px; scroll-padding:72px 0 10px;
+}
+.shell dialog:has(> .conditions) > .bar {
+  position:sticky; top:0; padding:12px 0 8px; flex-wrap:nowrap;
+  background:var(--panel); border-bottom:1px solid var(--border); z-index:12;
+}
+.conditions { font-size:14px; }
+.conditions p { font-size:14px; margin:4px 0 8px; }
+.conditions h3 { font-size:16px; }
+.conditions .bar .text-link { padding-inline:2px; }
+.conditions .scenario { border-left:3px solid var(--layer); padding:0 12px 10px; margin-bottom:12px;
+  background:linear-gradient(110deg,color-mix(in srgb,var(--layer) 8%,var(--panel)),var(--bench)); }
+.conditions .experiment { margin:14px 0; padding:14px; border:1px solid var(--border);
+  background:var(--bench); border-radius:var(--lg); }
+.conditions legend,.conditions label { padding:0; font-size:13px; color:var(--ink2); font-weight:600; }
+.conditions select { font-weight:400; color:var(--ink); }
+.conditions .actions { margin-top:5px; }
+.scenario-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:9px; }
+.experiment-choices { margin-top:10px; }
+.experiment-result { padding:10px 12px; border-radius:var(--md); margin:12px 0; background:var(--raised); }
+.experiment-result b { color:var(--complete); }
+.experiment-result[data-unavailable=true] b { color:var(--warning); }
+.experiment-result p:last-child { margin-bottom:0; }
+.branch-links .actions { gap:4px 12px; }
+.branch-links .actions b { margin:8px 0 0; }
+.conditions .condition-jumps { margin-top:14px; }
+.condition-jumps .actions button { text-align:left; }
+.condition-limits { margin-top:12px; padding-top:4px; border-top:1px solid var(--border); }
+.condition-limits > div:not(.bar) { padding:4px 0; }
+.condition-limits p { margin-bottom:0; }
+.condition-limits p b { color:var(--ink); }
+@media (max-width:610px) {
+  .shell dialog:has(> .conditions) { padding:0 12px 12px; scroll-padding-top:90px; }
+  .shell dialog:has(> .conditions) > .bar { padding-top:8px; }
+  .conditions .experiment { padding:10px; }
+  .scenario-options { grid-template-columns:minmax(0,1fr); gap:6px; }
+  .conditions .scenario { padding:8px 8px 10px; }
+  .shell dialog .conditions .scenario > .bar { gap:0; }
+  .conditions p { font-size:13px; }
+  .walk-conditions .text-link { margin-inline-start:0; }
+}
+@media (max-height:435px) {
+  .shell dialog:has(> .conditions) > .bar { position:static; }
+}

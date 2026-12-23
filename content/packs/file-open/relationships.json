@@ -1,0 +1,638 @@
+[
+  {
+    "id": "relationship.application-createfilew",
+    "kind": "relationship",
+    "order": 10,
+    "aliases": [
+      "application invokes CreateFileW"
+    ],
+    "reviewState": "verified",
+    "fromId": "component.application",
+    "toId": "component.createfilew",
+    "relationshipType": "calls",
+    "label": "requests an existing local file handle",
+    "condition": "scenario=open-existing",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.createfilew",
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The public contract and architecture scenario directly show the application call."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Read-only local OPEN_EXISTING",
+      "conditions": [
+        "user-mode caller"
+      ],
+      "exclusions": [
+        "kernel caller"
+      ]
+    },
+    "claimIds": [
+      "claim.request",
+      "claim.createfilew-contract"
+    ]
+  },
+  {
+    "id": "relationship.createfilew-kernel32",
+    "kind": "relationship",
+    "order": 20,
+    "aliases": [
+      "Win32 entry handoff"
+    ],
+    "reviewState": "verified",
+    "fromId": "component.createfilew",
+    "toId": "component.kernel32",
+    "relationshipType": "delegates",
+    "label": "enters the documented Kernel32 path",
+    "condition": "scenario=open-existing",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "The scenario starts with CreateFile and names Kernel32; this edge avoids build-specific export claims."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Win32 file-open path",
+      "conditions": [
+        "supported API used"
+      ],
+      "exclusions": [
+        "forwarder implementation"
+      ]
+    },
+    "claimIds": [
+      "claim.createfilew-contract",
+      "claim.forwarding"
+    ]
+  },
+  {
+    "id": "relationship.kernel32-ntdll",
+    "kind": "relationship",
+    "order": 30,
+    "aliases": [
+      "Kernel32 passes to Ntdll"
+    ],
+    "reviewState": "verified",
+    "fromId": "component.kernel32",
+    "toId": "component.ntdll",
+    "relationshipType": "passes-to",
+    "label": "passes the user-mode request",
+    "condition": "scenario=open-existing",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Microsoft explicitly documents this request handoff."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Valid Win32 file name",
+      "conditions": [
+        "user-mode request"
+      ],
+      "exclusions": [
+        "other subsystem paths"
+      ]
+    },
+    "claimIds": [
+      "claim.forwarding",
+      "claim.user-native-handoff"
+    ]
+  },
+  {
+    "id": "relationship.ntdll-ntcreatefile",
+    "kind": "relationship",
+    "order": 40,
+    "aliases": [
+      "Ntdll invokes NtCreateFile"
+    ],
+    "reviewState": "verified",
+    "fromId": "component.ntdll",
+    "toId": "component.ntcreatefile",
+    "relationshipType": "calls",
+    "label": "invokes the Native API service",
+    "condition": "scenario=open-existing",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation",
+      "source.ntcreatefile"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The security scenario explicitly names this call."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "NT-form file name",
+      "conditions": [
+        "user-mode service call"
+      ],
+      "exclusions": [
+        "ZwCreateFile semantics"
+      ]
+    },
+    "claimIds": [
+      "claim.user-native-handoff",
+      "claim.native-contract"
+    ]
+  },
+  {
+    "id": "relationship.ntcreatefile-service-boundary",
+    "kind": "relationship",
+    "order": 50,
+    "aliases": [
+      "Native service transition"
+    ],
+    "reviewState": "verified",
+    "fromId": "component.ntcreatefile",
+    "toId": "component.system-service-boundary",
+    "relationshipType": "crosses",
+    "label": "crosses into kernel handling",
+    "condition": "scenario=open-existing",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "inferred",
+    "confidence": {
+      "level": "medium",
+      "rationale": "The source moves from Ntdll to Ntoskrnl handling; the boundary name is pedagogical."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "User-mode Native API request",
+      "conditions": [
+        "service dispatched"
+      ],
+      "exclusions": [
+        "CPU-specific mechanism"
+      ]
+    },
+    "claimIds": [
+      "claim.native-contract",
+      "claim.transition"
+    ]
+  },
+  {
+    "id": "relationship.service-boundary-io-manager",
+    "kind": "relationship",
+    "order": 60,
+    "aliases": [
+      "kernel dispatch to I/O Manager"
+    ],
+    "reviewState": "verified",
+    "fromId": "component.system-service-boundary",
+    "toId": "component.io-manager",
+    "relationshipType": "delegates",
+    "label": "enters I/O Manager handling",
+    "condition": "scenario=open-existing",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Microsoft states that the I/O Manager handles NtCreateFile within Ntoskrnl."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "NtCreateFile handling",
+      "conditions": [
+        "kernel service entered"
+      ],
+      "exclusions": [
+        "other system services"
+      ]
+    },
+    "claimIds": [
+      "claim.transition",
+      "claim.io-object-collaboration"
+    ]
+  },
+  {
+    "id": "relationship.io-manager-object-manager",
+    "kind": "relationship",
+    "order": 70,
+    "aliases": [
+      "I/O Manager calls Object Manager"
+    ],
+    "reviewState": "verified",
+    "fromId": "component.io-manager",
+    "toId": "component.object-manager",
+    "relationshipType": "delegates",
+    "label": "requests object-path resolution",
+    "condition": "scenario=open-existing",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The security scenario explicitly describes the Object Manager call."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "File object path",
+      "conditions": [
+        "name parsing required"
+      ],
+      "exclusions": [
+        "non-file object types"
+      ]
+    },
+    "claimIds": [
+      "claim.io-object-collaboration",
+      "claim.path-resolution"
+    ]
+  },
+  {
+    "id": "relationship.object-manager-access-checks",
+    "kind": "relationship",
+    "order": 80,
+    "aliases": [
+      "object traversal checks"
+    ],
+    "reviewState": "verified",
+    "fromId": "component.object-manager",
+    "toId": "component.access-checks",
+    "relationshipType": "checks",
+    "label": "contributes path and traversal validation",
+    "condition": "scenario=open-existing",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The source assigns symbolic-link and traversal-right work to the Object Manager."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Target path resolution",
+      "conditions": [
+        "path traversed"
+      ],
+      "exclusions": [
+        "reparse branch"
+      ]
+    },
+    "claimIds": [
+      "claim.path-resolution",
+      "claim.access-checks"
+    ]
+  },
+  {
+    "id": "relationship.access-checks-io-manager",
+    "kind": "relationship",
+    "order": 90,
+    "aliases": [
+      "validated request returns"
+    ],
+    "reviewState": "verified",
+    "fromId": "component.access-checks",
+    "toId": "component.io-manager",
+    "relationshipType": "returns-to",
+    "label": "returns the allowed request to its owner",
+    "condition": "scenario=open-existing",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "The source distributes checks across owners; this return edge makes the teaching flow explicit."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Access allowed",
+      "conditions": [
+        "required rights granted"
+      ],
+      "exclusions": [
+        "denied path"
+      ]
+    },
+    "claimIds": [
+      "claim.access-checks",
+      "claim.io-object-collaboration"
+    ]
+  },
+  {
+    "id": "relationship.io-manager-irp-create",
+    "kind": "relationship",
+    "order": 100,
+    "aliases": [
+      "I/O Manager creates create IRP"
+    ],
+    "reviewState": "verified",
+    "fromId": "component.io-manager",
+    "toId": "component.irp-mj-create",
+    "relationshipType": "creates",
+    "label": "creates and sends IRP_MJ_CREATE",
+    "condition": "scenario=open-existing",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation",
+      "source.irp-major-codes"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The architecture scenario directly states this action after access succeeds."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Successful file-open path",
+      "conditions": [
+        "access granted"
+      ],
+      "exclusions": [
+        "other IRP codes"
+      ]
+    },
+    "claimIds": [
+      "claim.io-object-collaboration",
+      "claim.irp-create"
+    ]
+  },
+  {
+    "id": "relationship.irp-create-file-system",
+    "kind": "relationship",
+    "order": 110,
+    "aliases": [
+      "create IRP reaches file system"
+    ],
+    "reviewState": "verified",
+    "fromId": "component.irp-mj-create",
+    "toId": "component.file-system-driver",
+    "relationshipType": "dispatches",
+    "label": "dispatches the open request",
+    "condition": "scenario=open-existing",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.security-file-creation",
+      "source.irp-major-codes"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "The source names the device or file-system driver as the request recipient."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Local file-system target",
+      "conditions": [
+        "file-system owns target"
+      ],
+      "exclusions": [
+        "device-only namespace"
+      ]
+    },
+    "claimIds": [
+      "claim.irp-create",
+      "claim.file-system"
+    ]
+  },
+  {
+    "id": "relationship.file-system-device-stack",
+    "kind": "relationship",
+    "order": 120,
+    "aliases": [
+      "file system passes to lower stack"
+    ],
+    "reviewState": "verified",
+    "fromId": "component.file-system-driver",
+    "toId": "component.device-stack",
+    "relationshipType": "passes-to",
+    "label": "may pass required work downward",
+    "condition": "lower-stack=required",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.io-stack-locations",
+      "source.driver-stacks"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "medium",
+      "rationale": "Layered driver participation is documented, but exact stacks vary."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Storage-backed file",
+      "conditions": [
+        "lower stack required"
+      ],
+      "exclusions": [
+        "fixed topology",
+        "filter ordering"
+      ]
+    },
+    "claimIds": [
+      "claim.file-system",
+      "claim.driver-stack-conditional"
+    ]
+  },
+  {
+    "id": "relationship.device-stack-completion",
+    "kind": "relationship",
+    "order": 130,
+    "aliases": [
+      "lower stack completes"
+    ],
+    "reviewState": "verified",
+    "fromId": "component.device-stack",
+    "toId": "component.completion",
+    "relationshipType": "completes",
+    "label": "contributes to successful completion",
+    "condition": "result=success",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.irp-completion",
+      "source.driver-stacks"
+    ],
+    "epistemicLabel": "pedagogical",
+    "confidence": {
+      "level": "medium",
+      "rationale": "Completion is documented; the single edge deliberately compresses variable lower-stack behavior."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows 10",
+        "Windows 11",
+        "Windows Server"
+      ],
+      "scenario": "Successful synchronous open",
+      "conditions": [
+        "lower processing completes"
+      ],
+      "exclusions": [
+        "error completion",
+        "pending asynchronous completion"
+      ]
+    },
+    "claimIds": [
+      "claim.driver-stack-conditional",
+      "claim.completion"
+    ]
+  },
+  {
+    "id": "relationship.completion-application",
+    "kind": "relationship",
+    "order": 140,
+    "aliases": [
+      "handle returns to caller"
+    ],
+    "reviewState": "verified",
+    "fromId": "component.completion",
+    "toId": "component.application",
+    "relationshipType": "returns-to",
+    "label": "returns the successful handle result",
+    "condition": "result=success",
+    "projections": [
+      "layer",
+      "graph",
+      "trace"
+    ],
+    "sourceIds": [
+      "source.createfilew",
+      "source.ntcreatefile"
+    ],
+    "epistemicLabel": "documented",
+    "confidence": {
+      "level": "high",
+      "rationale": "Both function contracts define a handle/result on success."
+    },
+    "applicability": {
+      "windowsFamilies": [
+        "Windows desktop"
+      ],
+      "scenario": "Successful synchronous open",
+      "conditions": [
+        "operation succeeds"
+      ],
+      "exclusions": [
+        "INVALID_HANDLE_VALUE",
+        "NTSTATUS failure"
+      ]
+    },
+    "claimIds": [
+      "claim.completion",
+      "claim.request"
+    ]
+  }
+]

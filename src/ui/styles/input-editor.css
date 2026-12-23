@@ -1,0 +1,94 @@
+.simulator .edit-column { container:snippet / inline-size; }
+@container snippet (max-width:418px){
+  .shell .chapter-lab .edit-column .hint span:nth-child(2) { display:none; }
+}
+.editor-tabs .edit-input-button {
+  gap:5px; margin-left:auto; padding-inline:5px; background:none; border-color:transparent;
+  font-size:12px; color:var(--link);
+}
+.editor-tabs .edit-input-button + .guide-button { margin-left:0; }
+.editor-tabs .short-lang { display:none; }
+@container snippet (width < 470px) {
+  .editor-tabs .edit-input-button span { display:none; }
+}
+@container snippet (width < 415px) {
+  .simulator .editor-tabs .guide-button span { display:none; }
+}
+.input-edit p,.input-title h3 { margin:0; }
+.input-edit p { line-height:1.55; }
+.input-edit small { color:var(--ink2); font-size:12px; }
+.input-head span { font:13px/1.5 var(--mono); color:var(--ink); margin-left:auto; }
+.input-pick button { flex:1; font-size:14px; }
+.input-notice button { margin-top:9px; }
+.input-edit form { min-width:0; display:grid; grid-template-columns:minmax(0,1fr); gap:11px; }
+.input-options button {
+  min-width:min(108px,100%); flex:1 1 0; display:flex; flex-direction:column; gap:3px; padding:8px;
+  text-align:center; font-size:13px; line-height:1.45;
+}
+.input-notice strong { color:var(--warning); }
+.lab-output .error .actions { flex-wrap:wrap; gap:5px; margin-top:5px; }
+.lab-output .error .actions button { white-space:normal; font-size:13px; padding-inline:9px; }
+.input-options code { max-width:100%; color:inherit; font-weight:650; font-size:13px; }
+.input-options span { font-size:12px; color:var(--ink2); }
+.input-range input { min-width:0; width:100%; font:15px var(--mono); margin:0; }
+.input-path input { flex:1; min-width:0; font:inherit; }
+.edit-preview span { font:12px/1.6 var(--mono); color:var(--ink2); }
+
+.input-edit { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; font-size:14px; }
+.input-head,.input-title,.input-pick,.input-options { display:flex; gap:7px; flex-wrap:wrap; align-items:center; }
+.input-options { align-items:stretch; }
+.input-range { display:grid; grid-template-columns:minmax(80px,25%) minmax(0,1fr); align-items:center; gap:15px; }
+.input-range input[type=range] { accent-color:var(--link); padding:0; cursor:pointer; min-height:44px; }
+.input-head { padding-bottom:12px; border-bottom:1px solid var(--border); color:var(--link); }
+.input-notice { border-left:3px solid var(--warning); padding:9px 13px; background:var(--bench); line-height:1.55; }
+.input-path { display:flex; align-items:center; gap:6px; font:14px var(--mono); }
+.edit-preview > div { display:grid; grid-template-columns:12ch minmax(0,1fr); gap:7px; padding:10px 12px; }
+.edit-preview code { font:13px/1.6 var(--mono); white-space:pre-wrap; tab-size:4; }
+.edit-preview mark { color:var(--link); background:var(--selected); font-weight:700; border-bottom:1px solid currentColor; }
+.input-edit .positive svg { flex:none; }
+@media(max-width:535px){
+  .shell dialog:has(.input-edit) { padding:12px; }
+  .edit-preview > div { display:block; padding:6px 10px; }
+  .edit-preview span { display:block; }
+  .input-edit,.input-edit form { gap:9px; }
+  .input-edit .input-actions button { flex-grow:1; padding-inline:9px; }
+  .input-head span { font-size:12px; }
+  .input-options button { min-width:min(98px,100%); }
+}
+@media (width >= 1199.5px) {
+  .shell .workpad .simulator:has(.edit-input-button) { grid-template-columns:minmax(362px,1.33fr) minmax(0,1fr); }
+  .shell .simulator .editor-tabs .tabs { overflow:auto; scrollbar-width:thin; scrollbar-color:var(--control) var(--bench); }
+  .simulator .editor-tabs .tabs button { flex-shrink:0; }
+  .simulator .editor-tabs .tabs button:focus-visible { outline-offset:-3px; }
+  .shell[data-large=true] .editor-tabs .edit-input-button span { display:none; }
+  @container snippet (width < 395px) {
+    .editor-tabs .full-lang { display:none; }
+    .editor-tabs .short-lang { display:inline; }
+    .shell .simulator .editor-tabs .tabs button { padding-inline:1px; }
+  }
+  @container snippet (395px <= width < 490px) {
+    .shell .simulator .editor-tabs .tabs button { padding-inline:3px; }
+  }
+}
+@media (width < 1199.5px) {
+  @container snippet (width < 455px) {
+    .simulator .editor-tabs:has(.edit-input-button) .tabs { width:100%; justify-content:space-between; gap:0; }
+    .simulator .editor-tabs:has(.edit-input-button) .tabs button { flex-grow:1; padding-inline:4px; }
+    .editor-tabs .edit-input-button { margin:0; }
+    .simulator .editor-tabs .edit-input-button span,.simulator .editor-tabs .guide-button span { display:inline; }
+    .shell .simulator .editor-tabs .swap-editor { margin-left:auto; }
+  }
+}
+.input-title { justify-content:space-between; }
+.input-title h3::first-letter,.input-pick button::first-letter { text-transform:uppercase; }
+.input-edit input[aria-invalid=true] { border-color:var(--error); }
+.input-problem { color:var(--error); }
+.edit-preview { border:1px solid var(--border); border-radius:8px; background:var(--code); overflow:hidden; }
+.edit-preview > div + div { border-top:1px solid var(--border); background:var(--bench); }
+.edit-preview > div + div mark { color:var(--complete); background:var(--code); }
+.input-edit .positive { display:flex; align-items:center; gap:5px; }
+.input-edit .input-actions { justify-content:flex-end; margin-block:3px; }
+.input-edit .input-actions button:first-child { margin-right:auto; }
+@media(forced-colors:active){
+  .edit-preview mark { color:MarkText; background:Mark; }
+}

@@ -1,0 +1,28 @@
+.dialog-commands { display:contents; }
+.dialog-commands:empty { display:none; }
+.bar:has(> .dialog-commands:not(:empty)) { flex-wrap:nowrap; }
+.bar:has(> .dialog-commands:not(:empty)) > h2 { margin-right:auto; }
+.dialog-commands .activity-link-button {
+  flex:none; padding-inline:10px; color:var(--link); border-color:transparent; background:transparent;
+}
+.activity-address { display:grid; gap:12px; font-size:15px; }
+.activity-address > small { color:var(--link); font-size:14px; }
+.activity-address h3 { font-size:18px; }
+.activity-address label { display:grid; min-width:0; gap:6px; font-weight:600; }
+.activity-address input { min-width:0; font:400 14px var(--mono); width:100%; }
+.activity-address p { font-size:14px; line-height:1.5; }
+.activity-address .actions { gap:6px 12px; }
+.activity-address [role=status] { color:var(--link); font-size:14px; }
+@media (width < 620px) {
+  .dialog-commands .activity-link-button { padding-inline:4px; width:44px; }
+  .activity-link-button span { display:none; }
+  .shell dialog > .bar:has(> .dialog-commands:not(:empty)) > h2 { font-size:17px; line-height:1.2; }
+  .shell dialog:has(.activity-address) { width:calc(100% - 12px); max-width:calc(100% - 12px); padding:12px; }
+  .activity-address { gap:8px; }
+}
+@media (min-width:1080px) {
+  .shell dialog:has(.system-view,.office) .activity-link-button { width:44px; padding:4px; }
+  .shell dialog:has(.system-view,.office) .activity-link-button span { display:none; }
+  .shell dialog:has(.activity-link-button) .system-view .pc-top,
+  .shell dialog:has(.activity-link-button) .office .o-topbar { margin-right:106px; }
+}

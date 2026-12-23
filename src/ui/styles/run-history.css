@@ -1,0 +1,30 @@
+dialog:has(.run-history) { width:min(806px,calc(100% - 20px)); max-width:calc(100% - 20px); }
+.run-history { display:grid; gap:12px; container:runs / inline-size; font-size:14px; overflow-wrap:anywhere; }
+.run-history :where(h3,p,ol) { margin:0; }
+.run-history :where(p,small) { color:var(--muted); }
+.run-history small { font-size:12px; }
+.run-history-top,.history-baseline { display:flex; align-items:center; justify-content:space-between; gap:8px 14px; flex-wrap:wrap; }
+.run-history-top > :first-child { flex:1 1 340px; }
+.run-history-top h3 { font:600 16px/1.5 var(--mono); color:var(--link); margin-bottom:4px; }
+.run-history-top button { font-size:13px; }
+.history-confirm { width:100%; display:grid; gap:6px; }
+.history-baseline { padding:10px 12px; border:1px solid var(--border); background:var(--raised); border-radius:7px; }
+.history-baseline span { display:inline-flex; align-items:center; gap:6px; color:var(--link); }
+.run-history ol { list-style:none; padding:0; display:grid; gap:8px; }
+.run-history li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto; gap:8px 16px;
+  border:1px solid var(--border); background:var(--bench); padding:14px; border-radius:8px; }
+.run-history li[data-current=true] { border-color:var(--link); }
+.run-history li[data-current=true] .history-input small:first-child { color:var(--link); }
+.history-input,.history-detail,.history-controls { display:flex; align-items:flex-start; flex-direction:column; gap:5px; }
+.history-input b,.history-detail code { font:600 14px/1.5 var(--mono); }
+.history-detail summary { color:var(--muted); font-size:13px; }
+.history-detail .text-link { font-size:13px; text-align:left; }
+.history-detail .text-link svg { flex:none; }
+.history-controls button { width:100%; font-size:13px; }
+@container runs (width < 560px) {
+  .run-history li { grid-template-columns:minmax(0,1fr); }
+  .history-controls { flex-flow:row wrap; gap:6px; }
+  .history-controls button { flex:1 1 108px; padding-inline:6px; }
+  .history-input { flex-flow:row wrap; gap:4px 10px; }
+  .history-input small { width:100%; }
+}

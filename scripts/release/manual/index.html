@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="$POLICY">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070d16">
+<title>Illustrated manual · Encyclopedia Microsoftica</title>
+<link rel="icon" href="$ICON">
+<style>/*$STYLES*/</style>
+</head>
+<body>
+<a class="skip" href="#reader">Skip to the guide</a>
+<header><div class="wrap">
+<a href="Start%20here.html" class="brand"><img src="$ICON" width="33" height="33" alt=""><span><b>Micro</b>softica</span></a>
+<nav aria-label="Library"><a href="Start%20here.html">Start here</a><a href="Start%20here.html#course">Field course</a><a href="Start%20here.html#tour">Tour</a></nav>
+<a class="action open" href="$PORTABLE" target="_blank" rel="noopener">Open atlas <span aria-hidden="true">↗</span></a>
+</div></header>
+<div class="controls" hidden>
+<div class="wrap">
+<button type="button" class="menu" aria-expanded="false" aria-controls="contents"><span aria-hidden="true">☰</span> Contents</button>
+<div class="search">
+<span class="glass" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></span>
+<input type="search" id="search" autocomplete="off" spellcheck="false" maxlength="120" aria-label="Search the manual" placeholder="Search the manual…" aria-controls="matches">
+<button type="button" id="clear" aria-label="Clear manual search" hidden>×</button>
+</div>
+<nav aria-label="Manual"><a href="#first-session">Guide</a><a href="#workbench">Reference</a><a href="#gallery">Gallery <span>$SIZE</span></a></nav>
+</div>
+</div>
+<div class="wrap layout">
+<aside id="contents" aria-label="Contents">
+<div class="sidehead"><b>Contents</b><button class="menu" type="button">Close</button></div>
+<nav aria-label="Chapters"><a href="#first-session" id="foreword">Getting started</a>$NAV</nav>
+</aside>
+<main id="reader" tabindex="-1">
+<div id="message" role="status"></div>
+<section id="matches" aria-label="Manual results" hidden><div class="label">Search results</div><h2 id="search-result">Matching sections</h2><div id="hits"></div><button type="button" id="more">Show more</button></section>
+<section id="book">
+<div class="intro" id="first-session">
+<div class="label">Windows atlas <span> / </span> $VERSION</div>
+<h1>Illustrated manual</h1>
+<p>Follow a request through Windows, change the code and explain the result. Exercises open in fresh tabs. Use Copy link to stay in your current atlas.</p>
+<div class="actions"><a class="action start" href="#1-follow-a-call-into-windows">Start exercise 1 <span aria-hidden="true">→</span></a><a class="action" href="#gallery">Browse $SIZE screens</a></div>
+</div>
+$GUIDE
+<div class="intro" id="workbench"><div class="label">Reference</div><h2>Using the workbench</h2><p>Find keyboard shortcuts, example inputs and recovery steps. Activity buttons open a fresh tab. To stay in a session, copy the link and paste it into atlas search.</p></div>
+$REFERENCE
+</section>
+<section id="gallery" aria-labelledby="gallery-title">
+<div class="intro"><div class="label">Gallery <span> / </span> $SIZE screens</div><h2 id="gallery-title">Find a screen</h2><p>Select a picture to enlarge it. Use the arrows to browse, or jump to a related exercise in a new portable tab. The atlas starts with its own example data.</p></div>
+<div id="screens" hidden>
+<label for="size">Layout</label>
+<select id="size"><option value="">All sizes</option><option>Desktop</option><option>Laptop</option><option>Phone</option></select><span id="total" role="status"></span>
+</div>
+$GALLERY
+</section>
+<footer><a href="#reader">Back to the top ↑</a><p>Encyclopedia Microsoftica · Independent learning material. Microsoft Learn links open online. Save your study backup before leaving a portable session.</p></footer>
+</main>
+</div>
+$ADDRESS
+<dialog id="viewer" aria-labelledby="photo-title">
+<div id="viewbar">
+<div><small id="position"></small><h2 id="photo-title">Picture</h2></div>
+<div class="actions">
+<button id="prev" type="button" aria-label="Previous picture" title="Previous picture (Left)">←</button>
+<button id="next" type="button" aria-label="Next picture" title="Next picture (Right)">→</button>
+<button id="zoom" type="button" aria-pressed="false">Zoom in</button>
+<button id="exit" type="button">Close</button>
+</div>
+</div>
+<section id="stage" tabindex="-1" aria-label="Screenshot. Use arrow keys to pan while enlarged."><img id="photo" alt=""></section>
+<div class="viewfoot"><p id="caption" role="status"></p><a class="action" id="separate" href="$PORTABLE" target="_blank" rel="noopener">Open picture ↗</a></div>
+</dialog>
+<noscript><p>All chapters and image links are available. Enable JavaScript for the search, gallery controls and interactive atlas.</p></noscript>
+<script>$SCRIPT</script>
+</body>
+</html>

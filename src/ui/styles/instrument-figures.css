@@ -1,0 +1,21 @@
+.wb-classes,.wb-table { display:grid; gap:5px; }
+.wb-classes button,.wb-table button { display:flex; text-align:left; justify-content:space-between; flex-wrap:wrap; gap:4px; }
+.wb-scale span { display:block; background:var(--native); height:100%; border-radius:4px; }
+.wb-classes button span { line-height:1.4; }
+.wb-classes button small { display:block; font-weight:400; }
+.wb-classes button[data-included=true] { box-shadow:inset 4px 0 var(--complete); padding-left:12px; }
+.wb-classes button:nth-child(2) { margin-left:10px; }
+.wb-classes button:nth-child(3) { margin-left:20px; }
+.wb-scale { height:15px; margin:12px 6px 0; position:relative; background:var(--border); border-radius:4px; }
+.wb-scale :is(b,i) { position:absolute; top:-5px; width:3px; bottom:-5px; transform:translateX(-50%); background:var(--ink); }
+.wb-scale i { top:-9px; bottom:auto; background:var(--driver); height:8px; width:8px; border-radius:50%; }
+.wb-query { padding:9px; line-height:1.45; background:var(--code); color:var(--link); border:1px solid var(--border); border-radius:6px; }
+.wb-table strong[data-included=true] { color:var(--complete); }
+.wb-batches { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
+.wb-batches div { padding:8px 2px; border-block:1px solid var(--border); background:var(--panel); text-align:center; }
+.wb-batches b { font:600 17px var(--mono); }
+.wb-batches [data-active=true] { color:var(--link); background:var(--selected); border-block:2px solid currentColor; }
+@media(prefers-reduced-motion:no-preference){
+  .shell:not([data-reduced=true]) .wb-batches [data-active=true] { animation:figure-enter .2s ease-out; }
+  .shell:not([data-reduced=true]) .wb-scale span { transition:width .18s; }
+}

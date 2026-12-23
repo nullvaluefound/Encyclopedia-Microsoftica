@@ -1,0 +1,9 @@
+.runtime-words,.runtime-status { display:flex; gap:4px; text-align:center; }
+.runtime-words > div,.runtime-status span { flex:1; min-width:0; display:grid; gap:5px; padding:10px 3px; border:1px solid var(--border); border-radius:6px; background:var(--code); }
+.runtime-words b,.runtime-status strong { font:600 15px var(--mono); color:var(--link); }
+.runtime-words [data-on=true],.runtime-status [data-on=true] { background:var(--selected); border-color:var(--link); box-shadow:inset 0 -3px var(--link); }
+.runtime-status span[data-in=true] strong { color:var(--complete); }
+.runtime-status span[data-in=false] strong { color:var(--warning); }
+@media(prefers-reduced-motion:no-preference) {
+  .shell[data-reduced=false] :is(.runtime-words,.runtime-status) > * { transition:background-color .21s ease-out,border-color .21s; }
+}

@@ -1,0 +1,121 @@
+/* Structure shared by the map, trace and dossier at desktop sizes. */
+.shell .brand { font-weight: 670; letter-spacing: -.035em; }
+.shell .brand b { font-weight: 670; }
+.global-header .search input { border-color: var(--border); box-shadow: inset 0 3px 18px #0003; }
+.shell .meta span { border-left: 1px solid var(--border); padding-left: 10px; }
+.shell .meta span:first-child { border: 0; padding-left: 0; }
+.rail .rail-content .progress { flex: none; border-radius: 9px; background: linear-gradient(140deg,var(--raised),var(--bench)); }
+.ring-block { display: flex; gap: 9px; align-items: center; }
+.rail .ring-block b { font-size: 13px; line-height: 1.25; display: block; }
+.ring-block small { margin-top: 3px; }
+.ring { position: relative; flex: none; width: 58px; line-height: 1; }
+.ring strong { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; }
+.ring svg { width: 100%; display: block; }
+.ring circle { transition: stroke-dasharray .25s ease; }
+.rail .progress progress { appearance: none; height: 4px; border: 0; border-radius: 5px; overflow: hidden; background: var(--border); vertical-align: middle; }
+.rail .progress progress::-webkit-progress-bar { background: var(--border); }
+.rail .progress progress::-webkit-progress-value { background: var(--complete); }
+.rail .progress progress::-moz-progress-bar { background: var(--complete); }
+.rail .rail-content .progress .next-goal { margin: 4px 0 0; }
+.progress .text-link { font-weight: 600; }
+.dossier .neighbors { margin: 0 0 15px; }
+.neighbors .actions { margin-top: 7px; gap: 8px; }
+.neighbors .actions button { color: var(--layer); background: color-mix(in srgb,var(--layer) 6%,var(--panel)); border-color: color-mix(in srgb, var(--layer) 42%,var(--bench)); }
+.neighbors .actions button:hover { color: var(--ink); border-color: var(--layer); }
+.shell .dossier { border-top-color: var(--native); }
+.dossier .dossier-head { background: linear-gradient(105deg,color-mix(in srgb,var(--layer,var(--native)) 7%, transparent), transparent); }
+.dossier .dossier-head .badge { text-transform: capitalize; font-size: 11px; color:var(--layer,var(--link)); }
+.dossier .dossier-scroll { padding-top: 13px; }
+.dossier .facts { padding: 12px; border: 1px solid var(--subtle); border-radius: 7px; background:var(--bench); gap: 7px 14px; }
+.facts dt { font-size: 12px; }
+.facts dd { overflow-wrap: anywhere; }
+.shell .dossier-scroll p { margin-block: 5px 7px; }
+.shell .dossier-scroll > .box { background: var(--bench); }
+.dossier .artifact { margin-block: 2px 10px; }
+.dossier .artifact .actions button:not([aria-pressed=true]) { background: transparent; }
+.shell .dossier .tabs button { flex: 1; }
+.shell .architecture { container: architecture / inline-size; }
+.atlas-toolbar { border-bottom: 1px solid var(--subtle); }
+.atlas-toolbar .tools { border: none; }
+.layer-map .band { background: linear-gradient(95deg, color-mix(in srgb,var(--layer) 6%,transparent), color-mix(in srgb,var(--layer) 1%,transparent)); }
+.layer-map .band > span { line-height: 1.15; font-size: 12px; color: var(--layer); }
+.shell .layer-map .map-node { border-color: color-mix(in srgb,var(--layer) 72%,transparent); border-radius: 6px; background: linear-gradient(180deg, color-mix(in srgb,var(--layer) 11%, var(--panel)),color-mix(in srgb,var(--layer) 2%, var(--bench))); }
+.shell .layer-map .map-node[aria-pressed="true"], .shell .graph-node[aria-pressed="true"] {
+  border-color: var(--layer);
+  background: linear-gradient(160deg, color-mix(in srgb,var(--layer) 22%,var(--panel)),color-mix(in srgb,var(--layer) 6%,var(--bench)));
+  box-shadow: 0 0 0 1px var(--layer),0 0 14px color-mix(in srgb,var(--layer) 24%,transparent), inset 0 0 12px color-mix(in srgb,var(--layer) 9%,transparent);
+}
+.layer-map .map-node:hover, .graph-node.map-node:hover { outline: 1px solid var(--layer); outline-offset: 2px; }
+.layer-map .map-node[data-layer="kernel-services"] { border-top-left-radius: 13px; }
+.shell .layer-map .map-node:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.layer-map .map-edge span { display: inline-grid; align-items: center; justify-content: center; font: 600 12px/1 var(--font); }
+.layer-map button.map-edge:hover { background: transparent; }
+.layer-map button.map-edge:hover span { background: var(--selected); padding: 10px; border-color: var(--focus); }
+.layer-map .map-edge span, .shell .layer-map .map-node { transition: background-color .13s, box-shadow .13s; }
+.layer-map .connector[data-trace="true"] { stroke-width: 2; }
+.layer-map .traveler { filter:drop-shadow(0 0 3px var(--link)); }
+.layer-map:has(.traveler) .map-edge[data-trace=true]:not(:hover) span { background:transparent; border:1px solid var(--link); color:transparent; }
+.layer-map .boundary-name { pointer-events: none; }
+@container architecture (min-width: 710px) {
+  .atlas-toolbar { display: flex; align-items: center; justify-content: space-between; background: var(--panel); }
+  .atlas-toolbar .legend { gap: 9px; padding: 0 6px; font-size: 11px; order: 1; }
+  .atlas-toolbar .tools { display: contents; }
+  .atlas-toolbar .tools > button { order: 2; margin-right: 6px; padding-inline: 8px; }
+  .atlas-toolbar .tools .actions { padding: 2px 0 2px 6px; }
+  .atlas-toolbar .legend button { padding-inline: 3px; }
+  .atlas-toolbar .button-tabs button { padding-inline: 9px; }
+}
+@container architecture (min-width: 825px) {
+  .atlas-toolbar .legend { font-size: 12px; gap: 15px; }
+}
+@media (width >= 1199.5px) {
+  .shell { height: 100dvh; min-height: 696px; grid-template-rows: 56px 46px minmax(0,1fr) 26px; }
+  .shell main { padding: 0 10px 8px; grid-template-rows: auto minmax(0,1fr) clamp(215px,31dvh,340px); grid-template-columns: minmax(480px,1fr) clamp(360px,27vw,440px); gap: 0 10px; }
+  .shell main > .architecture, .shell main > .learning { margin-bottom: 9px; }
+  .shell main > .architecture:has(.layer-scroll) { display:flex; flex-direction:column; }
+  .shell .architecture > :not(.projections) { flex: none; }
+  .architecture:has(.layer-scroll) > .projections { flex:1; min-height:346px; }
+  .shell .visual:has(.layer-map), .layer-scroll { height:100%; }
+  .shell .layer-scroll { display: grid; align-content: center; }
+  .shell .architecture:has(.layer-map) .layer-scroll:has([data-node-id]:nth-of-type(14)) { align-content:start; }
+  .shell .rail-content { height: auto; min-height: 100%; }
+  .shell main:has(.workpad[data-expanded="true"]) { grid-template-rows: auto minmax(145px,31%) minmax(0,1fr); }
+  .shell main:has(.workpad[data-expanded="true"]) .layer-scroll { align-content: start; }
+  .shell .workpad { container: workpad / inline-size; }
+}
+@media (width >= 1199.5px) and (max-width:1439px) {
+  :root { --rail: clamp(172px,14vw,201px); }
+  .rail-content .ring { width: 50px; }
+  .rail .ring-block small { font-size:11px; }
+  .shell .global-header { padding-right:8px; }
+}
+@media (width >= 1199.5px) and (max-height:910px) {
+  .shell .rail .rail-content .progress { padding: 12px; }
+}
+@media (width >= 1199.5px) and (max-height:1000px) {
+  .shell .rail-content .progress .next-goal { display:none; }
+  .shell .rail-content { min-height:100%; }
+}
+@media (width >= 1199.5px) and (max-height:811px) {
+  .shell { grid-template-rows: 50px 44px minmax(0,1fr) 24px; }
+  .shell main { grid-template-rows:auto minmax(0,1fr) 220px; }
+  .shell .rail .progress .next-goal { display:none; }
+  .shell .rail { padding: 6px 9px; }
+  .shell .rail .rail-content .progress { padding: 8px; }
+  .rail .progress .text-link { padding-inline: 2px; }
+  .rail .progress .text-link span { font-size: 12px; }
+  .rail .progress .text-link svg { display:none; }
+  .shell .rail .progress progress { display:none; }
+  .shell .rail .progress .ring-block { margin-bottom:0; }
+}
+@media (width >= 1199.5px) and (max-width:1319px) {
+  .shell .atlas-toolbar .legend { height: 32px; }
+  .shell .atlas-toolbar .tools { padding-block: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring circle, .layer-map .map-edge span, .shell .layer-map .map-node {transition:none;}
+}
+@media (forced-colors: active) {
+  .shell .layer-map .map-node, .shell .graph-node.map-node {background:Canvas; border-color:CanvasText; color:CanvasText;}
+  .shell .layer-map .map-node[aria-pressed="true"] { outline: 2px solid Highlight; }
+}

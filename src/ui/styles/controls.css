@@ -1,0 +1,62 @@
+.control-figure { display:grid; grid-template-columns:minmax(0,1fr); align-content:start; gap:7px; }
+.figure-choices { display:flex; flex-wrap:wrap; gap:4px; }
+.figure-choices button { flex:1 1 auto; }
+.desktop-frame { overflow:hidden; border-radius:8px; background:var(--panel); border:1px solid var(--control); }
+.desktop-frame > div:first-child {
+  display:flex; align-items:center; gap:6px; padding:7px 10px; font-weight:600;
+  background:var(--subtle); color:var(--ink); border-bottom:1px solid var(--border);
+}
+.template-frame > i { background:var(--selected); border:1px solid var(--link); }
+.template-frame > div { border:1px solid var(--control); padding:4px; background:var(--bench); border-radius:5px; }
+.slot-measure::before,.slot-measure::after {
+  content:""; flex:1; height:6px; border:solid var(--muted); border-width:1px 1px 0;
+}
+.template-rows b { margin-left:auto; color:var(--link); font-family:var(--mono); }
+.slot-track b { padding:10px 5px; color:var(--link); background:var(--selected); border:1px solid; border-radius:4px; text-align:center; }
+.affinity-path span { flex:1; text-align:center; }
+.affinity-path span,.binding-preview b { padding:9px 3px; background:var(--bench); border:1px solid var(--control); border-radius:5px; }
+.callback-steps button span { color:var(--muted); }
+.desktop-frame > div:first-child span { width:10px; height:10px; background:var(--link); border-radius:2px; }
+.slot-values b { color:var(--link); }
+.callback-steps svg { color:var(--link); }
+.callback-steps b { color:var(--complete); }
+.binding-preview b { font:600 13px var(--mono); color:var(--ink); }
+@media (prefers-reduced-motion:no-preference) {
+  .slot-track b { animation:mark-cell .45s ease-out both; }
+  .binding-preview svg { animation:value-transfer .55s ease-in-out 2; }
+  .binding-preview [data-flow=left] svg { animation-direction:reverse; }
+  .callback-steps button[aria-pressed=true] { animation:mark-cell .32s ease-out both; }
+}
+.template-frame[data-item="0"],.template-frame[data-item="1"] > div,.template-frame[data-item="2"] i,
+.template-frame[data-item="3"] div div,.template-frame[data-item="4"] b {
+  outline:2px dashed var(--complete); outline-offset:-2px;
+}
+@media (forced-colors:active) {
+  .slot-track { border-inline:1px solid; }
+  .template-frame > i { border-color:CanvasText; }
+}
+.desktop-frame > div:first-child i { font:12px var(--mono); color:var(--muted); margin-left:auto; }
+.template-frame { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding:7px; gap:10px; }
+.template-frame > div div { display:grid; text-align:center; padding:3px; }
+.template-rows { display:grid; grid-template-columns:minmax(0,1fr); gap:3px; }
+.template-rows button { justify-content:flex-start; }
+.template-rows [data-child=true] { color:var(--complete); border-left:3px solid; }
+.model-picture .control-figure button[aria-pressed=true] {
+  color:var(--link); background:var(--selected); border-color:currentColor; box-shadow:inset 0 -2px 0;
+}
+.slot-measure { display:flex; align-items:center; gap:8px; margin:10px 8px; font:12px var(--mono); }
+.slot-track {
+  display:flex; justify-content:center; margin-inline:8px;
+  background:repeating-linear-gradient(135deg,transparent 0 4px,var(--control) 4px 5px);
+}
+.slot-values { display:flex; justify-content:space-between; margin:8px; font:12px var(--mono); }
+.callback-steps,.callback-steps > div { display:grid; justify-items:center; grid-template-columns:minmax(0,1fr); width:100%; }
+.callback-steps button { width:min(92%,260px); }
+.affinity-path,.binding-preview { display:flex; align-items:center; gap:4px; justify-content:space-between; }
+.binding-preview { padding:10px 8px; }
+.binding-preview > div { display:grid; gap:6px; justify-items:stretch; text-align:center; }
+.binding-preview > div:not([data-flow]) { flex:1; }
+.binding-preview [data-flow] { width:42px; justify-content:center; padding-top:20px; color:var(--complete); font-size:18px; }
+@keyframes value-transfer { from { translate:-8px 0; } to { translate:8px 0; } }
+.binding-preview [data-flow=none] { color:var(--warning); }
+.binding-preview [data-flow=left] svg { transform:rotate(180deg); }

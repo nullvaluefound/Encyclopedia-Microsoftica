@@ -1,0 +1,31 @@
+.argument-reader { display:grid; gap:9px; margin:9px 0; font-size:13px; }
+.argument-reader legend { color:var(--ink2); font-weight:600; padding:0; margin-bottom:6px; }
+.argument-choices { display:flex; flex-wrap:wrap; align-items:stretch; gap:4px; }
+.argument-choices button { flex:auto; word-break:normal; padding:5px 8px; gap:6px; font-size:12px; }
+.argument-choices span { color:var(--muted); font:12px var(--mono); }
+.argument-choices button[aria-pressed=true] { color:var(--complete); border-color:var(--complete);
+  background:color-mix(in srgb,var(--complete) 10%,var(--bench)); }
+.argument-card { border:1px solid var(--border); border-radius:7px; padding:10px 12px; background:var(--code); }
+.argument-title { display:flex; align-items:center; flex-wrap:wrap; gap:5px; justify-content:space-between; }
+.argument-title code { color:var(--complete); font-weight:600; }
+.argument-title span { color:var(--ink2); display:inline-flex; gap:4px; align-items:center; font-size:12px; }
+.argument-values { display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; margin:7px 0; }
+.argument-expression { flex:1 1 210px; padding:6px 9px; border-radius:6px; background:var(--panel); overflow-wrap:anywhere; }
+.argument-expression code { font-size:13px; color:var(--ink); }
+.argument-expression span { display:block; font-size:12px; color:var(--driver); }
+.argument-title[data-flow=output] span { color:var(--boundary); }
+.argument-title[data-flow=input] span { color:var(--driver); }
+.shell .argument-card p { font:13px/1.5 var(--font); margin:6px 0 0; }
+:is(.guide,.comparison) mark[data-mark=argument] { color:var(--complete); border-bottom:2px solid currentColor;
+  background:color-mix(in srgb,var(--complete) 12%,var(--code)); }
+@media(width>760px){
+  .guide-listing { position:sticky; top:0; }
+}
+@media(max-width:760px){
+  .argument-reader { margin:6px 0; }
+  .argument-choices button { padding:4px 6px; }
+  .argument-card { padding:8px 10px; }
+}
+@media(forced-colors:active){
+  :is(.guide,.comparison) mark[data-mark=argument] { color:HighlightText; background:Highlight; }
+}

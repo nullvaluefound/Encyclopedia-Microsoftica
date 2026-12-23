@@ -1,0 +1,32 @@
+.pg-units { display:grid; grid-template-columns:1fr 1fr; gap:5px; font-variant-numeric:tabular-nums; }
+.pg-units > div {
+  display:grid; gap:6px; padding:6px; border:1px solid var(--border); border-radius:6px;
+}
+.pg-units > div[data-here=true],.pg-residence [data-here=true] {
+  color:var(--link); background:var(--selected); border-color:currentColor;
+}
+.pg-units > div > div { display:grid; grid-template-columns:repeat(16,1fr); gap:1px; }
+.pg-units span { height:32px; background:var(--control); }
+.pg-units span[data-here=true] { background:currentColor; outline:1px solid currentColor; }
+.pg-choose { display:flex; flex-wrap:wrap; gap:6px; }
+.pg-choose button { flex:auto; border:1px solid var(--control); }
+.pg-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(92px,100%),1fr)); gap:5px; }
+.pg-cards > div { background:var(--code); border:1px solid var(--border); border-radius:6px; display:grid; gap:4px; padding:7px 2px; text-align:center; }
+.pg-cards small { color:var(--ink2); font-size:11px; }
+.pg-cards [data-state=Committed] { color:var(--complete); border-color:currentColor; }
+.pg-cards [data-state=Reserved] { color:var(--link); border-color:currentColor; background:var(--selected); }
+.pg-range { position:relative; height:15px; border-radius:3px; background:repeating-linear-gradient(to right,var(--border) 0 calc(25% - 2px),var(--code) calc(25% - 2px) 25%); }
+.pg-range i { display:block; position:absolute; inset-block:-2px; min-width:2px; border-radius:2px; background:var(--complete); }
+.pg-residence { display:grid; gap:4px; }
+.pg-residence > div { display:grid; grid-template-columns:20px 1fr auto; align-items:center; padding:8px 10px; gap:7px; border:1px solid var(--border); border-radius:6px; }
+.pg-charge { display:grid; padding:9px 10px; gap:10px; border-radius:6px; background:var(--code); }
+.pg-charge span:first-child { color:var(--link); }
+.pg-charge span:nth-child(3) { color:var(--complete); }
+.pg-charge strong { color:var(--ink); }
+.pg-charge div { height:20px; margin-block:3px; display:flex; background:var(--border); position:relative; }
+.pg-charge i:first-child { background:var(--link); }
+.pg-charge i:nth-child(2) { background:repeating-linear-gradient(125deg,var(--complete) 0 4px, transparent 4px 6px); }
+.pg-charge b { position:absolute; width:3px; translate:-50%; inset-block:-6px; background:var(--ink); box-shadow:0 0 0 1px var(--code); }
+@media(prefers-reduced-motion:no-preference){
+  .pg-range i,.pg-charge b { transition:left .17s, width .17s; }
+}

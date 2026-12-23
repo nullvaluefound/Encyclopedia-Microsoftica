@@ -1,0 +1,13 @@
+.storage-array { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:4px; text-align:center; }
+.storage-array b { padding:12px 1px; border:1px dashed var(--control); border-radius:4px; font:600 12px var(--mono); }
+.storage-array [data-seen=true] { border:1px solid var(--complete); }
+.storage-array [data-active=true] { border:1px solid currentColor; color:var(--link); background:var(--selected); box-shadow:inset 0 -3px currentColor; }
+.storage-wire { display:flex; gap:16px; align-items:center; justify-content:center; }
+.storage-wire b { padding:10px; border:1px solid var(--control); border-radius:4px; }
+.storage-wire span { font-size:24px; color:var(--link); }
+@media(prefers-reduced-motion:no-preference){
+  .shell:not([data-reduced=true]) .storage-array [data-active=true] { animation:figure-enter .25s ease-out; }
+  .shell:not([data-reduced=true]) .storage-wire span { animation:storage-packet .85s ease-in-out 2; }
+  .shell:not([data-reduced=true]) .storage-wire [data-reverse=true] { animation-direction:reverse; }
+}
+@keyframes storage-packet { from { transform:translateX(-10px); } to { transform:translateX(10px); } }

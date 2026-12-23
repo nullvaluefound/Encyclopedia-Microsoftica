@@ -1,0 +1,26 @@
+.figure-dialog > .bar { flex-wrap:nowrap; margin-bottom:6px; }
+.visual-model .model-readout:has(.large-figure) > .bar { padding-right:50px; }
+.visual-model .model-readout:has(.large-figure) { position:relative; }
+.model-readout .large-figure {
+  position:absolute; top:10px; right:12px; padding:0; color:var(--link); background:var(--bench);
+}
+.model-readout .large-figure:focus-visible { position:absolute; }
+.figure-slot { display:flow-root; }
+.figure-dialog { width:min(720px,calc(100% - 24px)); padding:clamp(10px,3vw,22px); }
+.figure-dialog h2 { font-size:18px; text-wrap:balance; }
+.figure-dialog > small { display:block; color:var(--complete); font:13px/1.5 var(--mono); }
+.figure-dialog .figure-stage { margin-block:14px; }
+.figure-stage .model-picture { font-size:14px; gap:9px; }
+.figure-stage .model-picture button, .figure-dialog .text-link { font-size:14px; }
+.figure-stage .figure-probe { gap:12px; }
+.figure-stage .extended-desktop svg { max-width:650px; }
+.figure-stage .probe-canvas svg { max-width:480px; height:auto; }
+.figure-stage .figure-rail { font-size:14px; }
+.visual-model .figure-dialog p { font-size:15px; }
+@container workpad (max-width:560px) {
+  .model-readout .large-figure { top:9px; right:9px; }
+}
+@media(width>=1199.5px){
+  .model-readout .extended-desktop svg { max-width:clamp(245px,calc(73dvh - 339px),404px); }
+  .model-readout .figure-stage .extended-desktop svg { max-width:650px; }
+}

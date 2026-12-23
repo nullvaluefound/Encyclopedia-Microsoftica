@@ -1,0 +1,8 @@
+.hv-metrics { display:grid; gap:5px; }
+.hv-metrics div { display:grid; align-items:center; gap:3px; grid-template-columns:minmax(0,1fr) auto; padding:5px 7px; background:var(--bench); border:1px solid var(--border); border-radius:5px; overflow-wrap:anywhere; }
+.hv-metrics div[data-on=true] { color:var(--link); background:var(--selected); border-color:currentColor; }
+.hv-metrics meter { display:block; grid-column:1/-1; width:100%; }
+.hv-links { display:flex; align-items:center; justify-content:space-evenly; gap:6px; }
+.hv-links span { font-size:12px; text-align:center; padding-bottom:5px; border-bottom:2px dashed currentColor; }
+.hv-links span[data-ok=true] { color:var(--link); border-bottom-style:solid; }
+.hv-links b { border:1px solid var(--border); border-radius:5px; padding:8px 6px; background:var(--bench); }

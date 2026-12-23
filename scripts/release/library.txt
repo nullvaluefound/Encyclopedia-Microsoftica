@@ -1,0 +1,42 @@
+Encyclopedia Microsoftica · Windows atlas 1.0.0
+Independent educational software · Unaffiliated with Microsoft
+
+OPEN THE LIBRARY
+Extract the entire ZIP. Keep these files together. Open Start here.html
+in a modern browser with JavaScript enabled. No account, network or
+installation is needed. Use the illustrated Manual to browse 120 screens.
+The Tour has chapters and captions on the start page. The worksheets
+include an answer key on pages 6 and 7. External references require
+internet access.
+
+OPEN THE ATLAS DIRECTLY
+Microsoftica-1.0.0-Portable-18322e01ed.html
+
+Try 256 bytes on the home map. Predict how much ReadFile returns when
+96 bytes remain. Choose Simulate, animate the result, then try 32.
+Press Alt+J to jump between panes. Press 3 for code or 4 for trace.
+Use Ctrl+K to find a topic, API, file or lesson. Press ? outside the editor
+for help. The editor simulates supported Windows examples in five languages.
+It never executes your code. Use fictional values in labs.
+
+SAVE YOUR PROGRESS
+Each portable tab has its own temporary study. Use Save / load or Export
+changes and choose Export JSON before closing or reloading. Confirm the
+download and keep your backup private. The import replaces the open
+study, so save any current work first. To follow another activity in the
+same tab, copy its link in the guide and paste the fragment into Ctrl+K.
+
+TWO OPTIONAL ARCHIVES
+* For saving in a browser profile, extract Microsoftica-Atlas-1.0.0-Windows.zip.
+  Use Node.js 24.11.1. Double-click Open Microsoftica.cmd on Windows and
+  keep the window open. Visit http://127.0.0.1:4173/ in the same browser.
+  Use Ctrl+C in the window to stop. Back up before clearing site data.
+* Microsoftica-Examples-1.0.0-Windows.zip contains 240 source files and
+  their recorded Windows output. Start with README.md. This archive
+  is for reading and separate local development. Running the standalone
+  programs on Windows makes real API calls outside the simulator.
+
+VERIFY A COPY
+SHA256SUMS.txt lists the files in this folder except itself. Use a trusted
+original. Checksums help detect accidental changes. Third-party notices
+are included in both app editions.
